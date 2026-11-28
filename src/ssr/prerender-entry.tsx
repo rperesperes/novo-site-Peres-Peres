@@ -19,7 +19,7 @@ import { DEFAULT_SHARE_IMAGE, ShareImage } from '@/share/share-image'
 /**
  * Imagem de compartilhamento social da rota (og:image). Quando a rota ganha
  * arte própria, basta trocar o valor de ogImage dela por { file:
- * '/share/nome.png', width: X, height: Y, alt: '...', type: 'image/png' } e
+ * '/share/nome.jpg', width: X, height: Y, alt: '...', type: 'image/jpeg' } e
  * colocar o arquivo em public/share/ mantendo o resto da tabela igual.
  */
 const ogImageDefault = (): ShareImage => DEFAULT_SHARE_IMAGE
@@ -123,11 +123,11 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Serviços de contabilidade consultiva em Brasília e em todo o Brasil, com consultoria tributária, recuperação de créditos, área trabalhista e societária.',
     ogImage: {
-      file: '/share/servicos.png',
+      file: '/share/servicos.jpg',
       width: 1536,
       height: 864,
       alt: 'Arte de compartilhamento da página Serviços Contábeis: consultoria, créditos e planejamento tributário',
-      type: 'image/png',
+      type: 'image/jpeg',
     },
   },
   '/mei-completo': {
@@ -270,11 +270,11 @@ const SEO_BY_ROUTE: Record<
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
     dateModified: '2026-11-27',
     ogImage: {
-      file: '/share/reforma-tributaria.png',
+      file: '/share/reforma-tributaria.jpg',
       width: 1536,
       height: 864,
       alt: 'Arte de compartilhamento da página Reforma Tributária: o que muda para a sua empresa até 2033',
-      type: 'image/png',
+      type: 'image/jpeg',
     },
   },
   '/casos': {
@@ -501,11 +501,11 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Estruturação de holdings familiares com desenho societário, sucessão e impacto fiscal avaliados juntos, para planejar família e patrimônio sem improviso.',
     ogImage: {
-      file: '/share/holdings-familiares.png',
+      file: '/share/holdings-familiares.jpg',
       width: 1536,
       height: 864,
       alt: 'Arte de compartilhamento da página Holdings Familiares: estruturação e planejamento patrimonial da PERES PERES',
-      type: 'image/png',
+      type: 'image/jpeg',
     },
   },
 }

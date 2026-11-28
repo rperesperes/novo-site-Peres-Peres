@@ -1,0 +1,33 @@
+/**
+ * Encoder JPEG (baseline, DCT, Huffman padrão do anexo K) sem dependências,
+ * para gerar os arquivos .jpg de entrega leve das artes de compartilhamento
+ * (og:image) em public/share/, a partir dos PNGs em src/assets/.
+ *
+ * Sem reamostragem e sem cortes: cada pixel de entrada vira exatamente 1 pixel
+ * de saída, na mesma dimensão. YCbCr 4:4:4 (croma sem subamostragem).
+ *
+ * Uso:
+ *   const { encodeJpeg } = require('./jpeg-encoder.cjs')
+ *   const jpg = encodeJpeg({ width, height, rgba, quality })
+ */
+'use strict'
+
+const ZIGZAG = [
+  0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20,
+  13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59, 52,
+  45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+]
+
+// Tabelas de quantização base (anexo K do JPEG), escaladas pela qualidade no
+// padrão do libjpeg (quality 1-100).
+const LUMA_BASE = [
+   prettier-ignore
+  16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56,
+  14, 17, 22, 29, 51, 87, 80, 62, 18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113,
+  46, 49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99,
+]
+const CHROMA_BASE = [
+  17, 18, 24, 47, 92, 0, 0, 0, 18, 21, 26, 66, 99, 99, 99, 99, 24, 26, 56, 99, 99, 99, 99, 99, 47,
+  66, 99, 99, 99, 64, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99,
+  99,  [11, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99,
+]

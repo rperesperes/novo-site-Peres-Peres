@@ -1,6 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const zlib = require('zlib')
+const { generateShareJpeg } = require('./share-art-jpeg.cjs')
 
 // Parse PNG image from favicon.ico
 const icoPath = path.resolve(__dirname, '../public/favicon.ico')
@@ -385,14 +386,18 @@ if (fs.existsSync(ogImageSource)) {
 //    dimensão é largura mínima de 1200 pixels, checada pelo cabeçalho PNG
 //    (IHDR); abaixo disso, o prebuild falha nomeando o arquivo.
 const shareArtSources = [
-  ['src/assets/holdings-familiares-d0690.png', 'holdings-familiares.png'],
-  ['src/assets/reforma-tributaria-e19cb.png', 'reforma-tributaria.png'],
-  ['src/assets/servicos-05631.png', 'servicos.png'],
+  [
+    'holdings-familiares-e-patrimoniais',
+    'src/assets/holdings-familiares-d0690.png',
+    'holdings-familiares.png',
+  ],
+  ['reforma-tributaria', 'src/assets/reforma-tributaria-e19cb.png', 'reforma-tributaria.png'],
+  ['servicos', 'src/assets/servicos-05631.png', 'servicos.png'],
 ]
 
 const MIN_SHARE_ART_WIDTH = 1200
 
-for (const [sourceRel, destName] of shareArtSources) {
+for (const [route, sourceRel, destName] of shareArtSources) {
   const artSource = path.resolve(__dirname, '..', sourceRel)
   const artDest = path.resolve(__dirname, '../public/share', destName)
 
@@ -413,4 +418,8 @@ for (const [sourceRel, destName] of shareArtSources) {
   console.log(
     `Share art ${destName}: cópia fiel ${sourceWidth}x${sourceHeight} (${(artBuf.length / 1024).toFixed(1)} KB) em ${artDest}`,
   )
+
+  // Entrega leve: JPEG de mesmo nome (.jpg), mesma dimensão, qualidade alta,
+  // abaixo de 250 KB (com falha se passar de 300 KB). O PNG fiel permanece.
+  generateShareJpeg(route, sourceRel, destName.replace(/\.png$/, ''))
 }
