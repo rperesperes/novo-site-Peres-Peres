@@ -14,6 +14,15 @@ import { Suspense } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { AppRoutes } from '@/AppRoutes'
+import { DEFAULT_SHARE_IMAGE, ShareImage } from '@/share/share-image'
+
+/**
+ * Imagem de compartilhamento social da rota (og:image). Quando a rota ganha
+ * arte própria, basta trocar o valor de ogImage dela por { file:
+ * '/share/nome.png', width: X, height: Y, alt: '...', type: 'image/png' } e
+ * colocar o arquivo em public/share/ mantendo o resto da tabela igual.
+ */
+const ogImageDefault = (): ShareImage => DEFAULT_SHARE_IMAGE
 
 export interface PrerenderedPage {
   /** HTML renderizado do corpo da rota (para dentro de <div id="root">). */
@@ -27,7 +36,7 @@ export interface PrerenderedPage {
     robots?: string
   }
   /** Etiquetas de compartilhamento social (og:*) da página. */
-  share: { ogTitle: string; ogDescription: string; ogUrl: string }
+  share: { ogTitle: string; ogDescription: string; ogUrl: string; ogImage: ShareImage }
   /** Caminhos dos JSON-LDs extras que a página registra via useEffect. */
   jsonLdIds: string[]
 }
@@ -87,6 +96,8 @@ const SEO_BY_ROUTE: Record<
     /** Compartilhamento social: OBRIGATÓRIO por rota (o build falha sem ele). */
     ogTitle: string
     ogDescription: string
+    /** Imagem de compartilhamento (og:image) da rota, com dimensões, alt e tipo. */
+    ogImage: ShareImage
     /** Data da última revisão do conteúdo, ISO 8601 (sincronizada com o useSeo). */
     dateModified?: string
     /** Diretiva robots (ex. "noindex, nofollow") de páginas não indexáveis. */
@@ -101,6 +112,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'PERES PERES Consultoria & Contabilidade em Brasília',
     ogDescription:
       'Contabilidade consultiva e estratégica para empresas, de Brasília para todo o Brasil. Responsável Rafael Peres Peres Nunes Altoé (CRC 027704).',
+    ogImage: ogImageDefault(),
   },
   '/servicos': {
     title: 'Serviços Contábeis e Tributários | PERES PERES Consultoria & Contabilidade',
@@ -110,6 +122,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Serviços de Contabilidade Consultiva',
     ogDescription:
       'Serviços de contabilidade consultiva em Brasília e em todo o Brasil, com consultoria tributária, recuperação de créditos, área trabalhista e societária.',
+    ogImage: ogImageDefault(),
   },
   '/mei-completo': {
     title: 'MEI Completo | PERES PERES Consultoria & Contabilidade',
@@ -119,6 +132,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'MEI Completo: obrigações em dia e dúvidas respondidas',
     ogDescription:
       'Abertura, obrigações em dia e dúvidas respondidas por quem entende. Apoio para crescer ou para sair do MEI, com contador responsável técnico por trás de cada entrega.',
+    ogImage: ogImageDefault(),
   },
   '/sobre': {
     title: 'Sobre Nós e Equipe Técnica | PERES PERES Consultoria & Contabilidade',
@@ -128,6 +142,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Sobre a PERES PERES',
     ogDescription:
       'A história e o corpo técnico da PERES PERES Consultoria & Contabilidade em Brasília, sob responsabilidade de Rafael Peres Peres Nunes Altoé, CRC 027704.',
+    ogImage: ogImageDefault(),
   },
   '/profissoes-regulamentadas/advogados': {
     title: 'Contabilidade para Advogados e Escritórios de Advocacia',
@@ -137,6 +152,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Advogados e Sociedades de Advocacia',
     ogDescription:
       'Contabilidade para advogados e sociedades de advocacia, com honorários, retenções, ISS e regras do regime aplicadas ao dia a dia do escritório.',
+    ogImage: ogImageDefault(),
   },
   '/profissoes-regulamentadas/medicos': {
     title: 'Contabilidade para Médicos: Simples, Fator R e Pró-labore',
@@ -146,6 +162,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Médicos: regime, Fator R e pró-labore',
     ogDescription:
       'Contabilidade para médicos com escolha de regime, Fator R, pró-labore e distribuição de lucros aplicados ao dia a dia do consultório.',
+    ogImage: ogImageDefault(),
   },
   '/profissoes-regulamentadas/psicologos': {
     title: 'Contabilidade para Psicólogos: CNAE, Simples e CRP',
@@ -155,6 +172,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Psicólogos',
     ogDescription:
       'Contabilidade para psicólogos que atendem como pessoa jurídica, com CNAE correto, enquadramento no Simples Nacional e obrigações junto ao CRP.',
+    ogImage: ogImageDefault(),
   },
   '/profissoes-regulamentadas/engenheiros': {
     title: 'Contabilidade para Engenheiros: CNAE, Fator R e Retenções',
@@ -164,6 +182,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Engenheiros e Empresas de Engenharia',
     ogDescription:
       'Contabilidade para engenheiros e empresas de engenharia, com Fator R no Simples, retenções de contratantes e receita por medição aplicadas à rotina.',
+    ogImage: ogImageDefault(),
   },
   '/profissoes-regulamentadas/arquitetos': {
     title: 'Contabilidade para Arquitetos: CNAE, Fator R e Retenções',
@@ -173,6 +192,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Arquitetos e Escritórios de Arquitetura',
     ogDescription:
       'Contabilidade para arquitetos e escritórios de arquitetura, com Fator R no Simples, retenções de clientes e receita por projeto aplicadas à rotina.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-agencias-de-publicidade': {
     title: 'Contabilidade para Agências de Publicidade: CNAE e ISS',
@@ -182,6 +202,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Agências de Publicidade',
     ogDescription:
       'Contabilidade para agências de publicidade, com separação de mídia e comissão, retenções da cadeia criativa e margem por job organizadas no caixa.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-educacao-e-treinamentos': {
     title: 'Contabilidade para Escolas e Cursos: CNAE e Imunidade',
@@ -191,6 +212,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Escolas e Cursos',
     ogDescription:
       'Contabilidade para escolas e cursos, com enquadramento, imunidade, sazonalidade de matrículas e folha docente tratados em linguagem clara.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-ecommerce': {
     title: 'Contabilidade para E-commerce: Regime, ICMS e Sublimite',
@@ -200,6 +222,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para E-commerce',
     ogDescription:
       'Contabilidade para e-commerce e lojas virtuais, com ICMS interestadual, DIFAL, marketplaces, estoque e precificação tratados sem cobranças indevidas.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-startups-e-tech': {
     title: 'Contabilidade para Startups e Tech: CNAE, SaaS e Vesting',
@@ -209,6 +232,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Startups e Empresas de Tecnologia',
     ogDescription:
       'Contabilidade para startups e empresas de tecnologia, com enquadramento, SaaS, vesting de sócios e números prontos para o investidor.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-clinicas-medicas': {
     title: 'Contabilidade para Clínicas Médicas: Fator R e ISS',
@@ -218,6 +242,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Clínicas Médicas',
     ogDescription:
       'Contabilidade para clínicas médicas, com Fator R no Simples, equiparação hospitalar, créditos sobre insumos e folha de profissionais em dia.',
+    ogImage: ogImageDefault(),
   },
   '/contabilidade-para-agencias-de-viagem': {
     title: 'Contabilidade para Agências de Viagem: CNAE e Câmbio',
@@ -227,6 +252,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Contabilidade para Agências de Viagem',
     ogDescription:
       'Contabilidade para agências de viagem, com separação entre comissão e repasse, câmbio, pacotes antecipados e cancelamentos tratados com regras claras.',
+    ogImage: ogImageDefault(),
   },
   '/reforma-tributaria': {
     title: 'Reforma Tributária: o que muda para a sua empresa até 2033',
@@ -237,6 +263,7 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
     dateModified: '2026-11-27',
+    ogImage: ogImageDefault(),
   },
   '/casos': {
     title: 'Casos de Sucesso | PERES PERES Consultoria & Contabilidade',
@@ -246,6 +273,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Casos de Sucesso | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Casos reais de consultoria tributária, recuperação de créditos e estruturação societária conduzidos pela PERES PERES Consultoria & Contabilidade.',
+    ogImage: ogImageDefault(),
   },
   '/recursos': {
     title: 'Recursos e Materiais Gratuitos | PERES PERES Consultoria & Contabilidade',
@@ -255,6 +283,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Recursos e Materiais Gratuitos | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Baixe guias, modelos e materiais técnicos sobre tributação, gestão contábil e obrigações fiscais preparados pela PERES PERES Consultoria & Contabilidade.',
+    ogImage: ogImageDefault(),
   },
   '/politica-de-privacidade': {
     title: 'Política de Privacidade | PERES PERES Consultoria & Contabilidade',
@@ -264,6 +293,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Política de Privacidade | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
+    ogImage: ogImageDefault(),
   },
   '/contato': {
     title: 'Fale Conosco | PERES PERES Consultoria & Contabilidade',
@@ -273,6 +303,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Fale Conosco',
     ogDescription:
       'Canais de atendimento da PERES PERES Consultoria & Contabilidade: WhatsApp, telefone, e-mail e formulário, com responsabilidade técnica de Rafael Peres Peres Nunes Altoé, CRC 027704.',
+    ogImage: ogImageDefault(),
   },
   '/obrigado': {
     title: 'Recebemos sua mensagem | PERES PERES Consultoria & Contabilidade',
@@ -283,6 +314,7 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
     robots: 'noindex, nofollow',
+    ogImage: ogImageDefault(),
   },
   '/trabalhe-conosco': {
     title: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
@@ -292,6 +324,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Vagas abertas na PERES PERES Consultoria & Contabilidade, com modalidade, contrato e etapa do processo seletivo descritos em cada oportunidade.',
+    ogImage: ogImageDefault(),
   },
   '/entrar': {
     title: 'Entrar | PERES PERES Consultoria & Contabilidade',
@@ -301,6 +334,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Entrar | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
+    ogImage: ogImageDefault(),
   },
   '/servicos/certificado-digital': {
     title: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
@@ -310,6 +344,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Emissão e renovação de certificado digital e-CNPJ e e-CPF com apoio da PERES PERES Consultoria & Contabilidade, sem burocracia para a sua empresa.',
+    ogImage: ogImageDefault(),
   },
   '/servicos/registro-de-marcas': {
     title: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
@@ -319,6 +354,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
+    ogImage: ogImageDefault(),
   },
   '/servicos/inteligencia-financeira': {
     title: 'Inteligência Financeira | PERES PERES Consultoria & Contabilidade',
@@ -328,6 +364,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Inteligência Financeira | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Inteligência financeira aplicada à gestão da empresa, com indicadores, fluxo de caixa e leitura de números organizados pela equipe contábil.',
+    ogImage: ogImageDefault(),
   },
   '/perdao-divida-mei': {
     title: 'Perdão das dívidas do MEI | PERES PERES Consultoria & Contabilidade',
@@ -337,6 +374,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Perdão das dívidas do MEI | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Lei Complementar 238 de 2026 perdoa dívidas da contribuição previdenciária do MEI: o que é alcançado, a condição dos seis meses e os próximos passos.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras': {
     title:
@@ -348,6 +386,7 @@ const SEO_BY_ROUTE: Record<
       'Calculadoras Tributárias e Trabalhistas Gratuitas | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Calculadoras tributárias e trabalhistas com alíquotas oficiais de 2026: Fator R, Custo de Funcionário CLT, PJ vs CLT, IRPF, Simples Nacional e mais.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/fator-r': {
     title: 'Calculadora de Fator R | PERES PERES Consultoria & Contabilidade',
@@ -357,6 +396,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora de Fator R | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Estimativa do Fator R a partir da folha de salários e do faturamento dos últimos doze meses, para definir a alíquota do Simples Nacional da empresa.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/simples-nacional-ou-lucro-presumido': {
     title:
@@ -368,6 +408,7 @@ const SEO_BY_ROUTE: Record<
       'Calculadora Simples Nacional ou Lucro Presumido | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Comparativo de imposto devido no Simples Nacional e no Lucro Presumido a partir do faturamento, da folha e das despesas informadas pela empresa.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/custo-de-funcionario-clt': {
     title: 'Calculadora de Custo de Funcionário CLT | PERES PERES Consultoria & Contabilidade',
@@ -377,6 +418,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora de Custo de Funcionário CLT | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Cálculo do custo mensal de um funcionário CLT com salário, encargos, INSS, FGTS, férias, 13º e provisões, a partir do valor do salário bruto informado.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/pj-ou-clt': {
     title: 'Calculadora PJ ou CLT | PERES PERES Consultoria & Contabilidade',
@@ -386,6 +428,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora PJ ou CLT | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Comparativo entre atuar como pessoa jurídica e como empregado CLT, com estimativa de impostos, encargos e valor líquido recebido em cada regime.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/simples-nacional-hibrido': {
     title: 'Calculadora Simples Nacional Híbrido | PERES PERES Consultoria & Contabilidade',
@@ -395,6 +438,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora Simples Nacional Híbrido | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Simulação da composição híbrida de receitas no Simples Nacional, separando atividades por anexo e mostrando a alíquota efetiva de cada faixa.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/juros-de-mora-de-tributos': {
     title: 'Calculadora de Juros de Mora de Tributos | PERES PERES Consultoria & Contabilidade',
@@ -404,6 +448,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora de Juros de Mora de Tributos | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Cálculo de juros pela Selic acumulada e multa de mora sobre tributos federais em atraso, com memória de cálculo mês a mês do período devedor.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/irpf-e-restituicao': {
     title: 'Calculadora IRPF e Restituição | PERES PERES Consultoria & Contabilidade',
@@ -413,6 +458,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora IRPF e Restituição | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Cálculo do IRPF anual com deduções legais, alíquota efetiva e memória aberta pela tabela progressiva da Receita Federal, com estimativa de restituição.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/juros-de-financiamento': {
     title: 'Calculadora de Juros de Financiamento | PERES PERES Consultoria & Contabilidade',
@@ -422,6 +468,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora de Juros de Financiamento | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Comparativo entre os sistemas Price e SAC em financiamento imobiliário, com projeção de parcelas, juros acumulados e evolução do saldo devedor.',
+    ogImage: ogImageDefault(),
   },
   '/calculadoras/pro-labore-ou-dividendos': {
     title: 'Calculadora Pró-labore ou Dividendos | PERES PERES Consultoria & Contabilidade',
@@ -431,6 +478,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Calculadora Pró-labore ou Dividendos | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Avaliação de INSS e imposto de renda sobre pró-labore e sobre a distribuição de lucros, considerando a retenção que incide acima de 50 mil reais.',
+    ogImage: ogImageDefault(),
   },
   '/holdings-familiares-e-patrimoniais': {
     title: 'Estruturação de Holdings Familiares e Planejamento Patrimonial',
@@ -440,6 +488,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Estruturação de Holdings Familiares e Planejamento Patrimonial',
     ogDescription:
       'Estruturação de holdings familiares com desenho societário, sucessão e impacto fiscal avaliados juntos, para planejar família e patrimônio sem improviso.',
+    ogImage: ogImageDefault(),
   },
 }
 
@@ -480,6 +529,7 @@ export function renderRoute(path: string): PrerenderedPage {
   if (!seo.canonical) missingFields.push('canonical (endereço canônico)')
   if (!seo.ogTitle) missingFields.push('ogTitle (título de compartilhamento)')
   if (!seo.ogDescription) missingFields.push('ogDescription (descrição de compartilhamento)')
+  if (!seo.ogImage) missingFields.push('ogImage (imagem de compartilhamento)')
   if (missingFields.length > 0) {
     throw new Error(
       `prerender: rota ${path} sem etiqueta própria em SEO_BY_ROUTE: ${missingFields.join('; ')}`,
@@ -513,6 +563,7 @@ export function renderRoute(path: string): PrerenderedPage {
       ogTitle: seo.ogTitle,
       ogDescription: seo.ogDescription,
       ogUrl: seo.canonical,
+      ogImage: seo.ogImage,
     },
     jsonLdIds: JSONLD_IDS_BY_ROUTE[path] || [],
   }

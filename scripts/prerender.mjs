@@ -98,6 +98,66 @@ function writeRouteFile(route, html, bodyHtml, seo, share, jsonLdScripts) {
     /<meta\b[^>]*property=["']og:description["'][^>]*>/i,
     `<meta property="og:description" content="${escapeHtml(share.ogDescription)}" />`,
   )
+
+  // 4b. head: og:image e complementos (width, height, alt, type) da rota,
+  //     mais twitter:image. A imagem vive em public/ e o arquivo referenciado
+  //     PRECISA existir, para o robô de WhatsApp e de LinkedIn não ler 404.
+  const ogImage = share.ogImage
+  if (
+    !ogImage ||
+    !ogImage.file ||
+    !ogImage.width ||
+    !ogImage.height ||
+    !ogImage.alt ||
+    !ogImage.type
+  ) {
+    throw new Error(
+      `prerender: rota ${route} com ogImage incompleta (exige file, width, height, alt e type)`,
+    )
+  }
+  if (!/\/share\//.test(ogImage.file)) {
+    throw new Error(
+      `prerender: rota ${route} com ogImage.file fora da pasta pública de compartilhamento (esperado /share/<arquivo>): ${ogImage.file}`,
+    )
+  }
+  const ogImageDiskPath = path.join(root, 'public', ogImage.file.replace(/^\//, ''))
+  if (!fs.existsSync(ogImageDiskPath)) {
+    throw new Error(
+      `prerender: rota ${route} aponta ogImage para arquivo inexistente: ${ogImage.file} (esperado em public${ogImage.file})`,
+    )
+  }
+  const ogImageAbsoluteUrl = `https://peresperes.com.br${ogImage.file}`
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*property=["']og:image["'][^>]*>/i,
+    `<meta property="og:image" content="${escapeHtml(ogImageAbsoluteUrl)}" />`,
+  )
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*property=["']og:image:width["'][^>]*>/i,
+    `<meta property="og:image:width" content="${ogImage.width}" />`,
+  )
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*property=["']og:image:height["'][^>]*>/i,
+    `<meta property="og:image:height" content="${ogImage.height}" />`,
+  )
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*property=["']og:image:alt["'][^>]*>/i,
+    `<meta property="og:image:alt" content="${escapeHtml(ogImage.alt)}" />`,
+  )
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*property=["']og:image:type["'][^>]*>/i,
+    `<meta property="og:image:type" content="${escapeHtml(ogImage.type)}" />`,
+  )
+  out = replaceTag(
+    out,
+    /<meta\b[^>]*name=["']twitter:image["'][^>]*>/i,
+    `<meta name="twitter:image" content="${escapeHtml(ogImageAbsoluteUrl)}" />`,
+  )
+
   out = replaceTag(
     out,
     /<meta\b[^>]*name=["']twitter:title["'][^>]*>/i,
