@@ -124,8 +124,8 @@ const SEO_BY_ROUTE: Record<
       'Serviços de contabilidade consultiva em Brasília e em todo o Brasil, com consultoria tributária, recuperação de créditos, área trabalhista e societária.',
     ogImage: {
       file: '/share/servicos.png',
-      width: 1200,
-      height: 630,
+      width: 1536,
+      height: 864,
       alt: 'Arte de compartilhamento da página Serviços Contábeis: consultoria, créditos e planejamento tributário',
       type: 'image/png',
     },
@@ -271,8 +271,8 @@ const SEO_BY_ROUTE: Record<
     dateModified: '2026-11-27',
     ogImage: {
       file: '/share/reforma-tributaria.png',
-      width: 1200,
-      height: 630,
+      width: 1536,
+      height: 864,
       alt: 'Arte de compartilhamento da página Reforma Tributária: o que muda para a sua empresa até 2033',
       type: 'image/png',
     },
@@ -502,8 +502,8 @@ const SEO_BY_ROUTE: Record<
       'Estruturação de holdings familiares com desenho societário, sucessão e impacto fiscal avaliados juntos, para planejar família e patrimônio sem improviso.',
     ogImage: {
       file: '/share/holdings-familiares.png',
-      width: 1200,
-      height: 630,
+      width: 1536,
+      height: 864,
       alt: 'Arte de compartilhamento da página Holdings Familiares: estruturação e planejamento patrimonial da PERES PERES',
       type: 'image/png',
     },

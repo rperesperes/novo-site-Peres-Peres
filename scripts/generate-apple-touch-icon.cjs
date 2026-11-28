@@ -380,11 +380,17 @@ if (fs.existsSync(ogImageSource)) {
 //    para public/share/ com o nome estável declarado na tabela SEO_BY_ROUTE de
 //    src/ssr/prerender-entry.tsx. Faltar a fonte falha o prebuild, como o resto
 //    das imagens de compartilhamento.
+//    CÓPIA FIEL: nada de redimensionamento, recorte ou barras de fundo; o
+//    arquivo publicado é byte a byte o original enviado. A única exigência de
+//    dimensão é largura mínima de 1200 pixels, checada pelo cabeçalho PNG
+//    (IHDR); abaixo disso, o prebuild falha nomeando o arquivo.
 const shareArtSources = [
   ['src/assets/holdings-familiares-d0690.png', 'holdings-familiares.png'],
   ['src/assets/reforma-tributaria-e19cb.png', 'reforma-tributaria.png'],
   ['src/assets/servicos-05631.png', 'servicos.png'],
 ]
+
+const MIN_SHARE_ART_WIDTH = 1200
 
 for (const [sourceRel, destName] of shareArtSources) {
   const artSource = path.resolve(__dirname, '..', sourceRel)
@@ -393,49 +399,18 @@ for (const [sourceRel, destName] of shareArtSources) {
   if (!fs.existsSync(artSource)) {
     throw new Error(`og:image art source not found: ${sourceRel}`)
   }
-  // As artes chegam em alta resolução (1536x864) e o registro og:image é
-  // 1200x630: redimensiona aqui, uma única vez por build, para o arquivo em
-  // public/share/ bater exatamente com o que a tabela SEO_BY_ROUTE declara.
-  // Encaixe proporcional centrado, sem distorção, com o fundo preenchido pela
-  // cor do canto da própria arte (preto), para não criar emenda visível.
   const artBuf = fs.readFileSync(artSource)
   const sourceWidth = artBuf.readUInt32BE(16)
   const sourceHeight = artBuf.readUInt32BE(20)
-  const decodedArt = decodePngBuffer(artBuf)
-
-  const ART_W = 1200
-  const ART_H = 630
-  const cornerR = decodedArt.pixels[0]
-  const cornerG = decodedArt.pixels[1]
-  const cornerB = decodedArt.pixels[2]
-
-  const scale = Math.min(ART_W / sourceWidth, ART_H / sourceHeight)
-  const fitW = Math.round(sourceWidth * scale)
-  const fitH = Math.round(sourceHeight * scale)
-  const fitPixels = resizeBilinear(decodedArt.pixels, sourceWidth, sourceHeight, fitW, fitH)
-
-  const artPixels = Buffer.alloc(ART_W * ART_H * 4)
-  for (let i = 0; i < ART_W * ART_H; i++) {
-    artPixels[i * 4] = cornerR
-    artPixels[i * 4 + 1] = cornerG
-    artPixels[i * 4 + 2] = cornerB
-    artPixels[i * 4 + 3] = 255
-  }
-  const offsetX = Math.round((ART_W - fitW) / 2)
-  const offsetY = Math.round((ART_H - fitH) / 2)
-  for (let y = 0; y < fitH; y++) {
-    fitPixels.copy(
-      artPixels,
-      (offsetY + y) * ART_W * 4 + offsetX * 4,
-      y * fitW * 4,
-      (y + 1) * fitW * 4,
+  if (sourceWidth < MIN_SHARE_ART_WIDTH) {
+    throw new Error(
+      `og:image art ${sourceRel} (destino public/share/${destName}) tem apenas ${sourceWidth}px de largura; mínimo exigido: ${MIN_SHARE_ART_WIDTH}px`,
     )
   }
 
-  const artPng = encodePngRgba(artPixels, ART_W, ART_H)
   fs.mkdirSync(path.dirname(artDest), { recursive: true })
-  fs.writeFileSync(artDest, artPng)
+  fs.copyFileSync(artSource, artDest)
   console.log(
-    `Share art ${destName}: ${sourceWidth}x${sourceHeight} -> ${ART_W}x${ART_H} em ${artDest}`,
+    `Share art ${destName}: cópia fiel ${sourceWidth}x${sourceHeight} (${(artBuf.length / 1024).toFixed(1)} KB) em ${artDest}`,
   )
 }
