@@ -360,3 +360,17 @@ if (fs.existsSync(logoSource)) {
   fs.copyFileSync(logo560Asset, logoDest)
   console.log(`Copied 560w logo to ${logoDest}`)
 }
+
+// 3) Imagem de compartilhamento padrão (og:image) em public/share/
+//    Copia o logo oficial (public/og-image.png) para public/share/logo-peresperes.png
+//    para as etiquetas og:image do site apontarem para um arquivo estável.
+const ogImageSource = path.resolve(__dirname, '../public/og-image.png')
+const ogImageDest = path.resolve(__dirname, '../public/share/logo-peresperes.png')
+
+if (fs.existsSync(ogImageSource)) {
+  fs.mkdirSync(path.dirname(ogImageDest), { recursive: true })
+  fs.copyFileSync(ogImageSource, ogImageDest)
+  console.log(`Copied default og:image to ${ogImageDest}`)
+} else {
+  throw new Error(`og:image source not found: ${ogImageSource}`)
+}
