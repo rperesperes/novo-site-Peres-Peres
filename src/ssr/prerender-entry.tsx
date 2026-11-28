@@ -122,7 +122,13 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Serviços de Contabilidade Consultiva',
     ogDescription:
       'Serviços de contabilidade consultiva em Brasília e em todo o Brasil, com consultoria tributária, recuperação de créditos, área trabalhista e societária.',
-    ogImage: ogImageDefault(),
+    ogImage: {
+      file: '/share/servicos.png',
+      width: 1200,
+      height: 630,
+      alt: 'Arte de compartilhamento da página Serviços Contábeis: consultoria, créditos e planejamento tributário',
+      type: 'image/png',
+    },
   },
   '/mei-completo': {
     title: 'MEI Completo | PERES PERES Consultoria & Contabilidade',
@@ -263,7 +269,13 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
     dateModified: '2026-11-27',
-    ogImage: ogImageDefault(),
+    ogImage: {
+      file: '/share/reforma-tributaria.png',
+      width: 1200,
+      height: 630,
+      alt: 'Arte de compartilhamento da página Reforma Tributária: o que muda para a sua empresa até 2033',
+      type: 'image/png',
+    },
   },
   '/casos': {
     title: 'Casos de Sucesso | PERES PERES Consultoria & Contabilidade',
@@ -488,7 +500,13 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Estruturação de Holdings Familiares e Planejamento Patrimonial',
     ogDescription:
       'Estruturação de holdings familiares com desenho societário, sucessão e impacto fiscal avaliados juntos, para planejar família e patrimônio sem improviso.',
-    ogImage: ogImageDefault(),
+    ogImage: {
+      file: '/share/holdings-familiares.png',
+      width: 1200,
+      height: 630,
+      alt: 'Arte de compartilhamento da página Holdings Familiares: estruturação e planejamento patrimonial da PERES PERES',
+      type: 'image/png',
+    },
   },
 }
 
