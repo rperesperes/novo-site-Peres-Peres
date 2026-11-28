@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ChevronRight,
   Mail,
@@ -20,6 +20,7 @@ import { createContactRequest, isValidEmail } from '@/services/contact_requests'
 
 export default function Contact() {
   const whatsappUrl = SITE_INFO.whatsappUrl
+  const navigate = useNavigate()
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
@@ -66,10 +67,7 @@ export default function Contact() {
         source_page: currentUrl,
       })
       setStatus('success')
-      setNome('')
-      setEmail('')
-      setTelefone('')
-      setMensagem('')
+      navigate('/obrigado')
     } catch (err: any) {
       console.error('Erro ao enviar contato:', err)
       setStatus('error')

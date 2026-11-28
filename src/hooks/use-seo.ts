@@ -21,6 +21,12 @@ interface SeoProps {
    * mantida em sincronia com a tabela SEO_BY_ROUTE do prerender.
    */
   dateModified?: string
+  /**
+   * Diretiva robots da página (ex. "noindex, nofollow") para páginas que não
+   * devem ser indexadas, em sincronia com a tabela SEO_BY_ROUTE do prerender.
+   * Quando omitida, a página é indexável (sem meta robots própria).
+   */
+  robots?: string
 }
 
 /**
@@ -40,6 +46,7 @@ export function useSeo({
   ogTitle,
   ogDescription,
   dateModified,
+  robots,
 }: SeoProps) {
   useEffect(() => {
     const shareTitle = ogTitle || title
@@ -114,5 +121,16 @@ export function useSeo({
       }
       linkCan.setAttribute('href', canonical)
     }
-  }, [title, description, canonical, ogTitle, ogDescription, dateModified])
+    // Diretiva robots da página (noindex, nofollow), quando informada. Sem a
+    // diretiva, a página é indexável e não recebe meta robots própria.
+    if (robots) {
+      let robotsTag = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null
+      if (!robotsTag) {
+        robotsTag = document.createElement('meta')
+        robotsTag.setAttribute('name', 'robots')
+        document.head.appendChild(robotsTag)
+      }
+      robotsTag.setAttribute('content', robots)
+    }
+  }, [title, description, canonical, ogTitle, ogDescription, dateModified, robots])
 }

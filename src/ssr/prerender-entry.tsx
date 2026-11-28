@@ -19,7 +19,13 @@ export interface PrerenderedPage {
   /** HTML renderizado do corpo da rota (para dentro de <div id="root">). */
   html: string
   /** Valores que o useSeo da página define no navegador. */
-  seo: { title: string; description: string; canonical: string; dateModified?: string }
+  seo: {
+    title: string
+    description: string
+    canonical: string
+    dateModified?: string
+    robots?: string
+  }
   /** Etiquetas de compartilhamento social (og:*) da página. */
   share: { ogTitle: string; ogDescription: string; ogUrl: string }
   /** Caminhos dos JSON-LDs extras que a página registra via useEffect. */
@@ -50,6 +56,7 @@ export const ROUTES = [
   '/contato',
   '/trabalhe-conosco',
   '/entrar',
+  '/obrigado',
   '/servicos/certificado-digital',
   '/servicos/registro-de-marcas',
   '/servicos/inteligencia-financeira',
@@ -82,6 +89,8 @@ const SEO_BY_ROUTE: Record<
     ogDescription: string
     /** Data da última revisão do conteúdo, ISO 8601 (sincronizada com o useSeo). */
     dateModified?: string
+    /** Diretiva robots (ex. "noindex, nofollow") de páginas não indexáveis. */
+    robots?: string
   }
 > = {
   '/': {
@@ -257,13 +266,23 @@ const SEO_BY_ROUTE: Record<
       'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
   },
   '/contato': {
-    title: 'Contato | PERES PERES Consultoria & Contabilidade',
+    title: 'Fale Conosco | PERES PERES Consultoria & Contabilidade',
     description:
-      'Fale com a PERES PERES Consultoria & Contabilidade por WhatsApp, telefone ou e-mail e envie sua dúvida contábil ou tributária para a equipe em Brasília.',
+      'Canais de atendimento da PERES PERES Consultoria & Contabilidade: WhatsApp, telefone, e-mail e formulário, com responsabilidade técnica de Rafael Peres Peres Nunes Altoé, CRC 027704.',
     canonical: 'https://peresperes.com.br/contato',
-    ogTitle: 'Contato | PERES PERES Consultoria & Contabilidade',
+    ogTitle: 'Fale Conosco',
     ogDescription:
-      'Fale com a PERES PERES Consultoria & Contabilidade por WhatsApp, telefone ou e-mail e envie sua dúvida contábil ou tributária para a equipe em Brasília.',
+      'Canais de atendimento da PERES PERES Consultoria & Contabilidade: WhatsApp, telefone, e-mail e formulário, com responsabilidade técnica de Rafael Peres Peres Nunes Altoé, CRC 027704.',
+  },
+  '/obrigado': {
+    title: 'Recebemos sua mensagem | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
+    canonical: 'https://peresperes.com.br/obrigado',
+    ogTitle: 'Recebemos sua mensagem',
+    ogDescription:
+      'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
+    robots: 'noindex, nofollow',
   },
   '/trabalhe-conosco': {
     title: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',

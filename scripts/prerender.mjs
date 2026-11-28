@@ -57,6 +57,16 @@ function writeRouteFile(route, html, bodyHtml, seo, share, jsonLdScripts) {
     `<title>${escapeHtml(seo.title)}</title>`,
   )
 
+  // 1b. head: meta robots da rota, quando ela define diretiva (ex. noindex).
+  //     Rotas sem diretiva seguem indexáveis e não recebem a tag.
+  if (seo.robots) {
+    out = replaceTag(
+      out,
+      /<head>/i,
+      `<head>\n    <meta name="robots" content="${escapeHtml(seo.robots)}" />`,
+    )
+  }
+
   // 2. head: meta description da rota
   out = replaceTag(
     out,

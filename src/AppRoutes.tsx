@@ -24,6 +24,7 @@ import CaseDetail from './pages/CaseDetail'
 
 import Resources from './pages/Resources'
 import Contact from './pages/Contact'
+import Obrigado from './pages/Obrigado'
 import CalculatorsHub from './pages/CalculatorsHub'
 import CalculatorDetail from './pages/CalculatorDetail'
 import FatorRCalculator from './pages/FatorRCalculator'
@@ -79,6 +80,7 @@ export const AppRoutes = () => (
           <Route path="/casos/:slug" element={<CaseDetail />} />
           <Route path="/recursos" element={<Resources />} />
           <Route path="/contato" element={<Contact />} />
+          <Route path="/obrigado" element={<Obrigado />} />
           <Route path="/entrar" element={<Entrar />} />
           <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
           <Route path="/contabilidade-para-clinicas-medicas" element={<ClinicasMedicasSegment />} />
