@@ -16,6 +16,13 @@ import { StaticRouter } from 'react-router'
 import { AppRoutes } from '@/AppRoutes'
 import { DEFAULT_SHARE_IMAGE, ShareImage } from '@/share/share-image'
 
+// Dependência do prebuild (scripts/share-art-jpeg.cjs, etapa de entrega JPEG
+// das artes de compartilhamento). O instalador da plataforma detecta
+// dependências a partir dos imports no código, e scripts .cjs de prebuild não
+// são analisados por ele; este módulo roda só no servidor (prerender), nunca
+// vai ao bundle do navegador e mantém a dependência declarada.
+import 'jimp'
+
 /**
  * Imagem de compartilhamento social da rota (og:image). Quando a rota ganha
  * arte própria, basta trocar o valor de ogImage dela por { file:

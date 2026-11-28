@@ -1,7 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const zlib = require('zlib')
-const { generateShareJpeg } = require('./share-art-jpeg.cjs')
+const { run: generateAllShareJpegs } = require('./share-art-jpeg.cjs')
 
 // Parse PNG image from favicon.ico
 const icoPath = path.resolve(__dirname, '../public/favicon.ico')
@@ -418,8 +418,14 @@ for (const [route, sourceRel, destName] of shareArtSources) {
   console.log(
     `Share art ${destName}: cópia fiel ${sourceWidth}x${sourceHeight} (${(artBuf.length / 1024).toFixed(1)} KB) em ${artDest}`,
   )
-
-  // Entrega leve: JPEG de mesmo nome (.jpg), mesma dimensão, qualidade alta,
-  // abaixo de 250 KB (com falha se passar de 300 KB). O PNG fiel permanece.
-  generateShareJpeg(route, sourceRel, destName.replace(/\.png$/, ''))
 }
+
+// Entrega leve: JPEG de mesmo nome (.jpg), mesma dimensão, qualidade alta,
+// abaixo de 250 KB (com falha se passar de 300 KB), gerado por jimp a partir
+// do MESMO PNG de origem (que já foi copiado fiel acima). O PNG fiel fica.
+// SÓ RODA DEPOIS de todos os PNGs copiados: a pasta public/share/ nunca fica
+// com a tabela apontando para arquivo inexistente durante a execução.
+generateAllShareJpegs().catch((err) => {
+  console.error(err?.message || err)
+  process.exit(1)
+})

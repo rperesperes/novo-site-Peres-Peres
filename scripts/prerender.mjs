@@ -126,6 +126,24 @@ function writeRouteFile(route, html, bodyHtml, seo, share, jsonLdScripts) {
       `prerender: rota ${route} aponta ogImage para arquivo inexistente: ${ogImage.file} (esperado em public${ogImage.file})`,
     )
   }
+  // Arte própria (qualquer imagem em /share/ que não seja o logo padrão
+  // 700x550): exige largura mínima de 1200px declarada e arquivo publicado
+  // dentro do teto de 300 KB. Falha o build nomeando rota e arquivo.
+  const DEFAULT_SHARE_FILE = '/share/logo-peresperes.png'
+  const SHARE_ART_MAX_BYTES = 300 * 1024
+  if (ogImage.file !== DEFAULT_SHARE_FILE) {
+    if (ogImage.width < 1200) {
+      throw new Error(
+        `prerender: rota ${route} com arte própria ${ogImage.file} de apenas ${ogImage.width}px de largura (mínimo exigido: 1200px)`,
+      )
+    }
+    const ogImageBytes = fs.statSync(ogImageDiskPath).size
+    if (ogImageBytes > SHARE_ART_MAX_BYTES) {
+      throw new Error(
+        `prerender: rota ${route} com arte própria ${ogImage.file} de ${(ogImageBytes / 1024).toFixed(1)} KB, acima do teto de ${Math.round(SHARE_ART_MAX_BYTES / 1024)} KB`,
+      )
+    }
+  }
   const ogImageAbsoluteUrl = `https://peresperes.com.br${ogImage.file}`
   out = replaceTag(
     out,
