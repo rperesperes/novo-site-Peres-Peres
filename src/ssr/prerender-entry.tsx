@@ -44,6 +44,26 @@ export const ROUTES = [
   '/contabilidade-para-agencias-de-viagem',
   '/holdings-familiares-e-patrimoniais',
   '/reforma-tributaria',
+  '/casos',
+  '/recursos',
+  '/politica-de-privacidade',
+  '/contato',
+  '/trabalhe-conosco',
+  '/entrar',
+  '/servicos/certificado-digital',
+  '/servicos/registro-de-marcas',
+  '/servicos/inteligencia-financeira',
+  '/perdao-divida-mei',
+  '/calculadoras',
+  '/calculadoras/fator-r',
+  '/calculadoras/simples-nacional-ou-lucro-presumido',
+  '/calculadoras/custo-de-funcionario-clt',
+  '/calculadoras/pj-ou-clt',
+  '/calculadoras/simples-nacional-hibrido',
+  '/calculadoras/juros-de-mora-de-tributos',
+  '/calculadoras/irpf-e-restituicao',
+  '/calculadoras/juros-de-financiamento',
+  '/calculadoras/pro-labore-ou-dividendos',
 ] as const
 
 /**
@@ -208,6 +228,190 @@ const SEO_BY_ROUTE: Record<
     ogDescription:
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
     dateModified: '2026-11-27',
+  },
+  '/casos': {
+    title: 'Casos de Sucesso | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Veja casos reais de consultoria tributária, recuperação de créditos e estruturação societária conduzidos pela PERES PERES Consultoria & Contabilidade.',
+    canonical: 'https://peresperes.com.br/casos',
+    ogTitle: 'Casos de Sucesso | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Casos reais de consultoria tributária, recuperação de créditos e estruturação societária conduzidos pela PERES PERES Consultoria & Contabilidade.',
+  },
+  '/recursos': {
+    title: 'Recursos e Materiais Gratuitos | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Baixe guias, modelos e materiais técnicos sobre tributação, gestão contábil e obrigações fiscais preparados pela PERES PERES Consultoria & Contabilidade.',
+    canonical: 'https://peresperes.com.br/recursos',
+    ogTitle: 'Recursos e Materiais Gratuitos | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Baixe guias, modelos e materiais técnicos sobre tributação, gestão contábil e obrigações fiscais preparados pela PERES PERES Consultoria & Contabilidade.',
+  },
+  '/politica-de-privacidade': {
+    title: 'Política de Privacidade | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
+    canonical: 'https://peresperes.com.br/politica-de-privacidade',
+    ogTitle: 'Política de Privacidade | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
+  },
+  '/contato': {
+    title: 'Contato | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Fale com a PERES PERES Consultoria & Contabilidade por WhatsApp, telefone ou e-mail e envie sua dúvida contábil ou tributária para a equipe em Brasília.',
+    canonical: 'https://peresperes.com.br/contato',
+    ogTitle: 'Contato | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Fale com a PERES PERES Consultoria & Contabilidade por WhatsApp, telefone ou e-mail e envie sua dúvida contábil ou tributária para a equipe em Brasília.',
+  },
+  '/trabalhe-conosco': {
+    title: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Vagas abertas na PERES PERES Consultoria & Contabilidade, com modalidade, contrato e etapa do processo seletivo descritos em cada oportunidade.',
+    canonical: 'https://peresperes.com.br/trabalhe-conosco',
+    ogTitle: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Vagas abertas na PERES PERES Consultoria & Contabilidade, com modalidade, contrato e etapa do processo seletivo descritos em cada oportunidade.',
+  },
+  '/entrar': {
+    title: 'Entrar | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
+    canonical: 'https://peresperes.com.br/entrar',
+    ogTitle: 'Entrar | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
+  },
+  '/servicos/certificado-digital': {
+    title: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Emissão e renovação de certificado digital e-CNPJ e e-CPF com apoio da PERES PERES Consultoria & Contabilidade, sem burocracia para a sua empresa.',
+    canonical: 'https://peresperes.com.br/servicos/certificado-digital',
+    ogTitle: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Emissão e renovação de certificado digital e-CNPJ e e-CPF com apoio da PERES PERES Consultoria & Contabilidade, sem burocracia para a sua empresa.',
+  },
+  '/servicos/registro-de-marcas': {
+    title: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
+    canonical: 'https://peresperes.com.br/servicos/registro-de-marcas',
+    ogTitle: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
+  },
+  '/servicos/inteligencia-financeira': {
+    title: 'Inteligência Financeira | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Inteligência financeira aplicada à gestão da empresa, com indicadores, fluxo de caixa e leitura de números organizados pela equipe contábil.',
+    canonical: 'https://peresperes.com.br/servicos/inteligencia-financeira',
+    ogTitle: 'Inteligência Financeira | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Inteligência financeira aplicada à gestão da empresa, com indicadores, fluxo de caixa e leitura de números organizados pela equipe contábil.',
+  },
+  '/perdao-divida-mei': {
+    title: 'Perdão das dívidas do MEI | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Entenda o perdão das dívidas da contribuição previdenciária do MEI previsto na Lei Complementar 238 de 2026: o que é perdoado, o que não é, a condição dos seis meses e a contrapartida ainda em aberto. PERES PERES Consultoria & Contabilidade.',
+    canonical: 'https://peresperes.com.br/perdao-divida-mei',
+    ogTitle: 'Perdão das dívidas do MEI | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Lei Complementar 238 de 2026 perdoa dívidas da contribuição previdenciária do MEI: o que é alcançado, a condição dos seis meses e os próximos passos.',
+  },
+  '/calculadoras': {
+    title:
+      'Calculadoras Tributárias e Trabalhistas Gratuitas | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Calculadoras tributárias e trabalhistas com alíquotas oficiais de 2026: Fator R, Custo de Funcionário CLT, PJ vs CLT, IRPF, Simples Nacional vs Lucro Presumido e mais.',
+    canonical: 'https://peresperes.com.br/calculadoras',
+    ogTitle:
+      'Calculadoras Tributárias e Trabalhistas Gratuitas | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Calculadoras tributárias e trabalhistas com alíquotas oficiais de 2026: Fator R, Custo de Funcionário CLT, PJ vs CLT, IRPF, Simples Nacional e mais.',
+  },
+  '/calculadoras/fator-r': {
+    title: 'Calculadora de Fator R | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Estimativa do Fator R a partir da folha de salários e do faturamento dos últimos doze meses, para definir a alíquota do Simples Nacional da empresa.',
+    canonical: 'https://peresperes.com.br/calculadoras/fator-r',
+    ogTitle: 'Calculadora de Fator R | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Estimativa do Fator R a partir da folha de salários e do faturamento dos últimos doze meses, para definir a alíquota do Simples Nacional da empresa.',
+  },
+  '/calculadoras/simples-nacional-ou-lucro-presumido': {
+    title:
+      'Calculadora Simples Nacional ou Lucro Presumido | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Comparativo de imposto devido no Simples Nacional e no Lucro Presumido a partir do faturamento, da folha e das despesas informadas pela empresa.',
+    canonical: 'https://peresperes.com.br/calculadoras/simples-nacional-ou-lucro-presumido',
+    ogTitle:
+      'Calculadora Simples Nacional ou Lucro Presumido | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Comparativo de imposto devido no Simples Nacional e no Lucro Presumido a partir do faturamento, da folha e das despesas informadas pela empresa.',
+  },
+  '/calculadoras/custo-de-funcionario-clt': {
+    title: 'Calculadora de Custo de Funcionário CLT | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Cálculo do custo mensal de um funcionário CLT com salário, encargos, INSS, FGTS, férias, 13º e provisões, a partir do valor do salário bruto informado.',
+    canonical: 'https://peresperes.com.br/calculadoras/custo-de-funcionario-clt',
+    ogTitle: 'Calculadora de Custo de Funcionário CLT | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Cálculo do custo mensal de um funcionário CLT com salário, encargos, INSS, FGTS, férias, 13º e provisões, a partir do valor do salário bruto informado.',
+  },
+  '/calculadoras/pj-ou-clt': {
+    title: 'Calculadora PJ ou CLT | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Comparativo entre atuar como pessoa jurídica e como empregado CLT, com estimativa de impostos, encargos e valor líquido recebido em cada regime.',
+    canonical: 'https://peresperes.com.br/calculadoras/pj-ou-clt',
+    ogTitle: 'Calculadora PJ ou CLT | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Comparativo entre atuar como pessoa jurídica e como empregado CLT, com estimativa de impostos, encargos e valor líquido recebido em cada regime.',
+  },
+  '/calculadoras/simples-nacional-hibrido': {
+    title: 'Calculadora Simples Nacional Híbrido | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Simulação da composição híbrida de receitas no Simples Nacional, separando atividades por anexo e mostrando a alíquota efetiva de cada faixa.',
+    canonical: 'https://peresperes.com.br/calculadoras/simples-nacional-hibrido',
+    ogTitle: 'Calculadora Simples Nacional Híbrido | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Simulação da composição híbrida de receitas no Simples Nacional, separando atividades por anexo e mostrando a alíquota efetiva de cada faixa.',
+  },
+  '/calculadoras/juros-de-mora-de-tributos': {
+    title: 'Calculadora de Juros de Mora de Tributos | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Cálculo de juros pela Selic acumulada e multa de mora sobre tributos federais em atraso, com memória de cálculo mês a mês do período devedor.',
+    canonical: 'https://peresperes.com.br/calculadoras/juros-de-mora-de-tributos',
+    ogTitle: 'Calculadora de Juros de Mora de Tributos | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Cálculo de juros pela Selic acumulada e multa de mora sobre tributos federais em atraso, com memória de cálculo mês a mês do período devedor.',
+  },
+  '/calculadoras/irpf-e-restituicao': {
+    title: 'Calculadora IRPF e Restituição | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Calcule seu IRPF anual e restituição em tempo real. Deduções legais, alíquota efetiva e memória aberta pela tabela progressiva da Receita Federal.',
+    canonical: 'https://peresperes.com.br/calculadoras/irpf-e-restituicao',
+    ogTitle: 'Calculadora IRPF e Restituição | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Cálculo do IRPF anual com deduções legais, alíquota efetiva e memória aberta pela tabela progressiva da Receita Federal, com estimativa de restituição.',
+  },
+  '/calculadoras/juros-de-financiamento': {
+    title: 'Calculadora de Juros de Financiamento | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Comparativo entre os sistemas Price e SAC em financiamento imobiliário, com projeção de parcelas, juros acumulados e evolução do saldo devedor.',
+    canonical: 'https://peresperes.com.br/calculadoras/juros-de-financiamento',
+    ogTitle: 'Calculadora de Juros de Financiamento | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Comparativo entre os sistemas Price e SAC em financiamento imobiliário, com projeção de parcelas, juros acumulados e evolução do saldo devedor.',
+  },
+  '/calculadoras/pro-labore-ou-dividendos': {
+    title: 'Calculadora Pró-labore ou Dividendos | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Avaliação de INSS e imposto de renda sobre pró-labore e sobre a distribuição de lucros, considerando a retenção que incide acima de 50 mil reais.',
+    canonical: 'https://peresperes.com.br/calculadoras/pro-labore-ou-dividendos',
+    ogTitle: 'Calculadora Pró-labore ou Dividendos | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Avaliação de INSS e imposto de renda sobre pró-labore e sobre a distribuição de lucros, considerando a retenção que incide acima de 50 mil reais.',
   },
   '/holdings-familiares-e-patrimoniais': {
     title: 'Estruturação de Holdings Familiares e Planejamento Patrimonial',
