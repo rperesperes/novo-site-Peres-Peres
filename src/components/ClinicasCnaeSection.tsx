@@ -172,7 +172,7 @@ const DESTAQUES = [
 const REGIMES_CARDS = [
   {
     title: 'Simples Nacional, com Fator R',
-    text: 'A clínica em atividade médica é tributada pelo Anexo III quando a folha e o pró-labore alcançam 28% da receita dos últimos 12 meses, e migra para o Anexo V abaixo disso. Como o cálculo é refeito todo mês, a decisão de contratar e o valor do pró-labore alteram a guia do mês seguinte. O limite é de 4,8 milhões de reais por ano, com sublimite de 3,6 milhões para o ISS na forma do artigo 13-A da Lei Complementar 123 de 2006. O ISS é recolhido fora do DAS, diretamente ao município.',
+    text: 'Quando a clínica é optante do Simples Nacional, a atividade médica é tributada pelo Anexo III quando a folha e o pró-labore alcançam 28% da receita dos últimos 12 meses, e migra para o Anexo V abaixo disso. Como o cálculo é refeito todo mês, a decisão de contratar e o valor do pró-labore alteram a guia do mês seguinte. O limite é de 4,8 milhões de reais por ano, com sublimite de 3,6 milhões para o ISS na forma do artigo 13-A da Lei Complementar 123 de 2006. O ISS é recolhido fora do DAS, diretamente ao município. Se a clínica ainda não optou, a comparação com o Lucro Presumido deve ser feita antes da opção.',
   },
   {
     title: 'Lucro Presumido, com dois cenários possíveis',

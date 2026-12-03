@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Enquadramento e Fator R',
     icon: Calculator,
-    text: 'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, VII), desde que a receita não ultrapasse os limites da LC 123/2006. A clínica é tributada no Anexo III ou no Anexo V conforme o Fator R, a relação entre folha e receita dos últimos 12 meses. Fator R de 28% ou mais conduz ao Anexo III, de alíquota menor. Como o cálculo é refeito todo mês, decisões de contratação e de pró-labore mudam a guia do mês seguinte.',
+    text: 'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, VII), desde que a receita não ultrapasse os limites da LC 123/2006. Quando a clínica é optante do Simples Nacional, ela é tributada no Anexo III ou no Anexo V conforme o Fator R, a relação entre folha e receita dos últimos 12 meses. Fator R de 28% ou mais conduz ao Anexo III, de alíquota menor. Como o cálculo é refeito todo mês, decisões de contratação e de pró-labore mudam a guia do mês seguinte. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     title: 'Equiparação hospitalar',
@@ -64,7 +64,7 @@ const FRENTES_ATUACAO = [
     frente: 'Tributária',
     destaque: true,
     badge: 'Nossa especialidade',
-    text: 'Gestão mensal do Fator R e do enquadramento entre os Anexos III e V do Simples Nacional, comparação com Lucro Presumido e Lucro Real, avaliação de equiparação hospitalar e acompanhamento da Reforma Tributária aplicada a serviços de saúde.',
+    text: 'Comparação entre Simples Nacional, Lucro Presumido e Lucro Real antes da opção, com a gestão mensal do Fator R e do enquadramento entre os Anexos III e V quando a clínica é optante do Simples como consequência do regime escolhido, avaliação de equiparação hospitalar e acompanhamento da Reforma Tributária aplicada a serviços de saúde.',
   },
   {
     frente: 'Contábil',
@@ -115,7 +115,7 @@ const FAQ_ITEMS = [
   {
     question: 'Clínica pode ser MEI?',
     answer:
-      'Não. As atividades médicas constam das atividades vedadas ao MEI por atividade (Resolução CGSN 140/2018, art. 3º, XIV). O caminho é a microempresa ou empresa de pequeno porte no Simples Nacional, com a atividade de saúde permitida no regime pela LC 123/2006, art. 18, § 5º-B, VII.',
+      'Não. As atividades médicas constam das atividades vedadas ao MEI por atividade (Resolução CGSN 140/2018, art. 3º, XIV). O caminho é a microempresa ou empresa de pequeno porte, e o Simples Nacional é uma das opções de regime, com a atividade de saúde permitida pela LC 123/2006, art. 18, § 5º-B, VII, mas não a única: a comparação com o Lucro Presumido deve ser feita antes da opção.',
   },
   {
     question: 'Qual o CNAE de clínica médica?',
@@ -275,10 +275,12 @@ export default function ClinicasMedicasSegment() {
             {/* Parágrafo de abertura verbatim */}
             <p className="text-base sm:text-lg md:text-xl text-neutral-300 max-w-3xl leading-relaxed font-sans">
               Clínicas médicas operam com carga tributária alta, folha de equipe técnica relevante e
-              um regime próprio de enquadramento, em que o Fator R define a alíquota do Simples
-              Nacional mês a mês. A PERES PERES atende essa área de atuação com contabilidade mensal
-              completa e consultoria tributária aplicada à rotina da clínica, incluindo a avaliação
-              de equiparação hospitalar quando a estrutura atende aos requisitos.
+              um regime próprio de enquadramento. O Fator R é o mecanismo que define a alíquota
+              dentro do Simples Nacional mês a mês, mas isso vale para a clínica optante, e a
+              escolha do regime é uma decisão de planejamento, não um enquadramento automático. A
+              PERES PERES atende essa área de atuação com contabilidade mensal completa e
+              consultoria tributária aplicada à rotina da clínica, incluindo a avaliação de
+              equiparação hospitalar quando a estrutura atende aos requisitos.
             </p>
             <ShareLine
               title="Contabilidade e consultoria tributária para clínicas médicas"

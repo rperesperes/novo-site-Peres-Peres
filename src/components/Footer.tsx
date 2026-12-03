@@ -148,6 +148,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/reforma-tributaria" className="hover:text-[#FAB319] transition-colors">
+                  Reforma Tributária
+                </Link>
+              </li>
+              <li>
                 <Link to="/mei-completo" className="hover:text-[#FAB319] transition-colors">
                   MEI Completo
                 </Link>
