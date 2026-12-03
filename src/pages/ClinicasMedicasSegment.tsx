@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Enquadramento e Fator R',
     icon: Calculator,
-    text: 'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, VII), desde que a receita não ultrapasse os limites da LC 123/2006. Quando a clínica é optante do Simples Nacional, ela é tributada no Anexo III ou no Anexo V conforme o Fator R, a relação entre folha e receita dos últimos 12 meses. Fator R de 28% ou mais conduz ao Anexo III, de alíquota menor. Como o cálculo é refeito todo mês, decisões de contratação e de pró-labore mudam a guia do mês seguinte. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
+    text: 'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, VII), desde que a receita não ultrapasse os limites da LC 123/2006. Quando a clínica é optante do Simples Nacional, ela é tributada no Anexo III ou no Anexo V conforme o Fator R, a relação entre folha e receita dos últimos 12 meses. Fator R de 28% ou mais conduz ao Anexo III, de alíquota menor. Como o cálculo é refeito todo mês, decisões de contratação e de pró-labore mudam a guia do mês seguinte. Antes de optar por um regime, a conta precisa ser feita também no Lucro Presumido, porque a folha e a margem mudam o resultado de um para o outro.',
   },
   {
     title: 'Equiparação hospitalar',
@@ -115,7 +115,7 @@ const FAQ_ITEMS = [
   {
     question: 'Clínica pode ser MEI?',
     answer:
-      'Não. As atividades médicas constam das atividades vedadas ao MEI por atividade (Resolução CGSN 140/2018, art. 3º, XIV). O caminho é a microempresa ou empresa de pequeno porte, e o Simples Nacional é uma das opções de regime, com a atividade de saúde permitida pela LC 123/2006, art. 18, § 5º-B, VII, mas não a única: a comparação com o Lucro Presumido deve ser feita antes da opção.',
+      'Não. As atividades médicas constam das atividades vedadas ao MEI por atividade (Resolução CGSN 140/2018, art. 3º, XIV). O caminho é a microempresa ou empresa de pequeno porte, e o Simples Nacional é uma das opções de regime, com a atividade de saúde permitida pela LC 123/2006, art. 18, § 5º-B, VII, mas não a única: vale comparar a conta também no Lucro Presumido antes de assinar a opção.',
   },
   {
     question: 'Qual o CNAE de clínica médica?',

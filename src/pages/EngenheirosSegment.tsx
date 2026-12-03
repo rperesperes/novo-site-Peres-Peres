@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Fator R e o caminho de subida de anexo',
     icon: Calculator,
-    text: 'Quando o engenheiro é optante do Simples Nacional, a tributação da engenharia começa no Anexo V e sobe para o Anexo III quando o Fator R alcança 28%. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. A decisão de pró-labore e de contratação tem efeito direto na alíquota, e acompanhar o percentual mês a mês é o que separa uma guia da outra.',
+    text: 'Quando o engenheiro é optante do Simples Nacional, a tributação da engenharia começa no Anexo V e sobe para o Anexo III quando o Fator R alcança 28%. Antes de assinar a opção, vale simular o escritório também no Lucro Presumido, porque a folha e a margem mudam o resultado em cada regime. A decisão de pró-labore e de contratação tem efeito direto na alíquota, e acompanhar o percentual mês a mês é o que separa uma guia da outra.',
   },
   {
     title: 'Contratos com construtoras e órgãos públicos',
@@ -125,7 +125,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples para engenharia?',
     answer:
-      'Quando o escritório é optante do Simples Nacional, a engenharia é tributada no Anexo V (LC 123/2006, art. 18, § 5º-I, VI). Quando o Fator R alcança 28%, a tributação migra para o Anexo III, de alíquotas menores, e o cálculo é refeito mês a mês. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
+      'Quando o escritório é optante do Simples Nacional, a engenharia é tributada no Anexo V (LC 123/2006, art. 18, § 5º-I, VI). Quando o Fator R alcança 28%, a tributação migra para o Anexo III, de alíquotas menores, e o cálculo é refeito mês a mês. A escolha do Simples, porém, só faz sentido depois de conferir a conta no Lucro Presumido, que tem presunção própria para serviços.',
   },
   {
     question: 'Quando se aplica a presunção de 8%?',
@@ -284,8 +284,10 @@ export default function EngenheirosSegment() {
               O engenheiro que abre a própria pessoa jurídica, normalmente uma sociedade limitada de
               um único sócio, a chamada PJ unipessoal, concentra a decisão financeira no que cerca o
               serviço técnico: regime tributário, retenções dos contratantes, ART e a fronteira
-              entre pró-labore e distribuição de lucros. A PERES PERES cuida da contabilidade mensal
-              e dessa leitura.
+              entre pró-labore e distribuição de lucros. O regime é escolha, e não herança da
+              profissão: a comparação com o Lucro Presumido deve ser feita antes da opção, porque a
+              folha e a margem mudam a conta em cada regime. A PERES PERES cuida da contabilidade
+              mensal e dessa leitura.
             </p>
             <ShareLine
               title="Contabilidade e consultoria para engenheiros"

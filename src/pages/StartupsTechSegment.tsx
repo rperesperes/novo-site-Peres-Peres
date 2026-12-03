@@ -130,7 +130,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples para software?',
     answer:
-      'O desenvolvimento de software pode cair no Anexo III ou no Anexo V, conforme o Fator R (Resolução CGSN 140/2018, art. 25, § 1º, V e VI). Com folha de pagamento igual ou superior a 28% da receita, aplica-se o Anexo III, com alíquota inicial menor; abaixo disso, o Anexo V.',
+      'O Simples Nacional é uma das opções de regime da pessoa jurídica, e o desenvolvimento de software, quando a empresa opta por ele, pode cair no Anexo III ou no Anexo V, conforme o Fator R (Resolução CGSN 140/2018, art. 25, § 1º, V e VI). Com folha de pagamento igual ou superior a 28% da receita, aplica-se o Anexo III, com alíquota inicial menor; abaixo disso, o Anexo V.',
   },
   {
     question: 'Como funciona o Fator R em tecnologia?',

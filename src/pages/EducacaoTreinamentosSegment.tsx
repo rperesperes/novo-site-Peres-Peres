@@ -124,7 +124,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples para ensino?',
     answer:
-      'Ensino com fins lucrativos é permitido no Simples Nacional e tributado no Anexo III (LC 123/2006, art. 18, § 5º-B, IX), com alíquota reajustada pelo Fator R. Abaixo de 28% de folha sobre receita, a tributação migra para o Anexo V.',
+      'Ensino com fins lucrativos é uma das atividades permitidas no Simples Nacional, uma das opções de regime da pessoa jurídica, e, na opção, fica no Anexo III (LC 123/2006, art. 18, § 5º-B, IX), com alíquota reajustada pelo Fator R. Abaixo de 28% de folha sobre receita, a tributação migra para o Anexo V.',
   },
   {
     question: 'Material didático tem presunção diferente da mensalidade?',

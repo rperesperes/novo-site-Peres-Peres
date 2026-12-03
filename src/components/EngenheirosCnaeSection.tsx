@@ -149,7 +149,7 @@ const REGIMES_CARDS = [
   },
   {
     title: 'Simples Nacional, limitado a 4,8 milhões',
-    text: 'Quando a empresa é optante do Simples Nacional, o limite é de 4,8 milhões de reais por ano, do artigo 3º, inciso segundo, com sublimite de 3,6 milhões para recolhimento de ICMS e ISS na forma do artigo 13-A. O enquadramento depende do tipo de receita, conforme os subblocos anteriores. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
+    text: 'Quando a empresa é optante do Simples Nacional, o limite é de 4,8 milhões de reais por ano, do artigo 3º, inciso segundo, com sublimite de 3,6 milhões para recolhimento de ICMS e ISS na forma do artigo 13-A. O enquadramento depende do tipo de receita, conforme os subblocos anteriores, e a opção só deve ser assinada depois de conferir a conta também no Lucro Presumido, porque a folha e a margem mudam o resultado de um regime para o outro.',
   },
   {
     title: 'Lucro Presumido, com uma exceção que vale muito',

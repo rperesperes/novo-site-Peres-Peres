@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Fator R e o risco de descer de anexo',
     icon: Calculator,
-    text: 'Quando o arquiteto é optante do Simples Nacional, a arquitetura e urbanismo é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), de alíquotas menores, e migra para o Anexo V quando o Fator R fica abaixo de 28%. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Como o cálculo é refeito todo mês, um pró-labore desalinhado derruba o enquadramento, e a diferença aparece na guia seguinte.',
+    text: 'Quando o arquiteto é optante do Simples Nacional, a arquitetura e urbanismo é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), de alíquotas menores, e migra para o Anexo V quando o Fator R fica abaixo de 28%. Antes de optar por um regime, vale projetar a folha e a margem em cada um deles, porque o resultado muda. Como o cálculo é refeito todo mês, um pró-labore desalinhado derruba o enquadramento, e a diferença aparece na guia seguinte.',
   },
   {
     title: 'Contratos com clientes e contratantes',
@@ -130,7 +130,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples?',
     answer:
-      'Quando o escritório é optante do Simples Nacional, a arquitetura é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), desde que o Fator R se mantenha em 28% ou mais. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Abaixo desse percentual, a tributação migra para o Anexo V, de alíquotas maiores.',
+      'Quando o escritório é optante do Simples Nacional, a arquitetura é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), desde que o Fator R se mantenha em 28% ou mais. Antes de optar, simule o escritório nos dois regimes, porque a folha e a margem mudam a conta. Abaixo desse percentual, a tributação migra para o Anexo V, de alíquotas maiores.',
   },
   {
     question: 'Projeto de interiores tem código próprio?',
@@ -284,8 +284,10 @@ export default function ArquitetosSegment() {
               O arquiteto que abre a própria pessoa jurídica, normalmente uma sociedade limitada de
               um único sócio, a chamada PJ unipessoal, concentra a decisão financeira no que cerca o
               projeto: regime tributário, retenções dos contratantes, RRT e a fronteira entre
-              pró-labore e distribuição de lucros. A PERES PERES cuida da contabilidade mensal e
-              dessa leitura.
+              pró-labore e distribuição de lucros. O regime não vem automático com a atividade: é o
+              arquiteto quem escolhe, e a comparação com o Lucro Presumido deve ser feita antes da
+              opção, porque a folha e a margem mudam a conta em cada regime. A PERES PERES cuida da
+              contabilidade mensal e dessa leitura.
             </p>
             <ShareLine
               title="Contabilidade e consultoria para arquitetos"
