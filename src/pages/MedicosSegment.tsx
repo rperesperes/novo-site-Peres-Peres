@@ -28,7 +28,7 @@ const DESAFIOS = [
   {
     title: 'Fator R na saúde',
     icon: Calculator,
-    text: 'Folha e pró-labore definem se a atividade é tributada no Anexo III ou no Anexo V do Simples Nacional, e a diferença aparece todo mês. O Fator R é recalculado continuamente, então a decisão de quanto pagar de pró-labore tem efeito direto na alíquota, e quem olha isso apenas uma vez por ano paga mais do que deveria.',
+    text: 'Quando o médico é optante do Simples Nacional, a folha e o pró-labore definem se a atividade é tributada no Anexo III ou no Anexo V, e a diferença aparece todo mês. O Fator R é o mecanismo interno do Simples, recalculado continuamente, mas a escolha do regime é decisão de planejamento, e a comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Dentro do Simples, a decisão de quanto pagar de pró-labore tem efeito direto na alíquota, e quem olha isso apenas uma vez por ano paga mais do que deveria.',
   },
   {
     title: 'Pró-labore, distribuição de lucros e INSS',
@@ -43,7 +43,7 @@ const DESAFIOS = [
   {
     title: 'MEI não é alternativa para o médico',
     icon: ShieldCheck,
-    text: 'O MEI é restrito às ocupações expressamente listadas no Anexo XI da Resolução CGSN nº 140/2018, editado com base no art. 18-A da LC 123/2006, e a medicina não está entre elas. Além disso, o art. 18, § 5º-B, VII da LC 123/2006 trata a medicina como atividade de prestação de serviços tributada no Anexo III do Simples quando exercida por pessoa jurídica, hipótese incompatível com o regime unipessoal simplificado do MEI. Os caminhos reais são atuar como pessoa física ou constituir pessoa jurídica própria — sociedade limitada unipessoal ou sociedade de médicos — com enquadramento conforme o Fator R.',
+    text: 'O MEI é restrito às ocupações expressamente listadas no Anexo XI da Resolução CGSN nº 140/2018, editado com base no art. 18-A da LC 123/2006, e a medicina não está entre elas. Além disso, o art. 18, § 5º-B, VII da LC 123/2006 trata a medicina como atividade de prestação de serviços tributada no Anexo III do Simples quando exercida por pessoa jurídica, hipótese incompatível com o regime unipessoal simplificado do MEI. Os caminhos reais são atuar como pessoa física ou constituir pessoa jurídica própria, sociedade limitada unipessoal ou sociedade de médicos, com o regime definido por decisão de planejamento e, para o médico optante do Simples Nacional, enquadramento entre os Anexos III e V conforme o Fator R.',
   },
   {
     title: 'Plantões, consultório e telemedicina',
@@ -68,7 +68,7 @@ const FRENTES_ATUACAO = [
     frente: 'Tributária',
     destaque: true,
     badge: 'Nossa especialidade',
-    text: 'definição e revisão do regime, gestão mensal do Fator R e do enquadramento entre os Anexos III e V do Simples Nacional, comparação com Lucro Presumido e Lucro Real, e análise da fronteira entre pró-labore e distribuição de lucros.',
+    text: 'definição e revisão do regime, com a comparação com o Lucro Presumido feita antes da opção, gestão mensal do Fator R e do enquadramento entre os Anexos III e V para o médico optante do Simples Nacional, comparação com Lucro Real, e análise da fronteira entre pró-labore e distribuição de lucros.',
   },
   {
     frente: 'Contábil',
@@ -129,12 +129,12 @@ const FAQ_ITEMS = [
   {
     question: 'Como funciona o Fator R para médicos?',
     answer:
-      'É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. Com resultado igual ou superior a 28%, a medicina fica no Anexo III do Simples; abaixo disso, no Anexo V. O cálculo é refeito todo mês.',
+      'Vale para o médico optante do Simples Nacional. É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. Com resultado igual ou superior a 28%, a medicina fica no Anexo III do Simples; abaixo disso, no Anexo V. O cálculo é refeito todo mês, e a comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     question: 'Qual o anexo do Simples para medicina?',
     answer:
-      'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 17, V, "e") e é tributada no Anexo III ou no Anexo V, conforme o Fator R (LC 123/2006, art. 18, § 5º-B, VII).',
+      'A atividade médica é permitida no Simples Nacional (LC 123/2006, art. 17, V, "e") e, quando o médico é optante, é tributada no Anexo III ou no Anexo V, conforme o Fator R (LC 123/2006, art. 18, § 5º-B, VII). A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     question: 'Consulta médica tem presunção reduzida?',
