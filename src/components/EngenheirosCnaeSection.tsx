@@ -149,7 +149,7 @@ const REGIMES_CARDS = [
   },
   {
     title: 'Simples Nacional, limitado a 4,8 milhões',
-    text: 'O limite é de 4,8 milhões de reais por ano, do artigo 3º, inciso segundo, com sublimite de 3,6 milhões para recolhimento de ICMS e ISS na forma do artigo 13-A. O enquadramento depende do tipo de receita, conforme os subblocos anteriores.',
+    text: 'Quando a empresa é optante do Simples Nacional, o limite é de 4,8 milhões de reais por ano, do artigo 3º, inciso segundo, com sublimite de 3,6 milhões para recolhimento de ICMS e ISS na forma do artigo 13-A. O enquadramento depende do tipo de receita, conforme os subblocos anteriores. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     title: 'Lucro Presumido, com uma exceção que vale muito',
@@ -280,20 +280,21 @@ export function EngenheirosCnaeSection() {
             Os dois enquadramentos do Simples na mesma empresa
           </h3>
           <p className="text-neutral-700 text-base md:text-lg leading-relaxed font-sans max-w-4xl">
-            A construção de imóveis e obras de engenharia em geral, inclusive sob subempreitada, a
-            execução de projetos e os serviços de paisagismo e de decoração de interiores ficam no
-            Anexo IV, por força do artigo 18, parágrafo quinto-C, inciso primeiro, da Lei
-            Complementar 123 de 2006. Nesse anexo a contribuição previdenciária patronal não está
-            incluída no DAS e é recolhida separadamente, à alíquota de 20% sobre a folha, e não
-            existe Fator R. Já arquitetura e urbanismo, engenharia, medição, cartografia,
-            topografia, geologia, geodésia, testes e análises técnicas, pesquisa, design, desenho e
-            agronomia ficam no Anexo V, por força do parágrafo quinto-I, incisos quinto e sexto, e
-            migram ao Anexo III quando o Fator R alcança 28%, na forma do parágrafo quinto-J. A
-            Resolução CGSN 140 de 2018 reproduz esse enquadramento no artigo 25, inciso quinto,
-            alíneas q e r. Consequência prática: uma empresa que projeta e executa tem receita nos
-            dois anexos no mesmo mês, e aplicar Fator R sobre receita de Anexo IV, ou somar tudo em
-            uma alíquota única, recolhe a menor ou a maior, com ajuste e multa em qualquer dos
-            casos.
+            Quando o escritório é optante do Simples Nacional, a construção de imóveis e obras de
+            engenharia em geral, inclusive sob subempreitada, a execução de projetos e os serviços
+            de paisagismo e de decoração de interiores ficam no Anexo IV, por força do artigo 18,
+            parágrafo quinto-C, inciso primeiro, da Lei Complementar 123 de 2006. Nesse anexo a
+            contribuição previdenciária patronal não está incluída no DAS e é recolhida
+            separadamente, à alíquota de 20% sobre a folha, e não existe Fator R. Já arquitetura e
+            urbanismo, engenharia, medição, cartografia, topografia, geologia, geodésia, testes e
+            análises técnicas, pesquisa, design, desenho e agronomia ficam no Anexo V, por força do
+            parágrafo quinto-I, incisos quinto e sexto, e migram ao Anexo III quando o Fator R
+            alcança 28%, na forma do parágrafo quinto-J. A Resolução CGSN 140 de 2018 reproduz esse
+            enquadramento no artigo 25, inciso quinto, alíneas q e r. Consequência prática: uma
+            empresa que projeta e executa tem receita nos dois anexos no mesmo mês, e aplicar Fator
+            R sobre receita de Anexo IV, ou somar tudo em uma alíquota única, recolhe a menor ou a
+            maior, com ajuste e multa em qualquer dos casos. A comparação com o Lucro Presumido deve
+            ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.
           </p>
         </div>
 

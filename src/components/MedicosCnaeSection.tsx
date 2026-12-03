@@ -140,7 +140,7 @@ const REGIMES_CARDS = [
   },
   {
     title: 'Simples Nacional, permitido com regras próprias',
-    text: 'A medicina está no artigo 18, parágrafo quinto-B, inciso sétimo, da Lei Complementar 123 de 2006, e o enquadramento de partida é o Anexo III. O Fator R define a permanência: com folha igual ou superior a 28% da receita dos últimos 12 meses, a atividade permanece no Anexo III; abaixo disso, migra para o Anexo V, na forma do parágrafo quinto-M. O cálculo é refeito mensalmente, então decisão de pró-labore e de contratação altera a guia do mês seguinte. O ISS é recolhido fora do DAS, diretamente ao município.',
+    text: 'A medicina está no artigo 18, parágrafo quinto-B, inciso sétimo, da Lei Complementar 123 de 2006, e, quando o médico é optante do Simples Nacional, o enquadramento de partida é o Anexo III. O Fator R define a permanência: com folha igual ou superior a 28% da receita dos últimos 12 meses, a atividade permanece no Anexo III; abaixo disso, migra para o Anexo V, na forma do parágrafo quinto-M. O cálculo é refeito mensalmente, então decisão de pró-labore e de contratação altera a guia do mês seguinte. O ISS é recolhido fora do DAS, diretamente ao município. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     title: 'Lucro Presumido, permitido',

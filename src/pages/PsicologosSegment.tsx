@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'PJ, empresário individual ou pessoa física',
     icon: UserCheck,
-    text: 'O MEI não é alternativa para o psicólogo, porque a atividade não consta entre as ocupações permitidas (Resolução CGSN nº 140/2018, Anexo XI, editado com base no art. 18-A da LC 123/2006), e a psicologia é atividade de prestação de serviços tributada no Anexo III do Simples quando exercida por pessoa jurídica (LC 123/2006, art. 18, § 5º-B, XXI). Os caminhos reais são atuar como pessoa física, constituir empresário individual ou abrir sociedade limitada, normalmente de sócio único. Cada formato tem regime, limite e efeito previdenciário próprio, e a decisão precisa ser tomada com números, não por indicação de colega.',
+    text: 'O MEI não é alternativa para o psicólogo, porque a atividade não consta entre as ocupações permitidas (Resolução CGSN nº 140/2018, Anexo XI, editado com base no art. 18-A da LC 123/2006), e, quando a pessoa jurídica é optante do Simples Nacional, a psicologia é atividade de prestação de serviços tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XXI). A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Os caminhos reais são atuar como pessoa física, constituir empresário individual ou abrir sociedade limitada, normalmente de sócio único. Cada formato tem regime, limite e efeito previdenciário próprio, e a decisão precisa ser tomada com números, não por indicação de colega.',
   },
   {
     title: 'Atendimento à distância e em outros estados',
@@ -39,7 +39,7 @@ const DESAFIOS = [
   {
     title: 'Fator R e agenda clínica',
     icon: Calculator,
-    text: 'Para quem a receita é a própria hora de atendimento, a relação entre folha e receita define a alíquota efetiva no Simples Nacional, e o cálculo é refeito mês a mês. A decisão de quanto pagar de pró-labore, tomada uma vez e esquecida, custa caro ao longo do ano.',
+    text: 'Para quem a receita é a própria hora de atendimento e a empresa é optante do Simples Nacional, a relação entre folha e receita define a alíquota efetiva, e o cálculo é refeito mês a mês. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. A decisão de quanto pagar de pró-labore, tomada uma vez e esquecida, custa caro ao longo do ano.',
   },
   {
     title: 'Pró-labore e proteção previdenciária',
@@ -125,12 +125,12 @@ const FAQ_ITEMS = [
   {
     question: 'Psicólogo pode ser Simples Nacional?',
     answer:
-      'Pode. A atividade de psicologia é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, XXI) e é tributada no Anexo III, com alíquota reajustada pelo Fator R quando a prestação de serviços tem folha em relação à receita.',
+      'Pode. A atividade de psicologia é permitida no Simples Nacional (LC 123/2006, art. 18, § 5º-B, XXI) e, quando o consultório é optante, é tributada no Anexo III, com alíquota reajustada pelo Fator R quando a prestação de serviços tem folha em relação à receita. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     question: 'Como funciona o Fator R na psicologia?',
     answer:
-      'É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. Resultado igual ou superior a 28% conduz ao Anexo III, de alíquotas menores; abaixo disso, ao Anexo V. O cálculo é refeito todo mês.',
+      'É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. Quando a empresa é optante do Simples Nacional, resultado igual ou superior a 28% conduz ao Anexo III, de alíquotas menores; abaixo disso, ao Anexo V. O cálculo é refeito todo mês.',
   },
   {
     question: 'Qual o ISS do psicólogo?',

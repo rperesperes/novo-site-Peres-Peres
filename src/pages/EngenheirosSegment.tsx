@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Fator R e o caminho de subida de anexo',
     icon: Calculator,
-    text: 'Na engenharia, a tributação começa no Anexo V e sobe para o Anexo III quando o Fator R alcança 28%. Isso significa que a decisão de pró-labore e de contratação tem efeito direto na alíquota, e que acompanhar o percentual mês a mês é o que separa uma guia da outra.',
+    text: 'Quando o engenheiro é optante do Simples Nacional, a tributação da engenharia começa no Anexo V e sobe para o Anexo III quando o Fator R alcança 28%. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. A decisão de pró-labore e de contratação tem efeito direto na alíquota, e acompanhar o percentual mês a mês é o que separa uma guia da outra.',
   },
   {
     title: 'Contratos com construtoras e órgãos públicos',
@@ -64,7 +64,7 @@ const FRENTES_ATUACAO = [
     frente: 'Tributária',
     destaque: true,
     badge: 'Nossa especialidade',
-    text: 'definição do regime, gestão mensal do Fator R e do enquadramento entre os Anexos V e III do Simples Nacional, análise das retenções por contratante e acompanhamento da Reforma Tributária aplicada a serviços técnicos.',
+    text: 'definição do regime, com a comparação com o Lucro Presumido feita antes da opção, e gestão mensal do Fator R e do enquadramento entre os Anexos V e III quando a opção for pelo Simples Nacional, análise das retenções por contratante e acompanhamento da Reforma Tributária aplicada a serviços técnicos.',
   },
   {
     frente: 'Contábil',
@@ -125,7 +125,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples para engenharia?',
     answer:
-      'A engenharia é tributada no Anexo V do Simples Nacional (LC 123/2006, art. 18, § 5º-I, VI). Quando o Fator R alcança 28%, a tributação migra para o Anexo III, de alíquotas menores, e o cálculo é refeito mês a mês.',
+      'Quando o escritório é optante do Simples Nacional, a engenharia é tributada no Anexo V (LC 123/2006, art. 18, § 5º-I, VI). Quando o Fator R alcança 28%, a tributação migra para o Anexo III, de alíquotas menores, e o cálculo é refeito mês a mês. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     question: 'Quando se aplica a presunção de 8%?',
@@ -135,7 +135,7 @@ const FAQ_ITEMS = [
   {
     question: 'O que é Fator R?',
     answer:
-      'É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. No Simples, resultado igual ou superior a 28% conduz do Anexo V ao Anexo III, de alíquotas menores, e o cálculo é refeito todo mês.',
+      'É a razão entre a folha de pagamento, incluindo o pró-labore, e a receita bruta dos últimos 12 meses. No Simples, quando a empresa é optante, resultado igual ou superior a 28% conduz do Anexo V ao Anexo III, de alíquotas menores, e o cálculo é refeito todo mês.',
   },
   {
     question: 'Engenheiro precisa de registro no CREA como pessoa jurídica?',

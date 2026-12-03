@@ -97,7 +97,7 @@ const REGIMES_CARDS = [
   },
   {
     title: 'Simples Nacional, permitido com regras próprias',
-    text: 'A psicologia está no artigo 18, parágrafo quinto-B, inciso vinte e um, da Lei Complementar 123 de 2006, e o enquadramento de partida é o Anexo III. O Fator R decide a permanência: com folha igual ou superior a 28% da receita dos últimos 12 meses, permanece no Anexo III; abaixo disso, migra para o Anexo V, na forma do parágrafo quinto-M. O cálculo é refeito mensalmente, então a decisão de quanto pagar de pró-labore altera a guia do mês seguinte. O ISS é recolhido fora do DAS, diretamente ao município.',
+    text: 'Quando o consultório é optante do Simples Nacional, a psicologia está no artigo 18, parágrafo quinto-B, inciso vinte e um, da Lei Complementar 123 de 2006, e o enquadramento de partida é o Anexo III. O Fator R decide a permanência: com folha igual ou superior a 28% da receita dos últimos 12 meses, permanece no Anexo III; abaixo disso, migra para o Anexo V, na forma do parágrafo quinto-M. O cálculo é refeito mensalmente, então a decisão de quanto pagar de pró-labore altera a guia do mês seguinte. O ISS é recolhido fora do DAS, diretamente ao município. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime.',
   },
   {
     title: 'Lucro Presumido, permitido',

@@ -29,7 +29,7 @@ const DESAFIOS = [
   {
     title: 'Fator R e o risco de descer de anexo',
     icon: Calculator,
-    text: 'A arquitetura e urbanismo é tributada no Anexo III do Simples Nacional (LC 123/2006, art. 18, § 5º-B, XVIII), de alíquotas menores, e migra para o Anexo V quando o Fator R fica abaixo de 28%. Como o cálculo é refeito todo mês, um pró-labore desalinhado derruba o enquadramento, e a diferença aparece na guia seguinte.',
+    text: 'Quando o arquiteto é optante do Simples Nacional, a arquitetura e urbanismo é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), de alíquotas menores, e migra para o Anexo V quando o Fator R fica abaixo de 28%. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Como o cálculo é refeito todo mês, um pró-labore desalinhado derruba o enquadramento, e a diferença aparece na guia seguinte.',
   },
   {
     title: 'Contratos com clientes e contratantes',
@@ -64,7 +64,7 @@ const FRENTES_ATUACAO = [
     frente: 'Tributária',
     destaque: true,
     badge: 'Nossa especialidade',
-    text: 'definição do regime, gestão mensal do Fator R para manter o enquadramento no Anexo III do Simples Nacional, análise das retenções por contratante e acompanhamento da Reforma Tributária aplicada a serviços técnicos.',
+    text: 'definição do regime, com a comparação com o Lucro Presumido feita antes da opção, e gestão mensal do Fator R para manter o enquadramento no Anexo III quando a opção for pelo Simples Nacional, análise das retenções por contratante e acompanhamento da Reforma Tributária aplicada a serviços técnicos.',
   },
   {
     frente: 'Contábil',
@@ -130,7 +130,7 @@ const FAQ_ITEMS = [
   {
     question: 'Qual o anexo do Simples?',
     answer:
-      'A arquitetura é tributada no Anexo III do Simples Nacional (LC 123/2006, art. 18, § 5º-B, XVIII), desde que o Fator R se mantenha em 28% ou mais. Abaixo desse percentual, a tributação migra para o Anexo V, de alíquotas maiores.',
+      'Quando o escritório é optante do Simples Nacional, a arquitetura é tributada no Anexo III (LC 123/2006, art. 18, § 5º-B, XVIII), desde que o Fator R se mantenha em 28% ou mais. A comparação com o Lucro Presumido deve ser feita antes da opção, porque a folha e a margem mudam a conta em cada regime. Abaixo desse percentual, a tributação migra para o Anexo V, de alíquotas maiores.',
   },
   {
     question: 'Projeto de interiores tem código próprio?',
