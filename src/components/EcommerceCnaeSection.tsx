@@ -9,103 +9,140 @@ import {
 } from '@/components/ui/table'
 import { ShieldCheck, ArrowRight } from 'lucide-react'
 
-type RegimeNota = {
-  label: string
-  text: string
+type LinhaTabela = {
+  titulo: string
+  descricao?: string
+  codigos: string[]
+  atencao: string
 }
 
-type CnaeRow = {
-  codigo: string
-  descricao: string
-  funcao: string
-  regimes: RegimeNota[]
-  observacoes: string
-  principal: boolean
-}
-
-// 5 linhas da tabela do e-commerce (textos literais do briefing)
-// Linhas 2 a 5 são "preparadas": sem número de CNAE preenchido, aguardando validação.
-const CNAE_ROWS: CnaeRow[] = [
+// Ramos de produto: códigos de subclasse exatos (não acrescentar códigos além destes)
+const RAMOS_PRODUTO: LinhaTabela[] = [
   {
-    codigo: '4791-1/00',
-    descricao: 'Comércio varejista de mercadorias em geral, realizado por meio de internet',
-    funcao:
-      'Atividade principal da loja virtual que vende por conta própria, com ou sem estoque próprio.',
-    regimes: [
-      {
-        label: 'Simples Nacional',
-        text: 'pelo Anexo I, porque a receita é de revenda de mercadorias.',
-      },
-      {
-        label: 'Lucro Presumido',
-        text: 'com presunção de 8% para o IRPJ e de 12% para a CSLL, na forma do artigo 15, parágrafo primeiro, incisos primeiro e terceiro, da Lei 9.249 de 1995, e do artigo 20 da mesma lei.',
-      },
-      { label: 'Lucro Real', text: 'permitido.' },
-    ],
-    observacoes:
-      'É o código genérico da venda pela internet, usado quando não há código de produto específico.',
-    principal: true,
+    titulo: 'Moda, vestuário e acessórios',
+    codigos: ['4781-4/00'],
+    atencao:
+      'Verificar se há mercadoria sujeita a substituição tributária no estoque e conciliar as notas de entrada com as de saída.',
   },
   {
-    codigo:
-      'Código do ramo de comércio correspondente ao produto vendido, por exemplo comércio varejista de vestuário, de cosméticos, de eletrônicos ou de móveis',
-    descricao: '',
-    funcao: 'Complementar, e é obrigatório quando a loja vende categoria específica.',
-    regimes: [
-      {
-        label: '',
-        text: 'Os mesmos da linha anterior, porque a natureza da receita é a mesma.',
-      },
-    ],
-    observacoes:
-      'Linha preparada com as quatro colunas, aguardando os códigos validados do ramo de cada cliente.',
-    principal: false,
+    titulo: 'Calçados e bolsas',
+    codigos: ['4782-2/02', '4782-2/01'],
+    atencao:
+      'Calçados e bolsas podem estar sujeitos a substituição tributária do ICMS em alguns estados, e a receita de cada item precisa ser separada.',
   },
   {
-    codigo:
-      'Código de intermediação de negócios, para marketplace e plataforma que apenas aproxima vendedor e comprador',
-    descricao: '',
-    funcao: 'Atividade principal de quem intermedeia, e não de quem vende.',
-    regimes: [
-      {
-        label: '',
-        text: 'Definir conforme a atividade efetivamente prestada.',
-      },
-    ],
-    observacoes:
-      'A receita é de comissão, e não de mercadoria, o que muda o anexo do Simples e o regime do ICMS. Linha pronta, aguardando o código validado.',
-    principal: true,
+    titulo: 'Cosméticos, perfumaria e higiene pessoal',
+    codigos: ['4772-5/00'],
+    atencao:
+      'Perfumaria e higiene pessoal têm, em muitos estados, substituição tributária do ICMS, o que muda o destaque da receita e a guia de recolhimento.',
   },
   {
-    codigo: 'Código de transporte e logística, quando a loja entrega com frota própria',
-    descricao: '',
-    funcao: 'Complementar, só quando há entrega realizada pela própria empresa.',
-    regimes: [
-      {
-        label: '',
-        text: 'Definir conforme a atividade efetivamente prestada.',
-      },
-    ],
-    observacoes:
-      'Entrega por transportadora terceirizada não gera esse código para a loja. Linha pronta, aguardando o código validado.',
-    principal: false,
+    titulo: 'Saúde, suplementos e produtos naturais',
+    codigos: ['4729-6/99', '4771-7/01'],
+    atencao:
+      'Suplementos e produtos naturais podem ter tratamento diferente conforme a composição e a classificação do produto, por isso a análise é feita item a item.',
   },
   {
-    codigo:
-      'Código de comércio atacadista, quando a loja vende para outra empresa e não para consumidor final',
-    descricao: '',
-    funcao: 'Complementar.',
-    regimes: [
-      {
-        label: '',
-        text: 'Definir conforme a atividade efetivamente prestada.',
-      },
-    ],
-    observacoes:
-      'A distinção entre varejo e atacado não é cadastral, muda o tratamento do ICMS e a obrigação acessória estadual.',
-    principal: false,
+    titulo: 'Casa, decoração e eletrodomésticos',
+    codigos: ['4753-9/00', '4754-7/01'],
+    atencao:
+      'Eletrodomésticos e itens de utilidade doméstica estão sujeitos a substituição tributária em vários estados, e a regra muda conforme o produto e o destino.',
+  },
+  {
+    titulo: 'Eletrônicos, informática e celulares',
+    codigos: ['4751-2/01', '4752-1/00', '4753-9/00'],
+    atencao:
+      'Celulares, computadores e eletrônicos são frequentemente afetados por substituição tributária, e o controle de estoque por número de série facilita a conferência.',
+  },
+  {
+    titulo: 'Alimentos e bebidas',
+    codigos: ['4729-6/99', '4723-7/00'],
+    atencao:
+      'Bebidas e alguns alimentos têm regras próprias de substituição tributária em vários estados, e itens da cesta básica seguem tratamento específico.',
+  },
+  {
+    titulo: 'Construção, ferramentas e materiais',
+    codigos: ['4744-0/01', '4744-0/99'],
+    atencao:
+      'Materiais de construção e ferramentas estão sujeitos a substituição tributária em muitos estados, o que exige destacar a receita sujeita ao regime antes da apuração.',
+  },
+  {
+    titulo: 'Autopeças e acessórios automotivos',
+    codigos: ['4530-7/03', '4530-7/05'],
+    atencao:
+      'Autopeças estão entre os ramos mais afetados por substituição tributária do ICMS, e a receita sujeita ao regime deve ser conferida antes do recolhimento.',
+  },
+  {
+    titulo: 'Papelaria, livros e artigos de escritório',
+    codigos: ['4761-0/01', '4761-0/02', '4761-0/03'],
+    atencao:
+      'Livros têm imunidade de ICMS, enquanto papelaria comum segue a regra geral, por isso a separação dos produtos na nota é essencial.',
+  },
+  {
+    titulo: 'Artigos esportivos',
+    codigos: ['4763-6/02'],
+    atencao:
+      'Kits montados e itens em consignação exigem a classificação de cada componente, além da conferência do estoque de terceiros.',
+  },
+  {
+    titulo: 'Brinquedos e artigos recreativos',
+    codigos: ['4763-6/01'],
+    atencao:
+      'Brinquedos podem ter tratamento específico de substituição tributária em alguns estados, e kits com itens de ramos diferentes precisam de classificação item a item.',
+  },
+  {
+    titulo: 'Joias e relógios',
+    codigos: ['4783-1/01'],
+    atencao:
+      'Joias e relógios costumam estar sujeitos a regras específicas de substituição tributária em vários estados, e o estoque de alto valor precisa ser conferido de perto.',
   },
 ]
+
+// Canais de venda
+const CANAIS_VENDA: LinhaTabela[] = [
+  {
+    titulo: 'Loja própria em site',
+    descricao:
+      'Não há código de loja virtual. Usa-se o código do produto vendido, o mesmo da loja física.',
+    codigos: ['Código do produto vendido'],
+    atencao:
+      'A apuração é a mesma da loja física, e o que muda é o estado de destino da venda, que entra na conta do ICMS.',
+  },
+  {
+    titulo: 'Marketplace como vendedor',
+    descricao:
+      'Usa-se o código do produto vendido. Retenções e regras da plataforma mudam o fluxo da nota e a margem.',
+    codigos: ['Código do produto vendido'],
+    atencao:
+      'A plataforma pode reter tributos e emitir notas em fluxo próprio, e a margem cai após taxas e retenções, o que deve ser conferido em cada venda.',
+  },
+  {
+    titulo: 'Marketplace como intermediador',
+    descricao: 'Quem intermedeia não vende. A receita é comissão, e não mercadoria.',
+    codigos: ['7490-1/04'],
+    atencao:
+      'A comissão é receita de serviço e deve ser apurada separadamente da receita de mercadoria, sem misturar os dois fluxos.',
+  },
+  {
+    titulo: 'Dropshipping e importação sob encomenda',
+    descricao: 'Usa-se o código do produto mais o tratamento da importação.',
+    codigos: ['Código do produto vendido, mais a importação'],
+    atencao:
+      'O fornecedor envia a mercadoria direto ao cliente, por isso é preciso conferir a origem do produto, o tratamento da importação e quem emite a nota.',
+  },
+]
+
+// Linha de fechamento
+const OUTROS_RAMOS: LinhaTabela = {
+  titulo: 'Outros ramos',
+  descricao:
+    'Serve para produtos não especificados nos ramos acima. A definição é feita pelo que se vende, caso a caso com o escritório.',
+  codigos: ['4789-0/99'],
+  atencao:
+    'Quanto mais genérico o código, mais importante é conferir o que de fato sai pela loja, porque o enquadramento tributário segue o produto.',
+}
+
+const TODAS_LINHAS: LinhaTabela[] = [...RAMOS_PRODUTO, ...CANAIS_VENDA, OUTROS_RAMOS]
 
 // 2 caixas de destaque intermediárias (textos literais do briefing)
 const DESTAQUES = [
@@ -175,30 +212,39 @@ export function EcommerceCnaeSection() {
           Os códigos da operação
         </h3>
 
+        <div className="max-w-4xl mb-5 space-y-3">
+          <p className="text-neutral-700 text-sm md:text-base leading-relaxed font-sans">
+            Os códigos a seguir são exemplos e não esgotam as possibilidades, porque a subclasse
+            depende da atividade efetivamente exercida e da mercadoria vendida, sendo definida caso
+            a caso com o escritório.
+          </p>
+          <p className="text-neutral-700 text-sm md:text-base leading-relaxed font-sans">
+            Não existe código de loja virtual, porque o comércio varejista é classificado pelo
+            produto, sem distinção entre loja física, catálogo e internet.
+          </p>
+        </div>
+
         <div className="overflow-x-auto rounded-xl border border-neutral-200 shadow-sm bg-white">
           <Table className="min-w-[760px] font-sans">
             <TableHeader>
               <TableRow className="bg-black hover:bg-black border-neutral-800">
+                <TableHead className="text-white font-semibold text-xs md:text-sm w-[34%]">
+                  Ramo ou canal de venda
+                </TableHead>
                 <TableHead className="text-white font-semibold text-xs md:text-sm w-[26%]">
-                  Código e descrição
+                  Código de subclasse
                 </TableHead>
-                <TableHead className="text-white font-semibold text-xs md:text-sm w-[20%]">
-                  Função
-                </TableHead>
-                <TableHead className="text-white font-semibold text-xs md:text-sm w-[30%]">
-                  Regimes
-                </TableHead>
-                <TableHead className="text-white font-semibold text-xs md:text-sm w-[24%]">
-                  Observações
+                <TableHead className="text-white font-semibold text-xs md:text-sm w-[40%]">
+                  Atenção na apuração
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {CNAE_ROWS.map((row) => (
-                <TableRow key={row.codigo} className="align-top">
+              {TODAS_LINHAS.map((row) => (
+                <TableRow key={row.titulo} className="align-top">
                   <TableCell className="align-top pt-4 pb-4">
                     <span className="block text-sm md:text-base font-bold text-black font-sans">
-                      {row.codigo}
+                      {row.titulo}
                     </span>
                     {row.descricao && (
                       <span className="block text-xs md:text-sm text-neutral-700 leading-relaxed font-sans mt-1">
@@ -206,26 +252,20 @@ export function EcommerceCnaeSection() {
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="align-top pt-4 pb-4 text-xs md:text-sm text-neutral-600 leading-relaxed font-sans">
-                    {row.funcao}
-                  </TableCell>
                   <TableCell className="align-top pt-4 pb-4">
                     <ul className="space-y-1.5">
-                      {row.regimes.map((regime, i) => (
+                      {row.codigos.map((codigo) => (
                         <li
-                          key={i}
-                          className="text-xs md:text-sm text-neutral-600 leading-relaxed font-sans"
+                          key={codigo}
+                          className="text-sm md:text-base font-semibold text-black leading-relaxed font-sans"
                         >
-                          {regime.label && (
-                            <span className="font-semibold text-black">{regime.label}: </span>
-                          )}
-                          {regime.text}
+                          {codigo}
                         </li>
                       ))}
                     </ul>
                   </TableCell>
                   <TableCell className="align-top pt-4 pb-4 text-xs md:text-sm text-neutral-600 leading-relaxed font-sans">
-                    {row.observacoes}
+                    {row.atencao}
                   </TableCell>
                 </TableRow>
               ))}
