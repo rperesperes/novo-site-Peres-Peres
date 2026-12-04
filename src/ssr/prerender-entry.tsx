@@ -275,7 +275,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Reforma Tributária: o que muda para a sua empresa até 2033',
     ogDescription:
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-04',
     ogImage: {
       file: '/share/reforma-tributaria.jpg',
       width: 1536,

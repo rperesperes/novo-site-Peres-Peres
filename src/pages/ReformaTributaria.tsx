@@ -131,7 +131,7 @@ export default function ReformaTributaria() {
     ogTitle: 'Reforma Tributária: o que muda para a sua empresa até 2033',
     ogDescription:
       'Cronograma da transição, escolha do Simples para IBS e CBS e os passos de 2026 que definem crédito, preço e caixa da sua empresa nos próximos anos.',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-04',
   })
 
   // A janela de cancelamento está aberta enquanto a data atual for igual ou
@@ -172,7 +172,7 @@ export default function ReformaTributaria() {
         {
           '@type': 'WebPage',
           '@id': 'https://peresperes.com.br/reforma-tributaria',
-          dateModified: '2026-11-27',
+          dateModified: '2026-12-04',
         },
         {
           '@type': 'FAQPage',
@@ -518,7 +518,7 @@ export default function ReformaTributaria() {
       >
         <div className="container mx-auto px-4 max-w-5xl">
           <p className="text-xs text-neutral-500 leading-relaxed font-sans">
-            Última revisão em 27 de novembro de 2026
+            Última revisão em 4 de dezembro de 2026
           </p>
         </div>
       </section>
