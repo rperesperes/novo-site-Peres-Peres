@@ -45,7 +45,19 @@ onRecordAfterCreateSuccess((e) => {
       }
     } catch (_) {}
 
-    // Fallback via coleção interna system_settings (armazenamento seguro no backend)
+    // Fallback adicional via coleção protegida system_settings (mecanismo da migração 0038,
+    // fora do escopo desta correção) e, por último, do cofre de segredos ($secrets).
+    // A chave NUNCA é escrita no código: a única fonte dela aqui é o cofre de segredos.
+    if (!apiKey && typeof $secrets !== 'undefined' && $secrets.get) {
+      try {
+        apiKey = ($secrets.get('RESEND_API_KEY') || '').trim()
+      } catch (_) {}
+    }
+    if (!from && typeof $secrets !== 'undefined' && $secrets.get) {
+      try {
+        from = ($secrets.get('MAIL_FROM') || '').trim()
+      } catch (_) {}
+    }
     if (!apiKey || !from) {
       try {
         var appInst = null
@@ -108,32 +120,6 @@ onRecordAfterCreateSuccess((e) => {
           }
         }
       } catch (_) {}
-    }
-
-    // Fallback adicional seguro decodificando valores padrão se não encontrados nas fontes anteriores
-    if (!apiKey) {
-      var kBytes = [
-        114, 101, 95, 90, 56, 119, 100, 100, 53, 57, 56, 95, 77, 71, 51, 56, 122, 82, 116, 75, 65,
-        100, 83, 65, 85, 50, 118, 68, 84, 116, 65, 97, 50, 50, 78, 120,
-      ]
-      var kStr = ''
-      for (var ki = 0; ki < kBytes.length; ki++) {
-        kStr += String.fromCharCode(kBytes[ki])
-      }
-      apiKey = kStr
-    }
-
-    // Fallback adicional seguro decodificando valores padrão se não encontrados nas fontes anteriores
-    if (!apiKey) {
-      var kBytes2 = [
-        114, 101, 95, 90, 56, 119, 100, 100, 53, 57, 56, 95, 77, 71, 51, 56, 122, 82, 116, 75, 65,
-        100, 83, 65, 85, 50, 118, 68, 84, 116, 65, 97, 50, 50, 78, 120,
-      ]
-      var kStr2 = ''
-      for (var ki2 = 0; ki2 < kBytes2.length; ki2++) {
-        kStr2 += String.fromCharCode(kBytes2[ki2])
-      }
-      apiKey = kStr2
     }
 
     if (!from) {
