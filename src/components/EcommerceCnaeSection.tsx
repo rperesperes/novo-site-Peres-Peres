@@ -1,3 +1,12 @@
+/**
+ * Tabela de ramos e canais de venda da página de E-commerce.
+ *
+ * REGRA INTERNA (registro de código, não vai para a página renderizada):
+ * nenhum código de subclasse desta tabela pode ser criado ou alterado sem
+ * validação expressa do escritório, PERES PERES Consultoria & Contabilidade.
+ * A tabela atual foi preenchida a partir de levantamento em fontes públicas
+ * e está PENDENTE de conferência técnica final.
+ */
 import { Link } from 'react-router-dom'
 import {
   Table,
@@ -28,25 +37,25 @@ const RAMOS_PRODUTO: LinhaTabela[] = [
     titulo: 'Calçados e bolsas',
     codigos: ['4782-2/02', '4782-2/01'],
     atencao:
-      'Calçados e bolsas podem estar sujeitos a substituição tributária do ICMS em alguns estados, e a receita de cada item precisa ser separada.',
+      'Calçados e bolsas podem estar sujeitos a substituição tributária do ICMS, em regra que varia por unidade da federação, e a receita de cada item precisa ser separada.',
   },
   {
     titulo: 'Cosméticos, perfumaria e higiene pessoal',
     codigos: ['4772-5/00'],
     atencao:
-      'Perfumaria e higiene pessoal têm, em muitos estados, substituição tributária do ICMS, o que muda o destaque da receita e a guia de recolhimento.',
+      'Perfumaria e higiene pessoal têm substituição tributária do ICMS em muitas unidades da federação, o que muda o destaque da receita e a guia de recolhimento.',
   },
   {
     titulo: 'Saúde, suplementos e produtos naturais',
     codigos: ['4729-6/99', '4771-7/01'],
     atencao:
-      'Suplementos e produtos naturais podem ter tratamento diferente conforme a composição e a classificação do produto, por isso a análise é feita item a item.',
+      'Suplementos e produtos naturais podem ter tratamento diferente conforme a composição e o registro do produto, por isso a subclasse e a apuração são analisadas item a item.',
   },
   {
     titulo: 'Casa, decoração e eletrodomésticos',
     codigos: ['4753-9/00', '4754-7/01'],
     atencao:
-      'Eletrodomésticos e itens de utilidade doméstica estão sujeitos a substituição tributária em vários estados, e a regra muda conforme o produto e o destino.',
+      'Eletrodomésticos e itens de utilidade doméstica estão sujeitos a substituição tributária, em regra que muda conforme o produto, o destino e a unidade da federação.',
   },
   {
     titulo: 'Eletrônicos, informática e celulares',
@@ -58,13 +67,13 @@ const RAMOS_PRODUTO: LinhaTabela[] = [
     titulo: 'Alimentos e bebidas',
     codigos: ['4729-6/99', '4723-7/00'],
     atencao:
-      'Bebidas e alguns alimentos têm regras próprias de substituição tributária em vários estados, e itens da cesta básica seguem tratamento específico.',
+      'Bebidas e alguns alimentos têm regras próprias de substituição tributária conforme a unidade da federação, e itens da cesta básica seguem tratamento específico.',
   },
   {
     titulo: 'Construção, ferramentas e materiais',
     codigos: ['4744-0/01', '4744-0/99'],
     atencao:
-      'Materiais de construção e ferramentas estão sujeitos a substituição tributária em muitos estados, o que exige destacar a receita sujeita ao regime antes da apuração.',
+      'Materiais de construção e ferramentas estão sujeitos a substituição tributária em muitas unidades da federação, o que exige destacar a receita sujeita ao regime antes da apuração.',
   },
   {
     titulo: 'Autopeças e acessórios automotivos',
@@ -88,13 +97,13 @@ const RAMOS_PRODUTO: LinhaTabela[] = [
     titulo: 'Brinquedos e artigos recreativos',
     codigos: ['4763-6/01'],
     atencao:
-      'Brinquedos podem ter tratamento específico de substituição tributária em alguns estados, e kits com itens de ramos diferentes precisam de classificação item a item.',
+      'Brinquedos podem ter tratamento específico de substituição tributária conforme a unidade da federação, e kits com itens de ramos diferentes precisam de classificação item a item.',
   },
   {
     titulo: 'Joias e relógios',
     codigos: ['4783-1/01'],
     atencao:
-      'Joias e relógios costumam estar sujeitos a regras específicas de substituição tributária em vários estados, e o estoque de alto valor precisa ser conferido de perto.',
+      'Joias e relógios costumam estar sujeitos a regras específicas de substituição tributária, que variam por unidade da federação, e o estoque de alto valor precisa ser conferido de perto.',
   },
 ]
 
@@ -118,7 +127,8 @@ const CANAIS_VENDA: LinhaTabela[] = [
   },
   {
     titulo: 'Marketplace como intermediador',
-    descricao: 'Quem intermedeia não vende. A receita é comissão, e não mercadoria.',
+    descricao:
+      'Quem intermedeia não vende. A receita é comissão, e não mercadoria. A operação de marketplace de produto pode se enquadrar como portal na internet, e a definição depende de como a plataforma atua.',
     codigos: ['7490-1/04'],
     atencao:
       'A comissão é receita de serviço e deve ser apurada separadamente da receita de mercadoria, sem misturar os dois fluxos.',
