@@ -386,7 +386,7 @@ if (fs.existsSync(ogImageSource)) {
 //    dimensão é largura mínima de 1200 pixels, checada pelo cabeçalho PNG
 //    (IHDR); abaixo disso, o prebuild falha nomeando o arquivo.
 const shareArtSources = [
-  ['app', 'src/assets/app-share-1a2b3.png', 'app.png'],
+  ['app', 'src/assets/imagemgerada1796503109061-751ed.png', 'app.png'],
   [
     'holdings-familiares-e-patrimoniais',
     'src/assets/holdings-familiares-d0690.png',
