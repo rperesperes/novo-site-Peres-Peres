@@ -335,7 +335,7 @@ export default function AppPage() {
 
           {/* 4. COMO COMEÇAR */}
           <section aria-labelledby="app-como-comecar" className="scroll-mt-24">
-            <PageHeader id="app-como-comecar" title="Passos para começar" />
+            <PageHeader id="app-como-comecar" title="Como começar" />
             <ol className="grid gap-6 md:grid-cols-3">
               {[
                 {
@@ -398,7 +398,7 @@ export default function AppPage() {
           >
             <PageHeader
               id="app-chamada-final"
-              title="Fale com o escritório"
+              title="Baixe o aplicativo ou fale com o escritório"
               description="Já é cliente? Baixe o aplicativo e acesse suas guias e documentos. Ainda não é cliente? Fale com a equipe da PERES PERES Consultoria & Contabilidade."
             />
             <div className="flex flex-wrap gap-4">
