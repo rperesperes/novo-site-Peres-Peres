@@ -115,6 +115,11 @@ const FAQ_ITEMS = [
     answer:
       'Não. Os documentos enviados e recebidos permanecem guardados no arquivo permanente da contabilidade, independentemente do uso do aplicativo.',
   },
+  {
+    question: 'O aplicativo funciona no iPad?',
+    answer:
+      'Na App Store, o aplicativo está classificado para iPhone. No iPad, a navegação pela página de download com o navegador do aparelho também leva às lojas, mas a experiência oficial do aplicativo é no iPhone e no Android.',
+  },
 ]
 
 const faqJsonLd = {
@@ -216,7 +221,8 @@ export default function AppPage() {
                 />
               </div>
               <p className="text-sm text-neutral-400 max-w-[180px] text-center lg:text-left">
-                Aponte a câmera do celular para o QR code e abra esta página no seu aparelho.
+                Aponte a câmera do celular para o QR code: ele abre esta mesma página (
+                {APP_PAGE_URL}) no navegador do aparelho, com os botões das duas lojas.
               </p>
             </div>
           </section>
@@ -232,7 +238,7 @@ export default function AppPage() {
                 store="appstore"
                 line1="Disponível na"
                 line2="App Store"
-                line3="iPhone e iPad"
+                line3="iPhone"
               />
               <StoreBadge
                 href={GOOGLE_PLAY_URL}
@@ -316,7 +322,7 @@ export default function AppPage() {
               {[
                 {
                   title: '1. Baixe pela loja do seu celular',
-                  text: 'App Store para iPhone e iPad, Google Play para Android. Os botões acima levam direto às lojas.',
+                  text: 'App Store para iPhone, Google Play para Android. Os botões acima levam direto às lojas.',
                 },
                 {
                   title: '2. Entre com os dados enviados pelo escritório',
@@ -343,7 +349,7 @@ export default function AppPage() {
             <PageHeader
               id="app-seguranca"
               title="Segurança e privacidade"
-              description="O aplicativo é operado em plataforma parceira do escritório e o acesso aos documentos é individual. Os dados ficam restritos ao cliente e à equipe responsável."
+              description="O aplicativo é operado em plataforma parceira do escritório e o suporte técnico do aplicativo é prestado pelos canais do próprio escritório. O acesso aos documentos é individual e os dados ficam restritos ao cliente e à equipe responsável."
             />
           </section>
 
@@ -352,7 +358,7 @@ export default function AppPage() {
             <PageHeader
               id="app-suporte"
               title="Suporte"
-              description="Em caso de problema no aplicativo, envie um print ou um vídeo do ocorrido pelo WhatsApp ou pelo e-mail do escritório. Com isso a equipe consegue identificar a situação mais rápido."
+              description="Procurou o suporte da loja de aplicativos? Para o aplicativo do escritório, fale direto com a equipe da PERES PERES Consultoria & Contabilidade, que é quem atende. Em caso de problema, envie um print ou um vídeo do ocorrido pelo WhatsApp ou pelo e-mail do escritório: com isso a equipe identifica a situação mais rápido."
             />
           </section>
 

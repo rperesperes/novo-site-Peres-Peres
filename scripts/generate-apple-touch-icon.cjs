@@ -386,6 +386,7 @@ if (fs.existsSync(ogImageSource)) {
 //    dimensão é largura mínima de 1200 pixels, checada pelo cabeçalho PNG
 //    (IHDR); abaixo disso, o prebuild falha nomeando o arquivo.
 const shareArtSources = [
+  ['app', 'src/assets/app-share-1a2b3.png', 'app.png'],
   [
     'holdings-familiares-e-patrimoniais',
     'src/assets/holdings-familiares-d0690.png',
@@ -424,7 +425,7 @@ for (const [route, sourceRel, destName] of shareArtSources) {
 // abaixo de 250 KB (com falha se passar de 300 KB), gerado por jimp a partir
 // do MESMO PNG de origem (que já foi copiado fiel acima). O PNG fiel fica.
 // SÓ RODA DEPOIS de todos os PNGs copiados: a pasta public/share/ nunca fica
-// com a tabela apontando para arquivo inexistente durante a execução.
+// com a tabela apontando para arquivo existente durante a execução.
 generateAllShareJpegs().catch((err) => {
   console.error(err?.message || err)
   process.exit(1)

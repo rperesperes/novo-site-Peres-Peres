@@ -20,6 +20,7 @@ async function loadJimp() {
 
 // [rota, PNG de origem em src/assets/, nome estável em public/share/]
 const SHARE_ART_SOURCES = [
+  ['app', 'src/assets/app-share-1a2b3.png', 'app'],
   [
     'holdings-familiares-e-patrimoniais',
     'src/assets/holdings-familiares-d0690.png',

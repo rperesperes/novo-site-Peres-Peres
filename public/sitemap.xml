@@ -118,6 +118,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Aplicativo -->
+  <url>
+    <loc>https://peresperes.com.br/app</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Institucional -->
   <url>
     <loc>https://peresperes.com.br/sobre</loc>

@@ -54,6 +54,7 @@ import PsicologosSegment from './pages/PsicologosSegment'
 import EngenheirosSegment from './pages/EngenheirosSegment'
 import ArquitetosSegment from './pages/ArquitetosSegment'
 import ReformaTributaria from './pages/ReformaTributaria'
+import AppPage from './pages/AppPage'
 import Versao from './pages/Versao'
 
 /**
@@ -104,6 +105,7 @@ export const AppRoutes = () => (
           />
           <Route path="/contabilidade-para-ecommerce" element={<EcommerceSegment />} />
           <Route path="/reforma-tributaria" element={<ReformaTributaria />} />
+          <Route path="/app" element={<AppPage />} />
           <Route path="/profissoes-regulamentadas/medicos" element={<MedicosSegment />} />
           <Route path="/profissoes-regulamentadas/advogados" element={<AdvogadosSegment />} />
           <Route path="/profissoes-regulamentadas/psicologos" element={<PsicologosSegment />} />

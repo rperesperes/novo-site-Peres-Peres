@@ -77,6 +77,7 @@ export const ROUTES = [
   '/servicos/registro-de-marcas',
   '/servicos/inteligencia-financeira',
   '/perdao-divida-mei',
+  '/app',
   '/calculadoras',
   '/calculadoras/fator-r',
   '/calculadoras/simples-nacional-ou-lucro-presumido',
@@ -509,6 +510,23 @@ const SEO_BY_ROUTE: Record<
       'Avaliação de INSS e imposto de renda sobre pró-labore e sobre a distribuição de lucros, considerando a retenção que incide acima de 50 mil reais.',
     ogImage: ogImageDefault(),
   },
+  '/app': {
+    title: 'Aplicativo PERES PERES: guias, documentos e atendimento no celular',
+    description:
+      'Aplicativo oficial da PERES PERES Consultoria & Contabilidade: guias e pagamentos, envio de documentos, arquivo permanente, atendimento e mais, direto do celular. Uso opcional; canais tradicionais seguem ativos.',
+    canonical: 'https://peresperes.com.br/app',
+    ogTitle: 'Aplicativo PERES PERES: guias, documentos e atendimento no celular',
+    ogDescription:
+      'Guias, documentos e atendimento do escritório em um só lugar, com uso opcional e todos os canais tradicionais ativos.',
+    dateModified: '2026-12-05',
+    ogImage: {
+      file: '/share/app.jpg',
+      width: 1536,
+      height: 864,
+      alt: 'Arte de compartilhamento da página Aplicativo PERES PERES: guias, documentos e atendimento no celular',
+      type: 'image/jpeg',
+    },
+  },
   '/holdings-familiares-e-patrimoniais': {
     title: 'Estruturação de Holdings Familiares e Planejamento Patrimonial',
     description:
@@ -542,6 +560,7 @@ const JSONLD_IDS_BY_ROUTE: Record<string, string[]> = {
   '/contabilidade-para-agencias-de-viagem': ['faq-jsonld-agencias-viagem'],
   '/holdings-familiares-e-patrimoniais': ['faq-jsonld-holdings-familiares'],
   '/reforma-tributaria': ['faq-jsonld-reforma-tributaria'],
+  '/app': ['app-page-jsonld'],
 }
 
 /**
