@@ -351,6 +351,17 @@ export default function AppPage() {
               title="Segurança e privacidade"
               description="O aplicativo é operado em plataforma parceira do escritório e o suporte técnico do aplicativo é prestado pelos canais do próprio escritório. O acesso aos documentos é individual e os dados ficam restritos ao cliente e à equipe responsável."
             />
+            <p className="text-lg text-neutral-300 max-w-3xl">
+              Os dados pessoais tratados pelo aplicativo estão descritos na{' '}
+              <Link
+                to="/politica-de-privacidade"
+                className="text-[#FAB319] underline underline-offset-4 hover:text-[#e0a116]"
+              >
+                política de privacidade do site
+              </Link>
+              , que informa quais dados são coletados, como são usados e quais são os direitos do
+              titular.
+            </p>
           </section>
 
           {/* 6. SUPORTE */}
