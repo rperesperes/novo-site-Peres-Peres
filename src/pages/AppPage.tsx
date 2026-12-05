@@ -4,6 +4,7 @@ import { Smartphone, MessageCircle, ShieldCheck, FileText, LifeBuoy } from 'luci
 import appQrImage from '@/assets/qdcodeappperesperes-248c3.png'
 import { useSeo } from '@/hooks/use-seo'
 import { SegmentFaq } from '@/components/SegmentFaq'
+import { AppShortsVideo } from '@/components/AppShortsVideo'
 import { cn } from '@/lib/utils'
 
 const SITE_URL = 'https://peresperes.com.br'
@@ -199,7 +200,7 @@ export default function AppPage() {
               <p className="text-sm uppercase tracking-wide text-[#FAB319] font-semibold mb-3">
                 Aplicativo do escritório
               </p>
-              <h1 className="text-4xl md:text-5xl font-bold mb-5">PERES PERES</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-5 text-white">PERES PERES</h1>
               <p className="text-xl text-neutral-300 max-w-2xl mb-6">
                 O aplicativo do escritório reúne em um só lugar as guias, os documentos e o
                 atendimento da PERES PERES Consultoria &amp; Contabilidade, direto do seu celular.
@@ -238,7 +239,7 @@ export default function AppPage() {
 
           {/* 2. BOTÕES DE DOWNLOAD */}
           <section aria-labelledby="app-baixar" className="scroll-mt-24">
-            <h2 id="app-baixar" className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 id="app-baixar" className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Baixe o aplicativo
             </h2>
             <div className="flex flex-wrap gap-4">
@@ -259,6 +260,19 @@ export default function AppPage() {
             </div>
           </section>
 
+          {/* 2B. VÍDEO CURTO (Shorts vertical, carregado ao entrar na tela) */}
+          <section aria-labelledby="app-video" className="scroll-mt-24">
+            <PageHeader
+              id="app-video"
+              title="Veja o app funcionando em um minuto"
+              description="Um vídeo curto na vertical, para ver o aplicativo do escritório antes de baixar."
+            />
+            <AppShortsVideo />
+            <p className="mt-6 text-center text-neutral-300">
+              O aplicativo do escritório funciona sobre uma plataforma parceira.
+            </p>
+          </section>
+
           {/* 3. O QUE O CLIENTE RESOLVE NO APP */}
           <section aria-labelledby="app-recursos" className="scroll-mt-24">
             <PageHeader
@@ -270,7 +284,9 @@ export default function AppPage() {
               <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-6">
                 <div className="flex items-center gap-3 mb-5">
                   <Smartphone className="h-6 w-6 text-[#FAB319]" />
-                  <h3 className="text-xl font-semibold">Disponível para todos os clientes</h3>
+                  <h3 className="text-xl font-semibold text-white">
+                    Disponível para todos os clientes
+                  </h3>
                 </div>
                 <ul className="space-y-4 text-neutral-300 list-disc list-inside">
                   <li>
@@ -301,7 +317,7 @@ export default function AppPage() {
               <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-6">
                 <div className="flex items-center gap-3 mb-5">
                   <ShieldCheck className="h-6 w-6 text-[#FAB319]" />
-                  <h3 className="text-xl font-semibold">
+                  <h3 className="text-xl font-semibold text-white">
                     Depende da configuração do plano{' '}
                     <span className="block text-sm font-normal text-neutral-400 mt-1">
                       Estes recursos não estão disponíveis para todos os clientes.
@@ -346,7 +362,7 @@ export default function AppPage() {
                   key={step.title}
                   className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-6"
                 >
-                  <h3 className="font-semibold text-lg mb-2">{step.title}</h3>
+                  <h3 className="font-semibold text-lg mb-2 text-white">{step.title}</h3>
                   <p className="text-neutral-300 text-sm leading-relaxed">{step.text}</p>
                 </li>
               ))}
