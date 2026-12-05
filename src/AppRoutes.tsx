@@ -54,6 +54,7 @@ import PsicologosSegment from './pages/PsicologosSegment'
 import EngenheirosSegment from './pages/EngenheirosSegment'
 import ArquitetosSegment from './pages/ArquitetosSegment'
 import ReformaTributaria from './pages/ReformaTributaria'
+import Versao from './pages/Versao'
 
 /**
  * Árvore de rotas compartilhada entre o app (BrowserRouter em App.tsx) e o
@@ -142,6 +143,7 @@ export const AppRoutes = () => (
           />
           <Route path="/calculadoras/:slug" element={<CalculatorDetail />} />
         </Route>
+        <Route path="/versao" element={<Versao />} />
         <Route path="/login" element={<Navigate to="/entrar" replace />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminCases />} />
