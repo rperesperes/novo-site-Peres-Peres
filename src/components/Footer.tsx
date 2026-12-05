@@ -178,6 +178,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/app" className="hover:text-[#FAB319] transition-colors">
+                  App
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://blog.peresperes.com.br"
                   className="hover:text-[#FAB319] transition-colors"
