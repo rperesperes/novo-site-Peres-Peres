@@ -973,27 +973,6 @@ export default function Services() {
         </section>
 
         {/* =========================================================
-            FAIXA: APLICATIVO DO ESCRITÓRIO (link para /app)
-           ========================================================= */}
-        <aside
-          aria-label="Aplicativo do escritório"
-          className="bg-black text-white rounded-xl px-5 py-4 md:px-6 border border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        >
-          <p className="text-sm text-neutral-200 leading-relaxed font-sans">
-            Os clientes do escritório podem acompanhar guias, enviar documentos e falar com a equipe
-            pelo aplicativo, que é gratuito e opcional, sem que nenhum canal de atendimento deixe de
-            funcionar, incluindo WhatsApp, e-mail e reuniões.
-          </p>
-          <Link
-            to="/app"
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#FAB319] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAB319]/60 rounded font-sans"
-          >
-            <span>Conhecer o aplicativo</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </aside>
-
-        {/* =========================================================
             BLOCO 6: CHAMADA PARA A PÁGINA DE CONTATO (/contato)
            ========================================================= */}
         <section className="bg-black text-white p-8 md:p-12 rounded-2xl text-center border border-neutral-800 shadow-xl">
