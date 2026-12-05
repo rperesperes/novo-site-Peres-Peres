@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { QRCodeSVG } from 'qrcode.react'
 import { Smartphone, MessageCircle, ShieldCheck, FileText, LifeBuoy } from 'lucide-react'
+import appQrImage from '@/assets/qdcodeappperesperes-248c3.png'
 import { useSeo } from '@/hooks/use-seo'
 import { SegmentFaq } from '@/components/SegmentFaq'
 import { cn } from '@/lib/utils'
@@ -10,6 +10,7 @@ const SITE_URL = 'https://peresperes.com.br'
 const PAGE_PATH = '/app'
 const APP_PAGE_DATE_MODIFIED = '2026-12-05'
 const APP_PAGE_URL = `${SITE_URL}${PAGE_PATH}`
+const APP_QR_LINK_URL = 'https://onelink.to/hhmy3w'
 
 const APP_STORE_URL = 'https://apps.apple.com/br/app/peres-peres/id6758160516'
 const GOOGLE_PLAY_URL =
@@ -212,17 +213,25 @@ export default function AppPage() {
               </div>
             </div>
             <div className="flex lg:flex-col items-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6">
-              <div className="rounded-lg bg-white p-3 shadow-sm">
-                <QRCodeSVG
-                  value={APP_PAGE_URL}
-                  size={148}
-                  role="img"
-                  aria-label={`QR code que abre ${APP_PAGE_URL} no celular`}
+              <a
+                href={APP_QR_LINK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-lg bg-white p-3 shadow-sm transition-opacity hover:opacity-90"
+                aria-label="Abrir o link do aplicativo da PERES PERES no celular"
+              >
+                <img
+                  src={appQrImage}
+                  alt={`QR code que abre o link do aplicativo (${APP_QR_LINK_URL}) no celular`}
+                  width={148}
+                  height={148}
+                  className="h-[148px] w-[148px] object-contain"
+                  loading="lazy"
                 />
-              </div>
+              </a>
               <p className="text-sm text-neutral-400 max-w-[180px] text-center lg:text-left">
-                Aponte a câmera do celular para o QR code: ele abre esta mesma página (
-                {APP_PAGE_URL}) no navegador do aparelho, com os botões das duas lojas.
+                Aponte a câmera do celular para o QR code: ele abre o link do aplicativo no
+                navegador do aparelho.
               </p>
             </div>
           </section>
