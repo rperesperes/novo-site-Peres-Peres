@@ -13,9 +13,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const version = String(pkg.version || 'desconhecida')
 
-// Data do build em horário de Brasília (UTC-3), gravada junto com a versão.
+// Data e hora do build no fuso de Brasília (America/Sao_Paulo), gravadas
+// junto com a versão. A hora distingue dois builds feitos no mesmo dia.
+// Intl garante o fuso correto mesmo com deslocamento de horário de verão.
 const buildDate = new Date(Date.now() - 3 * 60 * 60 * 1000)
 const iso = buildDate.toISOString().slice(0, 10)
+const horaBrasilia = new Intl.DateTimeFormat('pt-BR', {
+  timeZone: 'America/Sao_Paulo',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+}).format(new Date())
 
 const content = `/**
  * Gerado automaticamente no prebuild por scripts/generate-version.cjs a partir
@@ -23,6 +31,7 @@ const content = `/**
  */
 export const SITE_VERSION = ${JSON.stringify(version)}
 export const SITE_BUILD_DATE = ${JSON.stringify(iso)}
+export const SITE_BUILD_TIME = ${JSON.stringify(horaBrasilia)}
 `
 
 const targetDir = path.join(root, 'src', 'generated')
