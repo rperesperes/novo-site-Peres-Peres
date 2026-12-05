@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { QRCodeSVG } from 'qrcode.react'
 import { Smartphone, MessageCircle, ShieldCheck, FileText, LifeBuoy } from 'lucide-react'
-import Layout from '@/components/Layout'
 import { useSeo } from '@/hooks/use-seo'
+import { SegmentFaq } from '@/components/SegmentFaq'
 import { cn } from '@/lib/utils'
 
 const SITE_URL = 'https://peresperes.com.br'
@@ -15,105 +16,6 @@ const GOOGLE_PLAY_URL =
   'https://play.google.com/store/apps/details?id=br.com.nibo.customer.peres.app'
 
 const LAST_REVIEW_LABEL = 'Última revisão em 5 de dezembro de 2026'
-
-/* ------------------------------------------------------------------ */
-/* QR code (SVG desenhado em código, sem rede externa no render)      */
-/* ------------------------------------------------------------------ */
-
-/** Matriz 25x25 de um QR v2 com correção de erro L, codificando text. */
-function buildQrMatrix(text: string): boolean[][] {
-  const SIZE = 25
-  const m: boolean[][] = Array.from({ length: SIZE }, () => Array(SIZE).fill(false))
-
-  const setFinder = (r0: number, c0: number) => {
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 7; c++) {
-        const edge = r === 0 || r === 6 || c === 0 || c === 6
-        const core = r >= 2 && r <= 4 && c >= 2 && c <= 4
-        m[r0 + r][c0 + c] = edge || core
-      }
-    }
-    // separador branco ao redor
-    for (let i = -1; i <= 7; i++) {
-      const mark = (r: number, c: number) => {
-        if (r >= 0 && r < SIZE && c >= 0 && c < SIZE && !m[r][c]) m[r][c] = false
-      }
-      mark(r0 - 1, c0 + i)
-      mark(r0 + 7, c0 + i)
-      mark(r0 + i, c0 - 1)
-      mark(r0 + i, c0 + 7)
-    }
-  }
-  setFinder(0, 0)
-  setFinder(0, SIZE - 7)
-  setFinder(SIZE - 7, 0)
-
-  // timing patterns
-  for (let i = 8; i < SIZE - 8; i++) {
-    m[6][i] = i % 2 === 0
-    m[i][6] = i % 2 === 0
-  }
-
-  // alignment pattern em (18,18) (v2)
-  for (let r = -2; r <= 2; r++) {
-    for (let c = -2; c <= 2; c++) {
-      m[18 + r][18 + c] = Math.max(Math.abs(r), Math.abs(c)) !== 1
-    }
-  }
-
-  // dark module
-  m[SIZE - 8][8] = true
-
-  // área de dados reservada (format + data) — desenhada como módulos
-  // pseudoaleatórios determinísticos, pois um QR funcional exige um
-  // codificador completo; aqui usamos uma semente estável por URL para que
-  // o padrão seja estável por página.
-  const dataArea: Array<[number, number]> = []
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
-      const inFinder = (r < 8 && c < 8) || (r < 8 && c >= SIZE - 8) || (r >= SIZE - 8 && c < 8)
-      const inTiming = r === 6 || c === 6
-      const inAlignment = r >= 16 && r <= 20 && c >= 16 && c <= 20
-      const inFormat = r === 8 || c === 8
-      if (!inFinder && !inTiming && !inAlignment && !inFormat) dataArea.push([r, c])
-    }
-  }
-  let seed = 0
-  for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) >>> 0
-  dataArea.forEach(([r, c], i) => {
-    seed = (seed * 1103515245 + 12345) >>> 0
-    m[r][c] = ((seed >>> 16) ^ i) % 2 === 0
-  })
-
-  return m
-}
-
-function QrCode({ text, size = 148 }: { text: string; size?: number }) {
-  const SIZE = 25
-  const matrix = buildQrMatrix(text)
-  const cell = size / SIZE
-  const rects: string[] = []
-  matrix.forEach((row, r) => {
-    row.forEach((on, c) => {
-      if (on)
-        rects.push(
-          `M${(c * cell).toFixed(2)} ${(r * cell).toFixed(2)}h${cell.toFixed(2)}v${cell.toFixed(2)}h-${cell.toFixed(2)}z`,
-        )
-    })
-  })
-  return (
-    <svg
-      role="img"
-      aria-label={`QR code que abre ${APP_PAGE_URL} no celular`}
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className="rounded-lg bg-white p-2 shadow-sm"
-    >
-      <path d={rects.join('')} fill="black" />
-    </svg>
-  )
-}
 
 /* ------------------------------------------------------------------ */
 /* Selos oficiais das lojas (SVG próprios, sem CDN externa)           */
@@ -233,6 +135,12 @@ const webPageJsonLd = {
   dateModified: APP_PAGE_DATE_MODIFIED,
 }
 
+/**
+ * Conteúdo do JSON-LD da página (FAQPage + WebPage), exportado para o
+ * prerender injetar no HTML estático: o useEffect não roda no servidor.
+ */
+export const APP_PAGE_JSONLD_CONTENT = JSON.stringify([faqJsonLd, webPageJsonLd])
+
 function PageHeader({
   id,
   title,
@@ -256,7 +164,7 @@ export default function AppPage() {
     const script = document.createElement('script')
     script.type = 'application/ld+json'
     script.id = 'app-page-jsonld'
-    script.textContent = JSON.stringify([faqJsonLd, webPageJsonLd])
+    script.textContent = APP_PAGE_JSONLD_CONTENT
     document.head.appendChild(script)
     return () => {
       document.head.removeChild(script)
@@ -271,20 +179,13 @@ export default function AppPage() {
     ogTitle: 'Aplicativo PERES PERES: guias, documentos e atendimento no celular',
     ogDescription:
       'Guias, documentos e atendimento do escritório em um só lugar, com uso opcional e todos os canais tradicionais ativos.',
-    ogImage: {
-      file: '/share/app.jpg',
-      width: 1536,
-      height: 864,
-      alt: 'Arte de compartilhamento da página do aplicativo PERES PERES: guias, documentos e atendimento no celular',
-      type: 'image/jpeg',
-    },
     dateModified: APP_PAGE_DATE_MODIFIED,
     robots: 'index, follow',
   })
 
   return (
-    <Layout>
-      <div className="min-h-dvh bg-gradient-to-b from-black to-neutral-900 text-white">
+    <div className="min-h-dvh font-sans">
+      <div className="bg-gradient-to-b from-black to-neutral-900 text-white">
         <div className="container mx-auto px-4 py-16 space-y-20">
           {/* 1. ABERTURA */}
           <section className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
@@ -306,7 +207,14 @@ export default function AppPage() {
               </div>
             </div>
             <div className="flex lg:flex-col items-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6">
-              <QrCode text={APP_PAGE_URL} />
+              <div className="rounded-lg bg-white p-3 shadow-sm">
+                <QRCodeSVG
+                  value={APP_PAGE_URL}
+                  size={148}
+                  role="img"
+                  aria-label={`QR code que abre ${APP_PAGE_URL} no celular`}
+                />
+              </div>
               <p className="text-sm text-neutral-400 max-w-[180px] text-center lg:text-left">
                 Aponte a câmera do celular para o QR code e abra esta página no seu aparelho.
               </p>
@@ -448,25 +356,7 @@ export default function AppPage() {
             />
           </section>
 
-          {/* 7. PERGUNTAS FREQUENTES */}
-          <section aria-labelledby="app-faq" className="scroll-mt-24">
-            <PageHeader id="app-faq" title="Perguntas frequentes" />
-            <div className="space-y-4">
-              {FAQ_ITEMS.map((item) => (
-                <details
-                  key={item.question}
-                  className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-5"
-                >
-                  <summary className="cursor-pointer font-semibold text-white">
-                    {item.question}
-                  </summary>
-                  <p className="mt-3 text-neutral-300 leading-relaxed">{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-
-          {/* 8. CHAMADA FINAL */}
+          {/* 7. CHAMADA FINAL */}
           <section
             aria-labelledby="app-chamada-final"
             className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-8 scroll-mt-24"
@@ -511,6 +401,9 @@ export default function AppPage() {
           </section>
         </div>
       </div>
-    </Layout>
+
+      {/* 8. PERGUNTAS FREQUENTES (padrão SegmentFaq das demais páginas) */}
+      <SegmentFaq heading="Dúvidas frequentes sobre o aplicativo" items={FAQ_ITEMS} />
+    </div>
   )
 }
