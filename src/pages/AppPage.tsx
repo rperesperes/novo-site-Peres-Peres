@@ -158,7 +158,7 @@ function PageHeader({
   description?: string
 }) {
   return (
-    <div id={id} className="mb-6 scroll-mt-24">
+    <div id={id} className="mb-5 scroll-mt-24">
       <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">{title}</h2>
       {description && <p className="text-lg text-neutral-300">{description}</p>}
     </div>
@@ -193,27 +193,32 @@ export default function AppPage() {
   return (
     <div className="min-h-dvh font-sans">
       <div className="bg-gradient-to-b from-black to-neutral-900 text-white">
-        <div className="container mx-auto px-4 py-16 space-y-20">
+        <div className="mx-auto w-full max-w-screen-2xl px-4 py-10 md:py-12 space-y-12 md:space-y-14">
           {/* 1. ABERTURA */}
-          <section className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
-            <div>
-              <p className="text-sm uppercase tracking-wide text-[#FAB319] font-semibold mb-3">
-                Aplicativo do escritório
+          <section className="scroll-mt-24">
+            <p className="text-sm uppercase tracking-wide text-[#FAB319] font-semibold mb-3">
+              Aplicativo do escritório
+            </p>
+            <h1 className="text-4xl md:text-5xl font-bold mb-5 text-white">PERES PERES</h1>
+            <p className="text-xl text-neutral-300 max-w-3xl mb-6">
+              O aplicativo do escritório reúne em um só lugar as guias, os documentos e o
+              atendimento da PERES PERES Consultoria &amp; Contabilidade, direto do seu celular.
+            </p>
+            <div className="rounded-xl border border-[#FAB319]/40 bg-[#FAB319]/10 p-5 max-w-3xl">
+              <p className="text-neutral-200 leading-relaxed">
+                O uso do aplicativo é opcional. Ele é mais uma opção de comodidade e todos os canais
+                continuam ativos, incluindo WhatsApp com grupo de acompanhamento mensal, e-mail,
+                videochamada e reunião presencial, conforme cada contratação.
               </p>
-              <h1 className="text-4xl md:text-5xl font-bold mb-5 text-white">PERES PERES</h1>
-              <p className="text-xl text-neutral-300 max-w-2xl mb-6">
-                O aplicativo do escritório reúne em um só lugar as guias, os documentos e o
-                atendimento da PERES PERES Consultoria &amp; Contabilidade, direto do seu celular.
-              </p>
-              <div className="rounded-xl border border-[#FAB319]/40 bg-[#FAB319]/10 p-5 max-w-2xl">
-                <p className="text-neutral-200 leading-relaxed">
-                  O uso do aplicativo é opcional. Ele é mais uma opção de comodidade e todos os
-                  canais continuam ativos, incluindo WhatsApp com grupo de acompanhamento mensal,
-                  e-mail, videochamada e reunião presencial, conforme cada contratação.
-                </p>
-              </div>
             </div>
-            <div className="flex lg:flex-col items-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6">
+          </section>
+
+          {/* 2. DOWNLOAD (esquerda) + VÍDEO (direita), duas colunas no desktop */}
+          <section className="grid gap-10 lg:grid-cols-2 lg:items-stretch scroll-mt-24">
+            <div
+              aria-labelledby="app-baixar"
+              className="flex flex-col items-center justify-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6"
+            >
               <a
                 href={APP_QR_LINK_URL}
                 target="_blank"
@@ -230,47 +235,35 @@ export default function AppPage() {
                   loading="lazy"
                 />
               </a>
-              <p className="text-sm text-neutral-400 max-w-[180px] text-center lg:text-left">
-                Aponte a câmera do celular para o QR code: ele abre o link do aplicativo no
-                navegador do aparelho.
-              </p>
+              <h2 id="app-baixar" className="text-3xl md:text-4xl font-bold text-white text-center">
+                Baixe o aplicativo
+              </h2>
+              <div className="flex flex-wrap justify-center gap-4">
+                <StoreBadge
+                  href={APP_STORE_URL}
+                  store="appstore"
+                  line1="Disponível na"
+                  line2="App Store"
+                  line3="iPhone"
+                />
+                <StoreBadge
+                  href={GOOGLE_PLAY_URL}
+                  store="googleplay"
+                  line1="Disponível no"
+                  line2="Google Play"
+                  line3="Android"
+                />
+              </div>
             </div>
-          </section>
-
-          {/* 2. BOTÕES DE DOWNLOAD */}
-          <section aria-labelledby="app-baixar" className="scroll-mt-24">
-            <h2 id="app-baixar" className="text-3xl md:text-4xl font-bold mb-6 text-white">
-              Baixe o aplicativo
-            </h2>
-            <div className="flex flex-wrap gap-4">
-              <StoreBadge
-                href={APP_STORE_URL}
-                store="appstore"
-                line1="Disponível na"
-                line2="App Store"
-                line3="iPhone"
-              />
-              <StoreBadge
-                href={GOOGLE_PLAY_URL}
-                store="googleplay"
-                line1="Disponível no"
-                line2="Google Play"
-                line3="Android"
-              />
+            <div
+              aria-labelledby="app-video"
+              className="flex flex-col items-center justify-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6"
+            >
+              <h2 id="app-video" className="text-2xl md:text-3xl font-bold text-white text-center">
+                Assista a um vídeo de 1 minuto de demonstração do nosso app
+              </h2>
+              <AppShortsVideo />
             </div>
-          </section>
-
-          {/* 2B. VÍDEO CURTO (Shorts vertical, carregado ao entrar na tela) */}
-          <section aria-labelledby="app-video" className="scroll-mt-24">
-            <PageHeader
-              id="app-video"
-              title="Veja o app funcionando em um minuto"
-              description="Um vídeo curto na vertical, para ver o aplicativo do escritório antes de baixar."
-            />
-            <AppShortsVideo />
-            <p className="mt-6 text-center text-neutral-300">
-              O aplicativo do escritório funciona sobre uma plataforma parceira.
-            </p>
           </section>
 
           {/* 3. O QUE O CLIENTE RESOLVE NO APP */}
@@ -342,7 +335,7 @@ export default function AppPage() {
 
           {/* 4. COMO COMEÇAR */}
           <section aria-labelledby="app-como-comecar" className="scroll-mt-24">
-            <PageHeader id="app-como-comecar" title="Como começar" />
+            <PageHeader id="app-como-comecar" title="Passos para começar" />
             <ol className="grid gap-6 md:grid-cols-3">
               {[
                 {
@@ -405,7 +398,7 @@ export default function AppPage() {
           >
             <PageHeader
               id="app-chamada-final"
-              title="Baixe o aplicativo ou fale com o escritório"
+              title="Fale com o escritório"
               description="Já é cliente? Baixe o aplicativo e acesse suas guias e documentos. Ainda não é cliente? Fale com a equipe da PERES PERES Consultoria & Contabilidade."
             />
             <div className="flex flex-wrap gap-4">
