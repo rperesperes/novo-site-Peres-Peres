@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
-const SHORTS_EMBED_URL = 'https://www.youtube-nocookie.com/embed/0tbj3JbbeHI?rel=0'
+const SHORTS_EMBED_URL =
+  'https://www.youtube-nocookie.com/embed/0tbj3JbbeHI?rel=0&modestbranding=1&playsinline=1&fs=0&iv_load_policy=3'
 
 /**
  * Shorts vertical (9:16) do YouTube. O iframe só é montado quando o bloco
  * entra na tela, sem autoplay: o vídeo começa apenas se a pessoa der play.
+ *
+ * O sandbox permite scripts (o próprio player precisa deles), popups para o
+ * botão "Assistir no YouTube" continuar abrindo em janela separada, e não
+ * permite allow-top-navigation nem allow-popups-to-escape-sandbox: nenhum
+ * clique dentro do player consegue trocar a página inteira por engano.
  */
 export function AppShortsVideo() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -42,6 +48,7 @@ export function AppShortsVideo() {
           className="h-full w-full border-0"
           allow="encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
         />
       )}
     </div>

@@ -214,7 +214,7 @@ export default function AppPage() {
           </section>
 
           {/* 2. DOWNLOAD (esquerda) + VÍDEO (direita), duas colunas no desktop */}
-          <section className="grid gap-10 lg:grid-cols-2 lg:items-stretch scroll-mt-24">
+          <section className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-stretch scroll-mt-24">
             <div
               aria-labelledby="app-baixar"
               className="flex flex-col items-center justify-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6"
@@ -257,7 +257,7 @@ export default function AppPage() {
             </div>
             <div
               aria-labelledby="app-video"
-              className="flex flex-col items-center justify-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6"
+              className="flex w-auto max-w-[420px] flex-col items-center justify-center gap-6 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6 lg:justify-self-center lg:w-[420px]"
             >
               <h2 id="app-video" className="text-2xl md:text-3xl font-bold text-white text-center">
                 Assista a um vídeo de 1 minuto de demonstração do nosso app
