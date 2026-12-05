@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Shield, ChevronRight } from 'lucide-react'
 
 const SECTIONS_NAV = [
@@ -23,7 +24,36 @@ export default function PrivacyPolicy() {
     description:
       'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
     canonical: 'https://peresperes.com.br/politica-de-privacidade',
+    dateModified: '2026-10-28',
   })
+
+  // JSON-LD WebPage com a data de atualização declarada no topo do documento
+  // ("Atualizada em 28 de outubro de 2026."), em sincronia com o useSeo acima
+  // e com a tabela SEO_BY_ROUTE do prerender.
+  useEffect(() => {
+    const scriptId = 'webpage-jsonld-politica-de-privacidade'
+    let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null
+    if (!scriptTag) {
+      scriptTag = document.createElement('script')
+      scriptTag.id = scriptId
+      scriptTag.type = 'application/ld+json'
+      document.head.appendChild(scriptTag)
+    }
+
+    scriptTag.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': 'https://peresperes.com.br/politica-de-privacidade',
+      dateModified: '2026-10-28',
+    })
+
+    return () => {
+      const el = document.getElementById(scriptId)
+      if (el) {
+        el.remove()
+      }
+    }
+  }, [])
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault()

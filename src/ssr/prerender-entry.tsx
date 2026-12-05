@@ -312,6 +312,7 @@ const SEO_BY_ROUTE: Record<
     ogTitle: 'Política de Privacidade | PERES PERES Consultoria & Contabilidade',
     ogDescription:
       'Política de Privacidade e proteção de dados pessoais (LGPD) da PERES PERES Consultoria & Contabilidade, com sede em Brasília/DF.',
+    dateModified: '2026-10-28',
     ogImage: ogImageDefault(),
   },
   '/contato': {
@@ -337,17 +338,17 @@ const SEO_BY_ROUTE: Record<
     title: 'Recebemos sua mensagem | PERES PERES Consultoria & Contabilidade',
     description:
       'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
-      canonical: 'https://peresperes.com.br/obrigado',
+    canonical: 'https://peresperes.com.br/obrigado',
     ogTitle: 'Recebemos sua mensagem',
     ogDescription:
-  'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
-  robots: 'noindex, nofollow',
-  ogImage: ogImageDefault(),
-},
-'/trabalhe-conosco': {
-  title: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
-  description:
-    'Vagas abertas na PERES PERES Consultoria & Contabilidade, com modalidade, contrato e etapa do processo seletivo descritos em cada oportunidade.',
+      'Recebemos a sua mensagem enviada pelo formulário de contato da PERES PERES Consultoria & Contabilidade. Nossa equipe responde em até 15 dias.',
+    robots: 'noindex, nofollow',
+    ogImage: ogImageDefault(),
+  },
+  '/trabalhe-conosco': {
+    title: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Vagas abertas na PERES PERES Consultoria & Contabilidade, com modalidade, contrato e etapa do processo seletivo descritos em cada oportunidade.',
     canonical: 'https://peresperes.com.br/trabalhe-conosco',
     ogTitle: 'Trabalhe Conosco | PERES PERES Consultoria & Contabilidade',
     ogDescription:
@@ -355,19 +356,19 @@ const SEO_BY_ROUTE: Record<
     ogImage: ogImageDefault(),
   },
   '/entrar': {
-  title: 'Entrar | PERES PERES Consultoria & Contabilidade',
-  description:
-  'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
-  canonical: 'https://peresperes.com.br/entrar',
-  ogTitle: 'Entrar | PERES PERES Consultoria & Contabilidade',
-  ogDescription:
-  'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
-  ogImage: ogImageDefault(),
-},
-'/servicos/certificado-digital': {
-  title: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
-  description:
-    'Emissão e renovação de certificado digital e-CNPJ e e-CPF com apoio da PERES PERES Consultoria & Contabilidade, sem burocracia para a sua empresa.',
+    title: 'Entrar | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
+    canonical: 'https://peresperes.com.br/entrar',
+    ogTitle: 'Entrar | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Área de acesso restrito da PERES PERES Consultoria & Contabilidade, destinada ao login do responsável pelo painel administrativo do site.',
+    ogImage: ogImageDefault(),
+  },
+  '/servicos/certificado-digital': {
+    title: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Emissão e renovação de certificado digital e-CNPJ e e-CPF com apoio da PERES PERES Consultoria & Contabilidade, sem burocracia para a sua empresa.',
     canonical: 'https://peresperes.com.br/servicos/certificado-digital',
     ogTitle: 'Certificado Digital | PERES PERES Consultoria & Contabilidade',
     ogDescription:
@@ -375,17 +376,16 @@ const SEO_BY_ROUTE: Record<
     ogImage: ogImageDefault(),
   },
   '/servicos/registro-de-marcas': {
-  title: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
-description:
-  'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
-canonical: 'https://peresperes.com.br/servicos/registro-de-marcas',
-ogTitle: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
-ogDescription:
-  'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
-ogImage: ogImageDefault(),
-},
-'/servicos/inteligencia-financeira': {
->>>>>>>
+    title: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
+    description:
+      'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
+    canonical: 'https://peresperes.com.br/servicos/registro-de-marcas',
+    ogTitle: 'Registro de Marcas | PERES PERES Consultoria & Contabilidade',
+    ogDescription:
+      'Registro de marcas junto ao INPI conduzido pela PERES PERES Consultoria & Contabilidade, da pesquisa de viabilidade até a concessão da marca.',
+    ogImage: ogImageDefault(),
+  },
+  '/servicos/inteligencia-financeira': {
     title: 'Inteligência Financeira | PERES PERES Consultoria & Contabilidade',
     description:
       'Inteligência financeira aplicada à gestão da empresa, com indicadores, fluxo de caixa e leitura de números organizados pela equipe contábil.',
