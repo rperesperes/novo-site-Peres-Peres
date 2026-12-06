@@ -79,7 +79,7 @@ export default function ProLaboreDividendosCalculator() {
         </div>
 
         <div className="border border-neutral-200 bg-white rounded-xl p-8 md:p-12 shadow-sm mb-8">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-sm font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             {CALCULATOR.category}
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-black mb-4 leading-tight">
@@ -125,7 +125,7 @@ export default function ProLaboreDividendosCalculator() {
               />
             </div>
           </form>
-          <p className="text-xs text-neutral-500 mt-4">
+          <p className="text-sm text-neutral-600 leading-relaxed mt-4">
             Salário mínimo de referência: {formatBRL(SALARIO_MINIMO_2026)}. Dedução por dependente:{' '}
             {formatBRL(DEDUCAO_DEPENDENTE_IRRF)}. Limite mensal isento de lucros por empresa
             pagadora: {formatBRL(LIMITE_LUCROS_ISENTOS_MENSAL)}.
@@ -168,17 +168,17 @@ export default function ProLaboreDividendosCalculator() {
           </div>
           <dl className="mt-6 grid sm:grid-cols-3 gap-4 text-sm">
             <div>
-              <dt className="text-neutral-500">Lucros isentos (até o limite mensal)</dt>
+              <dt className="text-neutral-600">Lucros isentos (até o limite mensal)</dt>
               <dd className="font-medium text-neutral-900">{formatBRL(resultado.lucrosIsentos)}</dd>
             </div>
             <div>
-              <dt className="text-neutral-500">Lucros tributados (excedente)</dt>
+              <dt className="text-neutral-600">Lucros tributados (excedente)</dt>
               <dd className="font-medium text-neutral-900">
                 {formatBRL(resultado.lucrosExcedentes)}
               </dd>
             </div>
             <div>
-              <dt className="text-neutral-500">Total de tributos estimados</dt>
+              <dt className="text-neutral-600">Total de tributos estimados</dt>
               <dd className="font-medium text-neutral-900">{formatBRL(resultado.totalTributos)}</dd>
             </div>
           </dl>
@@ -217,7 +217,7 @@ export default function ProLaboreDividendosCalculator() {
             </ol>
             <div className="flex items-start gap-3 mt-6 pt-4 border-t border-neutral-200">
               <Clock className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-xs text-neutral-600 leading-relaxed">
+              <p className="text-sm text-neutral-600 leading-relaxed">
                 Base legal: Lei nº 8.212/1991, art. 10 da Lei nº 9.249/1995 e Lei nº 15.270/2025,
                 com efeitos a partir de 1º/1/2026. Resultados são referenciais e não substituem a
                 análise de um profissional habilitado perante o Conselho Regional de Contabilidade.
