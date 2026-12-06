@@ -241,7 +241,7 @@ export default function FatorRCalculator() {
         </div>
 
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-sm font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Regime Tributário • Simples Nacional
           </div>
 
@@ -274,7 +274,7 @@ export default function FatorRCalculator() {
                 Simulação em Tempo Real
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider">
               Apuração dos últimos 12 meses
             </span>
           </div>
@@ -288,7 +288,7 @@ export default function FatorRCalculator() {
               >
                 Folha de salários dos últimos 12 meses (incluindo pró-labore)
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Soma de salários, pró-labore, 13º e encargos (FGTS e CPP) dos últimos doze meses.
               </p>
               <div className="relative">
@@ -314,7 +314,7 @@ export default function FatorRCalculator() {
               >
                 Receita bruta dos últimos 12 meses (RBT12)
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Total acumulado de faturamento e notas fiscais emitidas nos últimos doze meses.
               </p>
               <div className="relative">
@@ -336,7 +336,7 @@ export default function FatorRCalculator() {
 
           {/* RESULTADO EM TEMPO REAL: 4 informações */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-6 mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-3">
+            <span className="text-sm font-sans uppercase tracking-wider text-neutral-800 block mb-3 font-semibold">
               Resultado Apurado
             </span>
 
@@ -345,22 +345,22 @@ export default function FatorRCalculator() {
                 {/* 1 e 2: Fator R percentual e Anexo resultante */}
                 <div className="grid sm:grid-cols-2 gap-4 pb-6 border-b border-neutral-200">
                   <div className="bg-white p-4 rounded-lg border border-neutral-200">
-                    <span className="text-xs text-neutral-600 block mb-1">1. Fator R apurado</span>
+                    <span className="text-xs text-neutral-700 block mb-1">1. Fator R apurado</span>
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl md:text-4xl font-mono font-bold text-black">
                         {calculation.fatorRPercent.toFixed(2)}%
                       </span>
-                      <span className="text-xs font-mono text-neutral-500">
+                      <span className="text-sm font-sans text-neutral-600">
                         (coeficiente: {calculation.fatorR.toFixed(4)})
                       </span>
                     </div>
-                    <span className="text-xs text-neutral-500 mt-1 block">
+                    <span className="text-sm text-neutral-700 mt-1 block leading-relaxed">
                       Parâmetro legal de corte: 28,00%
                     </span>
                   </div>
 
                   <div className="bg-white p-4 rounded-lg border border-neutral-200">
-                    <span className="text-xs text-neutral-600 block mb-1">2. Anexo resultante</span>
+                    <span className="text-xs text-neutral-700 block mb-1">2. Anexo resultante</span>
                     <div className="flex items-center gap-2">
                       {/* Ponto focal 1: Destaque sutil com #FAB319 na identificação do enquadramento */}
                       <span className="inline-block bg-[#FAB319] text-black font-bold text-2xl md:text-3xl px-3 py-0.5 rounded">
@@ -377,7 +377,7 @@ export default function FatorRCalculator() {
 
                 {/* 3: Comparação da alíquota inicial */}
                 <div className="bg-white p-4 rounded-lg border border-neutral-200">
-                  <span className="text-xs text-neutral-600 block mb-2 font-semibold">
+                  <span className="text-sm text-neutral-700 block mb-2 font-semibold">
                     3. Comparação da alíquota inicial da 1ª faixa
                   </span>
                   <div className="grid sm:grid-cols-2 gap-3 text-sm">
@@ -418,7 +418,7 @@ export default function FatorRCalculator() {
 
                 {/* 4: Quanto de folha de salários adicional seria necessário OU margem existente */}
                 <div className="bg-white p-4 rounded-lg border border-neutral-200">
-                  <span className="text-xs text-neutral-600 block mb-1 font-semibold">
+                  <span className="text-sm text-neutral-700 block mb-1 font-semibold">
                     4. Projeção de folha e margem de enquadramento
                   </span>
 
@@ -485,44 +485,44 @@ export default function FatorRCalculator() {
               valores digitados:
             </p>
 
-            <div className="font-mono text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800">
+            <div className="font-sans text-sm md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800">
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Folha de Salários declarada (FS12):</span>
+                <span className="text-neutral-700">Folha de Salários declarada (FS12):</span>
                 <span className="font-semibold text-black">{formatCurrencyBRL(folha)}</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Receita Bruta declarada (RBT12):</span>
+                <span className="text-neutral-700">Receita Bruta declarada (RBT12):</span>
                 <span className="font-semibold text-black">{formatCurrencyBRL(receita)}</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Fórmula do quociente (Folha ÷ Receita):</span>
+                <span className="text-neutral-700">Fórmula do quociente (Folha ÷ Receita):</span>
                 <span className="font-semibold text-black">
                   {formatCurrencyBRL(folha)} ÷ {formatCurrencyBRL(receita)} ={' '}
                   {calculation.hasValidReceita ? calculation.fatorR.toFixed(4) : '0,0000'}
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Conversão em percentual (× 100):</span>
+                <span className="text-neutral-700">Conversão em percentual (× 100):</span>
                 <span className="font-semibold text-black">
                   {calculation.fatorRPercent.toFixed(2)}%
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Condição legal (Art. 18, LC 123/2006):</span>
+                <span className="text-neutral-700">Condição legal (Art. 18, LC 123/2006):</span>
                 <span className="font-semibold text-black">
                   {calculation.fatorRPercent.toFixed(2)}%{' '}
                   {calculation.isAnexoIII ? '≥ 28,00% → Anexo III' : '< 28,00% → Anexo V'}
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-neutral-100">
-                <span className="text-neutral-500">Piso de folha para 28% (0,28 × Receita):</span>
+                <span className="text-neutral-700">Piso de folha para 28% (0,28 × Receita):</span>
                 <span className="font-semibold text-black">
                   0,28 × {formatCurrencyBRL(receita)} ={' '}
                   {formatCurrencyBRL(calculation.folhaNecessariaPara28)}
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between py-1">
-                <span className="text-neutral-500">
+                <span className="text-neutral-700">
                   {calculation.isAnexoIII
                     ? 'Margem admissível de redução (Folha − Piso):'
                     : 'Aporte de folha complementar (Piso − Folha):'}
@@ -752,7 +752,7 @@ export default function FatorRCalculator() {
                       <th className="p-3 font-bold">Anexo V (Dedução)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 font-mono text-neutral-800">
+                  <tbody className="divide-y divide-neutral-200 font-mono text-neutral-800 text-sm leading-relaxed">
                     <tr className="hover:bg-neutral-50">
                       <td className="p-3 border-r border-neutral-200 font-sans font-medium">
                         1ª Faixa
@@ -1026,7 +1026,7 @@ export default function FatorRCalculator() {
         {/* 6. FAQ com CINCO perguntas sobre Fator R / Anexo III / Anexo V */}
         <section aria-labelledby="faq-fator-r-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-sm font-sans uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas Frequentes
             </div>
@@ -1058,7 +1058,7 @@ export default function FatorRCalculator() {
         {/* 7. BLOCO DE CALCULADORAS RELACIONADAS com três links */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
@@ -1075,7 +1075,7 @@ export default function FatorRCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1096,7 +1096,7 @@ export default function FatorRCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1117,9 +1117,9 @@ export default function FatorRCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
-                  Folha e Trabalhista
-                </span>
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
+                  Encargos Trabalhistas
+                </span>{' '}
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Custo de Funcionário CLT
                 </h3>

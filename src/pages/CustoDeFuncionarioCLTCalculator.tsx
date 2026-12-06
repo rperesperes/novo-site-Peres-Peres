@@ -396,7 +396,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
         </div>
 
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Folha e Trabalhista • Planejamento de Custos
           </div>
 
@@ -428,7 +428,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 Simulação em Tempo Real
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm font-sans text-neutral-800 uppercase tracking-wider font-medium">
               Atualização Instantânea
             </span>
           </div>
@@ -464,7 +464,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               >
                 Competência de referência da folha
               </label>
-              <p className="text-xs text-neutral-500">
+              <p className="text-sm text-neutral-600">
                 Determina a vigência oficial aplicável do salário mínimo federal e tabelas da
                 previdência.
               </p>
@@ -490,11 +490,11 @@ export default function CustoDeFuncionarioCLTCalculator() {
               >
                 Salário bruto mensal
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Remuneração base contratual registrada em carteira (CTPS).
               </p>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-neutral-500 font-mono">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-neutral-600 font-mono">
                   R$
                 </span>
                 <Input
@@ -517,7 +517,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               >
                 Dependentes para IRRF
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Número de dependentes legais para dedução de R$ 189,59 cada no imposto de renda.
               </p>
               <Input
@@ -537,7 +537,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               <label className="block text-sm font-semibold text-neutral-900 mb-1.5">
                 A empresa é optante pelo Simples Nacional?
               </label>
-              <p className="text-xs text-neutral-600 mb-3">
+              <p className="text-sm text-neutral-600 mb-3">
                 No Simples Nacional (Anexos I, II, III e V), a Contribuição Previdenciária Patronal
                 (CPP de 20%) é recolhida na guia única do DAS e não sobre a folha individual. No
                 Lucro Presumido ou Lucro Real, há incidência de 20% de INSS patronal sobre a folha.
@@ -572,7 +572,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 <span className="block text-sm font-semibold text-neutral-900">
                   Adicionais trabalhistas aplicáveis
                 </span>
-                <p className="text-xs text-neutral-500">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Marque se houver incidência de adicional legal que componha a base de cálculo da
                   remuneração.
                 </p>
@@ -624,7 +624,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                     />
                     <span>Adicional de Periculosidade</span>
                   </label>
-                  <span className="text-xs font-mono text-neutral-600">
+                  <span className="text-sm text-neutral-600 font-sans">
                     30% sobre salário base ({formatCurrencyBRL(salarioBase * 0.3)})
                   </span>
                 </div>
@@ -645,7 +645,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-neutral-600">Valor mensal:</span>
                       <div className="relative w-32">
-                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-neutral-500">
+                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-neutral-600">
                           R$
                         </span>
                         <Input
@@ -682,7 +682,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 </div>
 
                 <div className="text-left sm:text-right bg-white px-3 py-1.5 rounded-lg border border-neutral-200">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block">
+                  <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block">
                     Custo Adicional
                   </span>
                   <span className="text-base font-mono font-bold text-black">
@@ -694,7 +694,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               {/* Destaque dos Totais Mensal e Anual com ponto focal #FAB319 */}
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 <div className="bg-white p-5 rounded-lg border border-neutral-200 shadow-sm">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                  <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block mb-1">
                     Custo Total Mensal para a Empresa
                   </span>
                   <div className="flex items-baseline gap-2">
@@ -702,14 +702,14 @@ export default function CustoDeFuncionarioCLTCalculator() {
                       {formatCurrencyBRL(calculation.custoTotalEmpresaMensal)}
                     </span>
                   </div>
-                  <span className="text-xs text-neutral-600 mt-1 block">
+                  <span className="text-sm text-neutral-600 mt-1 block leading-relaxed">
                     Salário ({formatCurrencyBRL(calculation.salarioBrutoTotal)}) + encargos e
                     provisões ({formatCurrencyBRL(calculation.totalEncargosEmpresaMensal)}).
                   </span>
                 </div>
 
                 <div className="bg-white p-5 rounded-lg border border-neutral-200 shadow-sm">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                  <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block mb-1">
                     Custo Total Anual para a Empresa
                   </span>
                   <div className="flex items-baseline gap-2">
@@ -718,22 +718,22 @@ export default function CustoDeFuncionarioCLTCalculator() {
                       {formatCurrencyBRL(calculation.custoTotalEmpresaAnual)}
                     </span>
                   </div>
-                  <span className="text-xs text-neutral-600 mt-1 block">
+                  <span className="text-sm text-neutral-600 mt-1 block leading-relaxed">
                     Projeção anual de 12 meses (inclui férias gozadas, 13º e encargos).
                   </span>
                 </div>
               </div>
 
               {/* Detalhamento dos encargos patronais e provisões da empresa */}
-              <div className="space-y-2 text-sm font-mono bg-white p-5 rounded-lg border border-neutral-200">
+              <div className="space-y-2 text-sm font-sans bg-white p-5 rounded-lg border border-neutral-200">
                 <span className="font-sans font-semibold text-xs text-neutral-800 uppercase tracking-wider block pb-2 border-b border-neutral-100">
                   Discriminação dos encargos e provisões patronais:
                 </span>
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">Salário Bruto Folha (Base):</span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="font-sans text-neutral-700">Salário Bruto Folha (Base):</span>
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Contratual{' '}
                       {calculation.valorInsalubridade +
                         calculation.valorPericulosidade +
@@ -750,11 +750,11 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">
+                    <span className="font-sans text-neutral-700">
                       INSS Patronal (
                       {isSimplesNacional ? '0% - Simples Nacional' : '20% - Lucro Presumido/Real'}):
                     </span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       {isSimplesNacional
                         ? 'Simples Nacional recolhe a cota patronal na guia única (DAS).'
                         : 'Recolhimento patronal previdenciário direto sobre folha (Lei 8.212/91).'}
@@ -767,8 +767,8 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">FGTS Mensal (8,00%):</span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="font-sans text-neutral-700">FGTS Mensal (8,00%):</span>
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Depósito obrigatório em conta vinculada do trabalhador (Lei 8.036/90).
                     </span>
                   </div>
@@ -779,8 +779,10 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">Provisão de 13º Salário (1/12):</span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="font-sans text-neutral-700">
+                      Provisão de 13º Salário (1/12):
+                    </span>
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Parcela mensal equivalente a 8,33% da remuneração bruta.
                     </span>
                   </div>
@@ -791,10 +793,10 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">
+                    <span className="font-sans text-neutral-700">
                       Provisão de Férias com Terço Constitucional (1/12 + 1/3):
                     </span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Parcela mensal de 11,11% (remuneração de férias acrescida de um terço).
                     </span>
                   </div>
@@ -805,11 +807,11 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">
+                    <span className="font-sans text-neutral-700">
                       FGTS sobre Provisões (8%)
                       {!isSimplesNacional ? ' + INSS Patronal sobre Provisões (20%)' : ''}:
                     </span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Incidência dos encargos devidos quando da quitação do 13º e das férias.
                     </span>
                   </div>
@@ -822,10 +824,10 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="flex justify-between items-center py-1.5 border-b border-neutral-100">
                   <div>
-                    <span className="text-neutral-700">
+                    <span className="font-sans text-neutral-700">
                       Provisão da Multa Rescisória do FGTS (40%):
                     </span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       40% sobre a base equivalente mensal do FGTS gerado (incluindo provisões).
                     </span>
                   </div>
@@ -859,43 +861,43 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 <div className="bg-neutral-50 p-4 rounded-lg border border-neutral-200">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                  <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block mb-1">
                     Total de Descontos no Holerite
                   </span>
                   <span className="text-2xl md:text-3xl font-mono font-bold text-neutral-800">
                     {formatCurrencyBRL(calculation.totalDescontosEmpregado)}
                   </span>
-                  <span className="text-xs text-neutral-500 mt-1 block">
+                  <span className="text-xs text-neutral-600 mt-1 block leading-relaxed">
                     INSS do Empregado + IRRF retido na fonte.
                   </span>
                 </div>
 
                 <div className="bg-neutral-50 p-4 rounded-lg border border-neutral-200">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                  <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block mb-1">
                     Salário Líquido a Receber
                   </span>
                   <span className="text-2xl md:text-3xl font-mono font-bold text-black">
                     {formatCurrencyBRL(calculation.salarioLiquidoEmpregado)}
                   </span>
-                  <span className="text-xs text-neutral-500 mt-1 block">
+                  <span className="text-xs text-neutral-600 mt-1 block leading-relaxed">
                     Valor final creditado ao trabalhador em conta bancária.
                   </span>
                 </div>
               </div>
 
               {/* Detalhes dos descontos */}
-              <div className="space-y-2 text-xs font-mono bg-neutral-50 p-4 rounded-lg border border-neutral-200">
+              <div className="space-y-2 text-sm font-sans bg-neutral-50 p-4 rounded-lg border border-neutral-200">
                 <div className="flex justify-between items-center py-1 border-b border-neutral-200">
                   <div>
-                    <span className="text-neutral-700">
+                    <span className="font-sans text-neutral-700">
                       INSS do Empregado (Tabela Progressiva):
                     </span>
-                    <span className="text-[11px] text-neutral-500 block font-sans">
+                    <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                       Alíquotas progressivas de 7,5% a 14% (Portaria Interministerial MPS/MF nº
                       13/2026).
                     </span>
                   </div>
-                  <span className="font-semibold text-neutral-900">
+                  <span className="font-semibold text-neutral-900 font-mono">
                     - {formatCurrencyBRL(calculation.inssEmpregado)}
                   </span>
                 </div>
@@ -904,8 +906,10 @@ export default function CustoDeFuncionarioCLTCalculator() {
                   <>
                     <div className="flex justify-between items-center py-1 border-b border-neutral-200">
                       <div>
-                        <span className="text-neutral-700">IRRF Tabela Progressiva (Bruto):</span>
-                        <span className="text-[11px] text-neutral-500 block font-sans">
+                        <span className="font-sans text-neutral-700">
+                          IRRF Tabela Progressiva (Bruto):
+                        </span>
+                        <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                           Base apurada: {formatCurrencyBRL(calculation.baseIrrfUsada)} com{' '}
                           {dependentes} dep. (alíquota: {(calculation.aliqIrrf * 100).toFixed(1)}%).
                         </span>
@@ -920,7 +924,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                         <span className="text-emerald-800 font-semibold">
                           redutor da Lei 15.270:
                         </span>
-                        <span className="text-[11px] text-neutral-600 block font-sans">
+                        <span className="text-xs text-neutral-600 block font-sans leading-relaxed">
                           {calculation.salarioBrutoTotal <= 5000
                             ? 'Isenção integral garantida até R$ 5.000,00.'
                             : 'Redução proporcional da Lei nº 15.270/2025.'}
@@ -933,11 +937,11 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                     <div className="flex justify-between items-center py-1 border-b border-neutral-200">
                       <div>
-                        <span className="text-neutral-700 font-medium">
+                        <span className="font-sans text-neutral-700 font-medium">
                           IRRF Efetivo Retido na Fonte:
                         </span>
                       </div>
-                      <span className="font-semibold text-neutral-900">
+                      <span className="font-semibold text-neutral-900 font-mono">
                         - {formatCurrencyBRL(calculation.irrfEmpregado)}
                       </span>
                     </div>
@@ -945,13 +949,13 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 ) : (
                   <div className="flex justify-between items-center py-1 border-b border-neutral-200">
                     <div>
-                      <span className="text-neutral-700">IRRF Retido na Fonte:</span>
-                      <span className="text-[11px] text-neutral-500 block font-sans">
+                      <span className="font-sans text-neutral-700">IRRF Retido na Fonte:</span>
+                      <span className="text-sm text-neutral-600 block font-sans leading-relaxed">
                         Base apurada: {formatCurrencyBRL(calculation.baseIrrfUsada)} com{' '}
                         {dependentes} dep. (alíquota: {(calculation.aliqIrrf * 100).toFixed(1)}%).
                       </span>
                     </div>
-                    <span className="font-semibold text-neutral-900">
+                    <span className="font-semibold text-neutral-900 font-mono">
                       - {formatCurrencyBRL(calculation.irrfEmpregado)}
                     </span>
                   </div>
@@ -975,12 +979,12 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 Memória de Cálculo Aberta (Conferência Passo a Passo)
               </h3>
             </div>
-            <p className="text-xs text-neutral-600 mb-4 leading-relaxed">
+            <p className="text-sm text-neutral-600 mb-4 leading-relaxed">
               Todos os passos aritméticos calculados a partir dos dados preenchidos, permitindo que
               a sua equipe de departamento pessoal ou contabilidade refaça a conta na mão:
             </p>
 
-            <div className="bg-white rounded border border-neutral-200 p-4 font-mono text-xs space-y-3 overflow-x-auto">
+            <div className="bg-white rounded border border-neutral-200 p-4 font-sans text-sm space-y-3 overflow-x-auto">
               <div className="pb-2 border-b border-neutral-100">
                 <span className="font-semibold text-neutral-900 block font-sans mb-1">
                   Passo 1: Composição da Remuneração Bruta
@@ -1145,7 +1149,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               <div className="grid md:grid-cols-2 gap-4 my-6">
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Bloco 01
                     </span>
                     <h3 className="font-bold text-base text-black">Remuneração Direta</h3>
@@ -1159,7 +1163,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Bloco 02
                     </span>
                     <h3 className="font-bold text-base text-black">Encargos Sociais Básicos</h3>
@@ -1174,7 +1178,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Bloco 03
                     </span>
                     <h3 className="font-bold text-base text-black">Provisões Trabalhistas</h3>
@@ -1189,7 +1193,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Bloco 04
                     </span>
                     <h3 className="font-bold text-base text-black">Provisão Rescisória</h3>
@@ -1230,7 +1234,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               <div className="border border-neutral-200 rounded-xl overflow-hidden my-6">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs md:text-sm font-sans">
-                    <thead className="bg-neutral-100 border-b border-neutral-200 text-neutral-900 font-mono uppercase text-xs">
+                    <thead className="bg-neutral-100 border-b border-neutral-200 text-neutral-900 uppercase text-xs tracking-wider font-sans">
                       <tr>
                         <th className="p-3 border-r border-neutral-200">Rubrica de Pagamento</th>
                         <th className="p-3 border-r border-neutral-200">Natureza Legal</th>
@@ -1353,7 +1357,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 </div>
               </div>
 
-              <p className="text-xs text-neutral-500 italic">
+              <p className="text-sm text-neutral-600 italic leading-relaxed">
                 * Para empresas optantes pelo Simples Nacional enquadradas nos Anexos I, II, III e
                 V, a cota patronal previdenciária de 20% não é exigida na folha, sendo substituída
                 pelo recolhimento unificado no DAS sobre a receita bruta mensal.
@@ -1466,7 +1470,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 {/* Exemplo 1 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Exemplo 01
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1490,7 +1494,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 {/* Exemplo 2 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Exemplo 02
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1514,7 +1518,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 {/* Exemplo 3 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Exemplo 03
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1538,7 +1542,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 {/* Exemplo 4 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Exemplo 04
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1575,7 +1579,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-xs font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 tracking-wider uppercase">
                   {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}
                 </span>
               </div>
@@ -1661,7 +1665,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
         {/* 7. FAQ: CINCO PERGUNTAS FREQUENTES COM RESPOSTAS CURTAS NO HTML ESTÁTICO */}
         <section aria-labelledby="faq-custo-funcionario-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-sans uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas Frequentes
             </div>
@@ -1700,7 +1704,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
         {/* 8. CALCULADORAS RELACIONADAS COM TRÊS LINKS: Pró-labore ou Dividendos, PJ ou CLT e Rescisão Trabalhista */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-xs font-sans uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
@@ -1718,7 +1722,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1741,7 +1745,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1764,7 +1768,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1789,7 +1793,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-sans">
               PERES PERES Consultoria & Contabilidade
             </div>
 
