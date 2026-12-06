@@ -455,7 +455,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
         {/* 1. Trilha de Navegação (Breadcrumb) */}
         <nav
           aria-label="Trilha de navegação"
-          className="flex items-center gap-2 text-xs md:text-sm text-neutral-500 mb-6"
+          className="flex items-center gap-2 text-sm md:text-sm text-neutral-600 mb-6"
         >
           <Link to="/" className="hover:text-black transition-colors">
             Início
@@ -474,7 +474,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
             asChild
             variant="ghost"
             size="sm"
-            className="text-neutral-600 hover:text-black p-0 h-auto font-sans text-xs flex items-center gap-1.5"
+            className="text-neutral-600 hover:text-black p-0 h-auto font-sans text-sm flex items-center gap-1.5"
           >
             <Link to="/calculadoras">
               <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao hub de calculadoras
@@ -484,7 +484,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
 
         {/* 2. Cabeçalho com o título e parágrafo de 2 a 3 linhas */}
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-sm uppercase tracking-wider px-3 py-1 rounded mb-4">
             Regime Tributário • Planejamento Fiscal
           </div>
 
@@ -512,7 +512,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 Simulação em Tempo Real
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm text-neutral-700 uppercase tracking-wider">
               Parâmetros Mensais e Anualizados
             </span>
           </div>
@@ -527,7 +527,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               >
                 Faturamento mensal médio
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Receita bruta mensal projetada (base para RBT12 = faturamento × 12).
               </p>
               <div className="relative">
@@ -554,7 +554,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               >
                 Atividade principal
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Define os Anexos do Simples e o percentual de presunção do IRPJ/CSLL.
               </p>
               <select
@@ -577,7 +577,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               >
                 Folha de salários mensal
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Soma de salários, pró-labore e encargos mensais (avalia o Fator R no serviço).
               </p>
               <div className="relative">
@@ -604,7 +604,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               >
                 Margem de lucro estimada (%)
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Percentual do lucro líquido esperado sobre a receita bruta total.
               </p>
               <div className="relative">
@@ -633,7 +633,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 >
                   Alíquota municipal de ISS (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Alíquota cobrada pelo município da prestação (Lei Complementar 116/2003: 2% a 5%).
                 </p>
                 <div className="relative">
@@ -661,7 +661,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 >
                   Alíquota estadual de ICMS interno (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Alíquota de ICMS praticada no estado de atuação (ex.: 17% a 20%).
                 </p>
                 <div className="relative">
@@ -685,7 +685,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
 
           {/* 4. RESULTADO COM AS 4 INFORMAÇÕES EXIGIDAS */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-6 mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-3">
+            <span className="text-sm uppercase tracking-wider text-neutral-700 block mb-3">
               Quadro Comparativo de Carga Tributária
             </span>
 
@@ -695,7 +695,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 <div className="border border-neutral-200 bg-white rounded-xl p-5 md:p-6 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                      <span className="text-sm uppercase tracking-wider text-neutral-700 block mb-1">
                         4. Veredito Comparativo e Economia
                       </span>
                       <h3 className="text-xl md:text-2xl font-bold text-black flex items-center gap-2">
@@ -719,7 +719,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                           'Ambos os regimes apresentam carga tributária equivalente'
                         )}
                       </h3>
-                      <p className="text-xs md:text-sm text-neutral-600 mt-1">
+                      <p className="text-sm text-neutral-700 leading-relaxed mt-1">
                         {calculation.regimeVencedor === 'simples'
                           ? `Diferença mensal favorável de ${formatCurrencyBRL(
                               calculation.diferencaMensal,
@@ -733,20 +733,20 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </div>
 
                     <div className="text-left md:text-right shrink-0 bg-neutral-50 p-4 rounded-lg border border-neutral-200">
-                      <span className="text-xs text-neutral-600 block mb-1">
+                      <span className="text-sm text-neutral-700 block mb-1">
                         Economia anual estimada
                       </span>
                       <span className="text-2xl md:text-3xl font-mono font-bold text-black">
                         {formatCurrencyBRL(calculation.diferencaAnual)}
                       </span>
-                      <span className="text-[11px] text-neutral-500 block mt-0.5 font-mono">
+                      <span className="text-sm text-neutral-700 block mt-0.5">
                         (projeção de 12 competências)
                       </span>
                     </div>
                   </div>
 
                   {calculation.ultrapassaTetoSN && (
-                    <div className="mt-4 p-3 bg-neutral-100 border border-neutral-300 rounded text-xs text-neutral-800 flex items-start gap-2">
+                    <div className="mt-4 p-3 bg-neutral-100 border border-neutral-300 rounded text-sm text-neutral-800 leading-relaxed flex items-start gap-2">
                       <AlertCircle className="h-4 w-4 text-black shrink-0 mt-0.5" />
                       <div>
                         <strong>Atenção ao teto do Simples Nacional:</strong> A receita projetada
@@ -765,47 +765,47 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                   <div className="bg-white p-5 rounded-xl border border-neutral-200 shadow-sm flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between pb-3 border-b border-neutral-100 mb-3">
-                        <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-600">
+                        <span className="text-sm font-semibold uppercase tracking-wider text-neutral-800">
                           1. Simples Nacional (DAS Estimado)
                         </span>
-                        <span className="text-[11px] bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200 font-mono text-neutral-800">
+                        <span className="text-sm bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200 text-neutral-800">
                           {calculation.anexoNome}
                         </span>
                       </div>
 
                       <div className="mb-4">
-                        <span className="text-xs text-neutral-500 block mb-1">
+                        <span className="text-sm text-neutral-700 block mb-1">
                           DAS mensal estimado:
                         </span>
                         <span className="text-3xl font-mono font-bold text-black block">
                           {formatCurrencyBRL(calculation.simplesNacionalMensal)}
                         </span>
-                        <span className="text-xs text-neutral-600 mt-1 block">
+                        <span className="text-sm text-neutral-700 mt-1 block">
                           Projeção anual:{' '}
                           <strong>{formatCurrencyBRL(calculation.simplesNacionalAnual)}</strong>
                         </span>
                       </div>
 
                       {/* Informação 3: Carga tributária percentual no Simples */}
-                      <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-xs space-y-1 mb-4">
+                      <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-sm space-y-1 mb-4">
                         <div className="flex justify-between font-mono">
-                          <span className="text-neutral-600">3. Carga tributária efetiva:</span>
+                          <span className="text-neutral-700">3. Carga tributária efetiva:</span>
                           <span className="font-bold text-black">
                             {calculation.cargaSNPercent.toFixed(2)}%
                           </span>
                         </div>
-                        <div className="flex justify-between font-mono text-neutral-500 text-[11px]">
+                        <div className="flex justify-between font-mono text-neutral-700 text-sm">
                           <span>Alíquota nominal da faixa ({calculation.faixaIndice}ª faixa):</span>
                           <span>{(calculation.aliqNominalSN * 100).toFixed(2)}%</span>
                         </div>
-                        <div className="flex justify-between font-mono text-neutral-500 text-[11px]">
+                        <div className="flex justify-between font-mono text-neutral-700 text-sm">
                           <span>Parcela a deduzir:</span>
                           <span>{formatCurrencyBRL(calculation.parcelaDeducaoSN)}</span>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-neutral-500 leading-relaxed border-t border-neutral-100 pt-3">
+                    <p className="text-sm text-neutral-700 leading-relaxed border-t border-neutral-100 pt-3">
                       Inclui IRPJ, CSLL, PIS, COFINS, CPP patronal e tributo local unificados em
                       documento único de arrecadação.
                     </p>
@@ -815,31 +815,31 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                   <div className="bg-white p-5 rounded-xl border border-neutral-200 shadow-sm flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between pb-3 border-b border-neutral-100 mb-3">
-                        <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-600">
+                        <span className="text-sm font-semibold uppercase tracking-wider text-neutral-800">
                           2. Lucro Presumido (Total Tributos)
                         </span>
-                        <span className="text-[11px] bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200 font-mono text-neutral-800">
+                        <span className="text-sm bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200 text-neutral-800">
                           Presunção: {(calculation.presuncaoIRPJRate * 100).toFixed(0)}%
                         </span>
                       </div>
 
                       <div className="mb-4">
-                        <span className="text-xs text-neutral-500 block mb-1">
+                        <span className="text-sm text-neutral-700 block mb-1">
                           Total mensal de tributos:
                         </span>
                         <span className="text-3xl font-mono font-bold text-black block">
                           {formatCurrencyBRL(calculation.totalPresumidoMensal)}
                         </span>
-                        <span className="text-xs text-neutral-600 mt-1 block">
+                        <span className="text-sm text-neutral-700 mt-1 block">
                           Projeção anual:{' '}
                           <strong>{formatCurrencyBRL(calculation.totalPresumidoAnual)}</strong>
                         </span>
                       </div>
 
                       {/* Informação 3: Carga tributária percentual no Presumido */}
-                      <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-xs space-y-1 mb-4">
+                      <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-sm space-y-1 mb-4">
                         <div className="flex justify-between font-mono">
-                          <span className="text-neutral-600">
+                          <span className="text-neutral-700">
                             3. Carga tributária sobre receita:
                           </span>
                           <span className="font-bold text-black">
@@ -849,27 +849,27 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                       </div>
 
                       {/* Abertura dos tributos no Lucro Presumido */}
-                      <div className="space-y-1.5 text-xs font-mono border-t border-neutral-200 pt-3 mb-2">
+                      <div className="space-y-1.5 text-sm font-mono border-t border-neutral-200 pt-3 mb-2">
                         <div className="flex justify-between py-0.5">
-                          <span className="text-neutral-600">IRPJ (15% + adic. 10%):</span>
+                          <span className="text-neutral-700">IRPJ (15% + adic. 10%):</span>
                           <span className="font-semibold text-black">
                             {formatCurrencyBRL(calculation.totalIRPJ)}
                           </span>
                         </div>
                         <div className="flex justify-between py-0.5">
-                          <span className="text-neutral-600">CSLL (9% sobre presunção):</span>
+                          <span className="text-neutral-700">CSLL (9% sobre presunção):</span>
                           <span className="font-semibold text-black">
                             {formatCurrencyBRL(calculation.totalCSLL)}
                           </span>
                         </div>
                         <div className="flex justify-between py-0.5">
-                          <span className="text-neutral-600">PIS (0,65% cumulativo):</span>
+                          <span className="text-neutral-700">PIS (0,65% cumulativo):</span>
                           <span className="font-semibold text-black">
                             {formatCurrencyBRL(calculation.totalPIS)}
                           </span>
                         </div>
                         <div className="flex justify-between py-0.5">
-                          <span className="text-neutral-600">COFINS (3,00% cumulativo):</span>
+                          <span className="text-neutral-700">COFINS (3,00% cumulativo):</span>
                           <span className="font-semibold text-black">
                             {formatCurrencyBRL(calculation.totalCOFINS)}
                           </span>
@@ -886,7 +886,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-neutral-500 leading-relaxed border-t border-neutral-100 pt-2">
+                    <p className="text-sm text-neutral-700 leading-relaxed border-t border-neutral-100 pt-2">
                       * Apuração individualizada por guia DARF e tributo municipal/estadual. Não
                       inclui encargos patronais sobre folha.
                     </p>
@@ -909,20 +909,20 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 Memória de Cálculo Aberta
               </h3>
             </div>
-            <p className="text-xs text-neutral-600 mb-4 leading-relaxed">
+            <p className="text-sm text-neutral-700 mb-4 leading-relaxed">
               Demonstração matemática transparente de cada etapa do cálculo para conferência e
               validação independente:
             </p>
 
-            <div className="font-mono text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-4 text-neutral-800">
+            <div className="bg-white border border-neutral-200 rounded p-4 space-y-4 text-neutral-800">
               {/* Seção Simples Nacional na memória */}
               <div>
                 <span className="font-bold text-black block mb-2 pb-1 border-b border-neutral-200">
                   Etapa 1: Apuração do Simples Nacional (LC 123/2006)
                 </span>
-                <div className="space-y-1.5 pl-2 text-xs">
+                <div className="space-y-1.5 pl-2 text-sm">
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Receita Bruta dos últimos 12 meses (RBT12 ={' '}
                       {formatCurrencyBRL(faturamentoMensal)} × 12):
                     </span>
@@ -932,7 +932,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                   </div>
                   {atividade === 'servico' && (
                     <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                      <span className="text-neutral-500">
+                      <span className="text-neutral-700">
                         Fator R apurado (Folha 12m ÷ RBT12 = {formatCurrencyBRL(calculation.fs12)} ÷{' '}
                         {formatCurrencyBRL(calculation.rbt12)}):
                       </span>
@@ -943,7 +943,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </div>
                   )}
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Enquadramento do anexo e faixa de faturamento:
                     </span>
                     <span className="font-semibold text-black">
@@ -951,7 +951,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Alíquota nominal da faixa e parcela a deduzir:
                     </span>
                     <span className="font-semibold text-black">
@@ -960,7 +960,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Fórmula da Alíquota Efetiva: (RBT12 × Alíq. Nominal − Parcela) ÷ RBT12
                     </span>
                     <span className="font-semibold text-black">
@@ -989,9 +989,9 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 <span className="font-bold text-black block mb-2 pb-1 border-b border-neutral-200">
                   Etapa 2: Apuração do Lucro Presumido (Lei 9.249/1995 e correlatas)
                 </span>
-                <div className="space-y-1.5 pl-2 text-xs">
+                <div className="space-y-1.5 pl-2 text-sm">
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Base presumida do IRPJ ({formatCurrencyBRL(faturamentoMensal)} ×{' '}
                       {(calculation.presuncaoIRPJRate * 100).toFixed(0)}%):
                     </span>
@@ -1000,7 +1000,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       IRPJ Básico (15% de {formatCurrencyBRL(calculation.baseIRPJMensal)}):
                     </span>
                     <span className="font-semibold text-black">
@@ -1008,7 +1008,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Adicional IRPJ (10% sobre excedente a R$ 20.000,00 ={' '}
                       {formatCurrencyBRL(calculation.excedente20k)}):
                     </span>
@@ -1017,7 +1017,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Base presumida da CSLL ({formatCurrencyBRL(faturamentoMensal)} ×{' '}
                       {(calculation.presuncaoCSLLRate * 100).toFixed(0)}%):
                     </span>
@@ -1026,7 +1026,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       CSLL (9% de {formatCurrencyBRL(calculation.baseCSLLMensal)}):
                     </span>
                     <span className="font-semibold text-black">
@@ -1034,7 +1034,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       PIS cumulativo (0,65% de {formatCurrencyBRL(faturamentoMensal)}):
                     </span>
                     <span className="font-semibold text-black">
@@ -1042,7 +1042,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       COFINS cumulativo (3,00% de {formatCurrencyBRL(faturamentoMensal)}):
                     </span>
                     <span className="font-semibold text-black">
@@ -1050,7 +1050,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Tributo local ({calculation.tributoLocalNome} a{' '}
                       {(calculation.tributoLocalRate * 100).toFixed(2)}%):
                     </span>
@@ -1077,9 +1077,9 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 <span className="font-bold text-black block mb-2 pb-1 border-b border-neutral-200">
                   Etapa 3: Comparação e Cálculo da Economia
                 </span>
-                <div className="space-y-1.5 pl-2 text-xs">
+                <div className="space-y-1.5 pl-2 text-sm">
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Diferença tributária mensal (|Simples − Presumido|):
                     </span>
                     <span className="font-semibold text-black">
@@ -1089,7 +1089,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between py-0.5">
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-700">
                       Economia Anualizada ({formatCurrencyBRL(calculation.diferencaMensal)} × 12):
                     </span>
                     <span className="font-semibold text-black">
@@ -1423,7 +1423,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     Simples Nacional, elas caem no <strong>Anexo V</strong>, com alíquota inicial de
                     15,50% que ultrapassa rapidamente 20% a 23% nas faixas superiores.
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Por que o Presumido vence:</strong> A carga federal fixa de tributos no
                     Lucro Presumido para serviços soma aproximadamente 11,33% (IRPJ 4,8% a 6,8% +
                     CSLL 2,88% + PIS 0,65% + COFINS 3%), que acrescida de 2% a 5% de ISS totaliza
@@ -1441,7 +1441,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                     Simples, as alíquotas efetivas aumentam sensivelmente (podendo alcançar 19% no
                     comércio e mais de 25% nos serviços).
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Por que o Presumido vence:</strong> No Lucro Presumido, as alíquotas não
                     são progressivas. Uma empresa com faturamento elevado estabiliza seu percentual
                     de imposto sobre a receita, tornando o custo global inferior ao do Simples
@@ -1532,7 +1532,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Fundamentação Legal Completa
                 </h3>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-sm bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
                   {SIMPLES_NACIONAL_VIGENCIA.rotuloRevisao}
                 </span>
               </div>
@@ -1541,7 +1541,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                 nesta ferramenta fundamentam-se estritamente nos seguintes dispositivos legais
                 vigentes:
               </p>
-              <ul className="list-disc pl-5 mt-2 space-y-1 text-xs md:text-sm text-neutral-700 font-mono">
+              <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-neutral-700">
                 <li>
                   <strong>Lei Complementar nº 123/2006:</strong> Artigos 18 e respectivos Anexos I,
                   II, III e V (tabelas progressivas do Simples Nacional e sistemática de alíquota
@@ -1599,7 +1599,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
         {/* 10. FAQ COM 5 PERGUNTAS E RESPOSTAS CURTAS E DIRETAS */}
         <section aria-labelledby="faq-section-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas Frequentes
             </div>
@@ -1631,7 +1631,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
         {/* 11. CALCULADORAS RELACIONADAS COM OS TRÊS LINKS EXIGIDOS */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-sm uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
@@ -1649,18 +1649,18 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm text-neutral-700 uppercase tracking-wider block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Fator R
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   Cálculo da relação folha/receita para enquadramento do serviço no Anexo III ou
                   Anexo V.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1672,18 +1672,18 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm text-neutral-700 uppercase tracking-wider block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Simples Nacional Híbrido
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   Estimativa de recolhimento segregado para atividades mistas de comércio, indústria
                   e serviços.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1695,18 +1695,18 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Pró-labore ou Dividendos
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   Avaliação de incidência de INSS, IRPF e distribuição isenta de lucros apurados
                   pelos sócios.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1720,7 +1720,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300">
               PERES PERES Consultoria e Contabilidade
             </div>
 

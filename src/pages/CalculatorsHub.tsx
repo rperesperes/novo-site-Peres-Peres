@@ -150,7 +150,9 @@ export default function CalculatorsHub() {
                 >
                   {category.title}
                 </h2>
-                <p className="text-neutral-600 text-sm md:text-base">{category.description}</p>
+                <p className="text-neutral-700 text-sm md:text-base leading-relaxed">
+                  {category.description}
+                </p>
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -160,23 +162,23 @@ export default function CalculatorsHub() {
                     className="border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                   >
                     <CardHeader className="pb-3">
-                      <div className="flex items-center justify-between text-xs text-neutral-500 mb-2 font-mono">
+                      <div className="flex items-center justify-between text-sm text-neutral-700 mb-2">
                         <span>{calc.category}</span>
-                        <span className="text-[11px] bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">
+                        <span className="text-sm bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">
                           {calc.updatedAt}
                         </span>
                       </div>
                       <CardTitle className="text-lg md:text-xl font-bold text-black leading-snug">
                         {calc.name}
                       </CardTitle>
-                      <CardDescription className="text-xs md:text-sm text-neutral-600 leading-relaxed pt-2">
+                      <CardDescription className="text-sm md:text-sm text-neutral-700 leading-relaxed pt-2">
                         {calc.shortDescription}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-0">
                       <div className="pt-4 border-t border-neutral-100 flex items-center justify-between">
                         <span
-                          className="text-[11px] text-neutral-500 truncate max-w-[170px]"
+                          className="text-sm text-neutral-700 truncate max-w-[170px]"
                           title={calc.legalBasis}
                         >
                           {calc.legalBasis}
@@ -207,7 +209,7 @@ export default function CalculatorsHub() {
           className="border border-neutral-200 bg-neutral-50 rounded-2xl p-8 md:p-12 mb-20 shadow-sm"
         >
           <div className="max-w-3xl mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-2">
+            <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-800 block mb-2">
               Metodologia e Rigor Técnico
             </span>
             <h2
@@ -229,7 +231,7 @@ export default function CalculatorsHub() {
                 <Scale className="h-5 w-5 text-black" />
               </div>
               <h3 className="font-semibold text-lg text-black mb-2">Citação da base legal</h3>
-              <p className="text-xs md:text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm md:text-sm text-neutral-700 leading-relaxed">
                 Cada cálculo é fundamentado no dispositivo normativo correspondente (Leis
                 Complementares, Decretos, Instruções Normativas da RFB e resoluções vigentes),
                 garantindo validade material.
@@ -241,7 +243,7 @@ export default function CalculatorsHub() {
                 <Calendar className="h-5 w-5 text-black" />
               </div>
               <h3 className="font-semibold text-lg text-black mb-2">Atualização das tabelas</h3>
-              <p className="text-xs md:text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm md:text-sm text-neutral-700 leading-relaxed">
                 Informamos expressamente o mês e ano de revisão das alíquotas, faixas e
                 coeficientes. Mudanças legislativas e novas tabelas são refletidas periodicamente em
                 nosso repositório.
@@ -253,7 +255,7 @@ export default function CalculatorsHub() {
                 <FileSpreadsheet className="h-5 w-5 text-black" />
               </div>
               <h3 className="font-semibold text-lg text-black mb-2">Memória de cálculo aberta</h3>
-              <p className="text-xs md:text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm md:text-sm text-neutral-700 leading-relaxed">
                 Exibição integral das etapas da operação aritmética, dedução de parcelas a deduzir e
                 alíquotas efetivas, viabilizando a conferência e a validação por qualquer contador
                 habilitado.
@@ -265,7 +267,7 @@ export default function CalculatorsHub() {
         {/* 7. Seção de perguntas frequentes com CINCO perguntas */}
         <section aria-labelledby="faq-title" className="mb-20 max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-3">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-sm font-sans uppercase tracking-wider text-neutral-800 mb-3">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Dúvidas Técnicas Frequentes
             </div>
@@ -303,7 +305,7 @@ export default function CalculatorsHub() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-flex items-center gap-2 border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300 font-sans">
               <MessageSquare className="h-3.5 w-3.5 text-neutral-300" />
               Atendimento Consultivo
             </div>

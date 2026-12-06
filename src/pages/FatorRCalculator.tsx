@@ -851,7 +851,7 @@ export default function FatorRCalculator() {
                 </table>
               </div>
 
-              <p className="text-xs text-neutral-500 italic">
+              <p className="text-sm text-neutral-700 leading-relaxed italic">
                 * A alíquota efetiva a ser recolhida em cada guia DAS é obtida pela fórmula legal:
                 (RBT12 × Alíquota Nominal − Parcela a Deduzir) ÷ RBT12.
               </p>
@@ -1119,7 +1119,7 @@ export default function FatorRCalculator() {
               <div>
                 <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Encargos Trabalhistas
-                </span>{' '}
+                </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Custo de Funcionário CLT
                 </h3>

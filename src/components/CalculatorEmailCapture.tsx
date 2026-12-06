@@ -78,14 +78,14 @@ export function CalculatorEmailCapture({
             <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-semibold text-sm">Recebemos sua solicitação com sucesso!</p>
-              <p className="text-xs text-emerald-800 leading-relaxed">
+              <p className="text-sm text-emerald-800 leading-relaxed">
                 Nossa equipe enviará os detalhes desta análise e está à disposição para aprofundar o
                 diagnóstico da sua empresa.
               </p>
               <button
                 type="button"
                 onClick={() => setStatus('idle')}
-                className="text-xs text-emerald-900 underline hover:no-underline font-medium pt-1 block"
+                className="text-sm text-emerald-900 underline hover:no-underline font-medium pt-1 block"
               >
                 Enviar para outro e-mail
               </button>
@@ -122,14 +122,14 @@ export function CalculatorEmailCapture({
             {status === 'error' && (
               <div
                 role="alert"
-                className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900 flex items-start gap-2 text-xs"
+                className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900 flex items-start gap-2 text-sm leading-relaxed"
               >
                 <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
-            <p className="text-[11px] text-neutral-500">
+            <p className="text-sm text-neutral-700 leading-relaxed">
               Respeitamos a LGPD e o sigilo profissional (CRC 027704). Não enviamos spam.
             </p>
           </form>

@@ -730,7 +730,7 @@ export default function SimplesNacionalHibridoCalculator() {
         </div>
 
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-sm font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Regime Tributário • Segregação de Receitas
           </div>
 
@@ -762,7 +762,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 Simulação em Tempo Real
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700">
               LC 123/2006 • Resolução CGSN
             </span>
           </div>
@@ -777,7 +777,7 @@ export default function SimplesNacionalHibridoCalculator() {
               >
                 Receita bruta mensal estimada
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Faturamento mensal da empresa (utilizado para estimar a base anual RBT12 de 12
                 meses).
               </p>
@@ -802,7 +802,7 @@ export default function SimplesNacionalHibridoCalculator() {
               <label className="block text-sm font-semibold text-neutral-900 mb-1.5">
                 Anexo do Simples Nacional de enquadramento (LC 123/2006)
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                 Selecione o anexo principal da atividade para carregar as faixas e a repartição dos
                 tributos.
               </p>
@@ -842,7 +842,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 >
                   Percentual da receita com ICMS (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Parcela do faturamento correspondente a mercadorias/produtos sujeitos a ICMS.
                 </p>
                 <div className="relative">
@@ -860,7 +860,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     %
                   </span>
                 </div>
-                <div className="text-[11px] text-neutral-500 mt-1 font-mono">
+                <div className="text-sm text-neutral-700 mt-1 leading-relaxed">
                   Base monetária estimada: {formatCurrencyBRL(calculation.receitaMercadoriasICMS)}
                 </div>
               </div>
@@ -872,7 +872,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 >
                   Percentual da receita com ISS (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Parcela do faturamento correspondente a serviços municipais sujeitos a ISS.
                 </p>
                 <div className="relative">
@@ -890,7 +890,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     %
                   </span>
                 </div>
-                <div className="text-[11px] text-neutral-500 mt-1 font-mono">
+                <div className="text-sm text-neutral-700 mt-1 leading-relaxed">
                   Base monetária estimada: {formatCurrencyBRL(calculation.receitaServicosISS)}
                 </div>
               </div>
@@ -905,7 +905,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 >
                   Alíquota de ICMS aplicável por fora (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Alíquota do regime estadual (débito/crédito ou benefício presumido do seu Estado).
                 </p>
                 <div className="relative">
@@ -932,7 +932,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 >
                   Alíquota de ISS aplicável por fora (%)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-2">
                   Alíquota fixada pelo município sede da prestação (Lei Complementar 116/2003: 2% a
                   5%).
                 </p>
@@ -958,10 +958,10 @@ export default function SimplesNacionalHibridoCalculator() {
           {/* 5. RESULTADO com alíquotas efetivas, valores mensal/anual e diferença */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+              <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700">
                 Comparativo de Cenários em Tempo Real
               </span>
-              <span className="text-xs font-mono bg-neutral-200 text-neutral-800 px-2.5 py-0.5 rounded">
+              <span className="text-sm font-sans font-semibold bg-neutral-200 text-neutral-800 px-2.5 py-0.5 rounded">
                 Faixa {calculation.faixaNumero} do{' '}
                 {TABELAS_ANEXOS[anexoSelecionado].nome.split(' - ')[0]}
               </span>
@@ -970,7 +970,7 @@ export default function SimplesNacionalHibridoCalculator() {
             {/* Destaque do Cenário Mais Vantajoso */}
             <div className="p-4 rounded-lg border mb-6 bg-white border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-mono uppercase text-neutral-500 block mb-1">
+                <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700 block mb-1">
                   Veredito da Simulação
                 </span>
                 <div className="flex items-center gap-2">
@@ -983,7 +983,7 @@ export default function SimplesNacionalHibridoCalculator() {
                         : 'Cenários com carga tributária equivalente'}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-600 mt-2">
+                <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
                   {calculation.cenarioMaisVantajoso === 'dentro'
                     ? 'O recolhimento unificado no DAS apresenta menor custo total face às alíquotas por fora informadas.'
                     : calculation.cenarioMaisVantajoso === 'fora'
@@ -993,12 +993,12 @@ export default function SimplesNacionalHibridoCalculator() {
               </div>
 
               <div className="text-left sm:text-right shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-neutral-100 w-full sm:w-auto">
-                <span className="text-xs text-neutral-500 block">Diferença apurada</span>
+                <span className="text-sm text-neutral-700 block">Diferença apurada</span>
                 <div className="font-mono font-bold text-xl md:text-2xl text-black">
                   {formatCurrencyBRL(calculation.diferencaMensal)}
-                  <span className="text-xs font-normal text-neutral-500"> /mês</span>
+                  <span className="text-sm font-normal text-neutral-700"> /mês</span>
                 </div>
-                <span className="text-xs font-mono text-neutral-600 block mt-0.5">
+                <span className="text-sm font-mono text-neutral-700 block mt-0.5">
                   {formatCurrencyBRL(calculation.diferencaAnual)} ao ano
                 </span>
               </div>
@@ -1015,36 +1015,36 @@ export default function SimplesNacionalHibridoCalculator() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                  <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700">
                     Cenário 01 • Atual
                   </span>
                   {calculation.cenarioMaisVantajoso === 'dentro' && (
-                    <span className="text-[11px] bg-neutral-900 text-white px-2 py-0.5 rounded font-medium">
+                    <span className="text-sm bg-neutral-900 text-white px-2 py-0.5 rounded font-medium">
                       Menor Custo
                     </span>
                   )}
                 </div>
                 <h3 className="font-bold text-lg text-black mb-1">ICMS e ISS Dentro do DAS</h3>
-                <p className="text-xs text-neutral-600 mb-4">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-4">
                   Recolhimento integral e simplificado pela guia única do Simples Nacional.
                 </p>
 
                 <div className="space-y-3 pt-3 border-t border-neutral-100">
                   <div className="flex justify-between items-baseline">
-                    <span className="text-xs text-neutral-600">Alíquota efetiva do DAS:</span>
+                    <span className="text-sm text-neutral-600">Alíquota efetiva do DAS:</span>
                     <span className="font-mono font-bold text-base text-black">
                       {(calculation.aliqEfetivaDASGeral * 100).toFixed(2)}%
                     </span>
                   </div>
 
                   <div className="flex justify-between items-baseline">
-                    <span className="text-xs text-neutral-600">Valor mensal do DAS:</span>
+                    <span className="text-sm text-neutral-600">Valor mensal do DAS:</span>
                     <span className="font-mono font-bold text-lg text-black">
                       {formatCurrencyBRL(calculation.dasTotalMensal)}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-baseline text-xs text-neutral-500 pt-1 border-t border-dashed border-neutral-150">
+                  <div className="flex justify-between items-baseline text-sm text-neutral-700 pt-1 border-t border-dashed border-neutral-150">
                     <span>Projeção anual (12 meses):</span>
                     <span className="font-mono font-semibold text-neutral-800">
                       {formatCurrencyBRL(calculation.dasTotalAnual)}
@@ -1062,36 +1062,36 @@ export default function SimplesNacionalHibridoCalculator() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                  <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700">
                     Cenário 02 • Híbrido
                   </span>
                   {calculation.cenarioMaisVantajoso === 'fora' && (
-                    <span className="text-[11px] bg-neutral-900 text-white px-2 py-0.5 rounded font-medium">
+                    <span className="text-sm bg-neutral-900 text-white px-2 py-0.5 rounded font-medium">
                       Menor Custo
                     </span>
                   )}
                 </div>
                 <h3 className="font-bold text-lg text-black mb-1">ICMS e ISS Por Fora do DAS</h3>
-                <p className="text-xs text-neutral-600 mb-4">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-4">
                   DAS apenas com tributos federais + guias estaduais e municipais por fora.
                 </p>
 
                 <div className="space-y-3 pt-3 border-t border-neutral-100">
                   <div className="flex justify-between items-baseline">
-                    <span className="text-xs text-neutral-600">Alíquota efetiva global:</span>
+                    <span className="text-sm text-neutral-600">Alíquota efetiva global:</span>
                     <span className="font-mono font-bold text-base text-black">
                       {calculation.aliqEfetivaHibridoGlobal.toFixed(2)}%
                     </span>
                   </div>
 
                   <div className="flex justify-between items-baseline">
-                    <span className="text-xs text-neutral-600">Custo tributário mensal total:</span>
+                    <span className="text-sm text-neutral-600">Custo tributário mensal total:</span>
                     <span className="font-mono font-bold text-lg text-black">
                       {formatCurrencyBRL(calculation.totalTributosHibridoMensal)}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-baseline text-xs text-neutral-500 pt-1 border-t border-dashed border-neutral-150">
+                  <div className="flex justify-between items-baseline text-sm text-neutral-700 pt-1 border-t border-dashed border-neutral-150">
                     <span>Projeção anual (12 meses):</span>
                     <span className="font-mono font-semibold text-neutral-800">
                       {formatCurrencyBRL(calculation.totalTributosHibridoAnual)}
@@ -1103,37 +1103,37 @@ export default function SimplesNacionalHibridoCalculator() {
 
             {/* Composição detalhada do cenário Híbrido */}
             <div className="mt-4 p-4 rounded-lg bg-neutral-100 border border-neutral-200">
-              <span className="text-xs font-mono uppercase text-neutral-700 block mb-2 font-semibold">
+              <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-800 block mb-2">
                 Detalhamento dos recolhimentos no cenário Híbrido:
               </span>
-              <div className="grid sm:grid-cols-3 gap-3 text-xs">
+              <div className="grid sm:grid-cols-3 gap-3 text-sm">
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
-                  <span className="text-neutral-500 block mb-0.5">1. DAS Federal residual</span>
+                  <span className="text-neutral-700 block mb-0.5">1. DAS Federal residual</span>
                   <div className="font-mono font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.dasFederalMensal)}
                   </div>
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-sm text-neutral-700">
                     Alíq: {(calculation.aliqEfetivaDASSegregadoFederais * 100).toFixed(2)}% s/ total
                   </span>
                 </div>
 
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
-                  <span className="text-neutral-500 block mb-0.5">2. ICMS recolhido por fora</span>
+                  <span className="text-neutral-700 block mb-0.5">2. ICMS recolhido por fora</span>
                   <div className="font-mono font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.icmsPorForaMensal)}
                   </div>
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-sm text-neutral-700">
                     Alíq: {aliqICMSPorFora}% s/{' '}
                     {formatCurrencyBRL(calculation.receitaMercadoriasICMS)}
                   </span>
                 </div>
 
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
-                  <span className="text-neutral-500 block mb-0.5">3. ISS recolhido por fora</span>
+                  <span className="text-neutral-700 block mb-0.5">3. ISS recolhido por fora</span>
                   <div className="font-mono font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.issPorForaMensal)}
                   </div>
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-sm text-neutral-700">
                     Alíq: {aliqISSPorFora}% s/ {formatCurrencyBRL(calculation.receitaServicosISS)}
                   </span>
                 </div>
@@ -1149,7 +1149,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 Memória de Cálculo Aberta (Passo a Passo Auditável)
               </h3>
             </div>
-            <p className="text-xs text-neutral-600 mb-6 leading-relaxed">
+            <p className="text-sm text-neutral-700 mb-6 leading-relaxed">
               Confira os parâmetros aritméticos aplicados para auditar a conta na ponta do lápis,
               conforme a Lei Complementar nº 123/2006 e resoluções do CGSN.
             </p>
@@ -1157,10 +1157,10 @@ export default function SimplesNacionalHibridoCalculator() {
             <div className="space-y-6">
               {/* Etapa 1 */}
               <div className="border-l-2 border-neutral-900 pl-4 space-y-1.5">
-                <span className="text-xs font-mono font-bold uppercase text-neutral-700">
+                <span className="text-sm font-sans font-bold uppercase tracking-wider text-neutral-800">
                   Passo 1 • Apuração da Alíquota Efetiva Geral do DAS
                 </span>
-                <p className="text-xs text-neutral-600">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   A base de cálculo é apurada com a receita dos últimos 12 meses (RBT12 ={' '}
                   {formatCurrencyBRL(calculation.rbt12)}), enquadrando a empresa na Faixa{' '}
                   {calculation.faixaNumero} do {TABELAS_ANEXOS[anexoSelecionado].nome}.
@@ -1189,10 +1189,10 @@ export default function SimplesNacionalHibridoCalculator() {
 
               {/* Etapa 2 */}
               <div className="border-l-2 border-neutral-900 pl-4 space-y-1.5">
-                <span className="text-xs font-mono font-bold uppercase text-neutral-700">
+                <span className="text-sm font-sans font-bold uppercase tracking-wider text-neutral-800">
                   Passo 2 • Composição Interna do DAS e Parcela de ICMS / ISS
                 </span>
-                <p className="text-xs text-neutral-600">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   A tabela legal estabelece o rateio da alíquota efetiva entre os tributos federais,
                   estaduais e municipais:
                 </p>
@@ -1230,10 +1230,10 @@ export default function SimplesNacionalHibridoCalculator() {
 
               {/* Etapa 3 */}
               <div className="border-l-2 border-neutral-900 pl-4 space-y-1.5">
-                <span className="text-xs font-mono font-bold uppercase text-neutral-700">
+                <span className="text-sm font-sans font-bold uppercase tracking-wider text-neutral-800">
                   Passo 3 • Segregação de Receitas e Recálculo da Base (Cenário Híbrido)
                 </span>
-                <p className="text-xs text-neutral-600">
+                <p className="text-sm text-neutral-700 leading-relaxed">
                   Ao retirar o ICMS e o ISS do DAS, a base do Simples passa a tributar apenas a
                   parcela federal sobre o faturamento total:
                 </p>
@@ -1451,7 +1451,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 {/* Erro 1 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Erro 01
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1464,7 +1464,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     não-cumulativo (débito sobre saídas menos créditos sobre compras de insumos e
                     mercadorias).
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Efeito prático:</strong> A empresa descarta precipitadamente uma opção
                     que poderia ser vantajosa caso possuísse alto volume de compras tributadas com
                     créditos para compensação, perdendo competitividade frente a concorrentes.
@@ -1474,7 +1474,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 {/* Erro 2 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Erro 02
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1487,7 +1487,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     (EFD-ICMS/IPI), emissão de livro fiscal e controle de estoque permanente (Bloco
                     K).
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Efeito prático:</strong> Gera passivos expressivos por atraso ou
                     inconsistência nas declarações estaduais, multas punitivas do Fisco estadual e
                     aumento no honorário contábil operacional que supera a suposta economia
@@ -1498,7 +1498,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 {/* Erro 3 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Erro 03
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1511,7 +1511,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     ultrapassarem o sublimite, mas muitos gestores continuam gerando o DAS integral
                     por erro de parametrização no PGDAS-D.
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Efeito prático:</strong> A empresa sofre autuação fiscal da Secretaria
                     da Fazenda estadual com exigência do ICMS integral retroativo, juros Selic e
                     multa de ofício de até 100%, além de precisar retificar anos de declarações
@@ -1522,7 +1522,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 {/* Erro 4 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Erro 04
                     </span>
                     <h3 className="font-bold text-base text-black">
@@ -1535,7 +1535,7 @@ export default function SimplesNacionalHibridoCalculator() {
                     ST sem fazer a segregação expressa da receita no momento de preencher o DAS
                     mensal.
                   </p>
-                  <p className="text-xs text-neutral-600 bg-neutral-50 p-2.5 rounded border border-neutral-200">
+                  <p className="text-sm text-neutral-700 leading-relaxed bg-neutral-50 p-2.5 rounded border border-neutral-200">
                     <strong>Efeito prático:</strong> Pagamento em duplicidade de ICMS (uma vez
                     embutido no custo da compra e outra dentro da guia do Simples), gerando sangria
                     silenciosa de caixa que só pode ser recuperada via processo administrativo de
@@ -1559,7 +1559,7 @@ export default function SimplesNacionalHibridoCalculator() {
                 <h3 id="vigencia-hibrido-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
                   {SIMPLES_NACIONAL_VIGENCIA.rotuloRevisao}
                 </span>
               </div>
@@ -1608,7 +1608,7 @@ export default function SimplesNacionalHibridoCalculator() {
         {/* 10. FAQ com CINCO perguntas sobre o tema no HTML estático */}
         <section aria-labelledby="faq-hibrido-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-sm font-sans font-semibold uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas Frequentes
             </div>
@@ -1640,7 +1640,7 @@ export default function SimplesNacionalHibridoCalculator() {
         {/* 11. CALCULADORAS RELACIONADAS com TRÊS links + bloco de chamada para contato */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
@@ -1658,13 +1658,13 @@ export default function SimplesNacionalHibridoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700 block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Simples Nacional ou Lucro Presumido
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Comparativo estimativo de carga tributária e encargos entre os regimes com
                   apuração de alíquotas efetivas.
                 </p>
@@ -1681,13 +1681,13 @@ export default function SimplesNacionalHibridoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700 block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Fator R
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Cálculo da relação entre folha de pagamento e receita bruta para enquadramento no
                   Anexo III ou Anexo V.
                 </p>
@@ -1704,13 +1704,13 @@ export default function SimplesNacionalHibridoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans font-semibold uppercase tracking-wider text-neutral-700 block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Custo de Funcionário CLT
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Cálculo detalhado do custo real de contratação para a empresa: encargos patronais,
                   FGTS e provisões.
                 </p>
@@ -1729,7 +1729,7 @@ export default function SimplesNacionalHibridoCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300 font-sans font-semibold">
               Consultoria Tributária • PERES PERES
             </div>
 
