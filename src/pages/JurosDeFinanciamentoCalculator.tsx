@@ -13,7 +13,6 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   Info,
-  Clock,
   RotateCcw,
   Edit3,
   Percent,
@@ -476,29 +475,20 @@ export default function JurosDeFinanciamentoCalculator() {
 
         {/* BLOCO DE VIGÊNCIA E RESSALVA TÉCNICA VISÍVEL */}
         <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-5 mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
-                <Scale className="h-4 w-4 text-[#FAB319]" />
-              </div>
-              <div>
-                <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block">
-                  Premissas Aritméticas e Resoluções CMN/Bacen
-                </span>
-                <p className="text-sm font-medium text-neutral-900 mt-0.5">
-                  {FINANCIAMENTO_VIGENCIA.baseLegal}
-                </p>
-                <p className="text-sm text-neutral-600 mt-1">
-                  <strong>Aviso de Vigência e CET:</strong> {FINANCIAMENTO_VIGENCIA.avisoCet}
-                </p>
-              </div>
+          <div className="flex items-start gap-3">
+            <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
+              <Scale className="h-4 w-4 text-[#FAB319]" />
             </div>
-
-            <div className="sm:text-right shrink-0">
-              <span className="inline-flex items-center gap-1.5 text-xs font-sans bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm">
-                <Clock className="h-3.5 w-3.5 text-neutral-500" />
-                {FINANCIAMENTO_VIGENCIA.rotuloRevisao}
+            <div>
+              <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block">
+                Premissas Aritméticas e Resoluções CMN/Bacen
               </span>
+              <p className="text-sm font-medium text-neutral-900 mt-0.5">
+                {FINANCIAMENTO_VIGENCIA.baseLegal}
+              </p>
+              <p className="text-sm text-neutral-600 mt-1">
+                <strong>Aviso de Vigência e CET:</strong> {FINANCIAMENTO_VIGENCIA.avisoCet}
+              </p>
             </div>
           </div>
         </div>
@@ -1638,6 +1628,49 @@ export default function JurosDeFinanciamentoCalculator() {
               </Button>
             </div>
           </div>
+        </section>
+
+        {/* BLOCO "COMO CALCULAMOS" (MODELO PARA AS DEMAIS CALCULADORAS):
+            parâmetros usados, data da última conferência e resoluções citadas,
+            em um só lugar, no pé da página e antes do rodapé do site. */}
+        <section
+          aria-labelledby="como-calculamos-financiamento-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
+              <Info className="h-4 w-4 text-[#FAB319]" />
+            </div>
+            <h2
+              id="como-calculamos-financiamento-title"
+              className="text-xl md:text-2xl font-bold text-black"
+            >
+              Como calculamos
+            </h2>
+          </div>
+
+          <ul className="space-y-3 text-sm md:text-base text-neutral-700 leading-relaxed font-sans list-disc pl-5 marker:text-neutral-400">
+            <li>
+              <span className="font-semibold text-neutral-900">Parâmetros usados:</span> valor
+              financiado, taxa de juros mensal contratada, prazo em meses e sistema de amortização
+              (Price ou SAC), com memória de cálculo mês a mês.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Última conferência:</span> parâmetros
+              conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Resoluções citadas:</span> Resolução
+              Bacen nº 3.517/2007 (atualizada pela Resolução nº 4.881/2020) e Circular Susep nº
+              111/2007, além do Código Civil (Lei nº 10.406/2002).
+            </li>
+          </ul>
+
+          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
+            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
+            calculadora é uma estimativa e não substitui a análise do caso concreto por um
+            profissional habilitado.
+          </p>
         </section>
       </div>
     </div>
