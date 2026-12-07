@@ -1661,8 +1661,7 @@ export default function JurosDeFinanciamentoCalculator() {
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Resoluções citadas:</span> Resolução
-              Bacen nº 3.517/2007 (atualizada pela Resolução nº 4.881/2020) e Circular Susep nº
-              111/2007, além do Código Civil (Lei nº 10.406/2002).
+              Bacen nº 3.517/2007, atualizada pela Resolução nº 4.881/2020.
             </li>
           </ul>
 
