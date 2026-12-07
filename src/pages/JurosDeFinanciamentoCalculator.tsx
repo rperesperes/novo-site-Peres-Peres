@@ -482,14 +482,9 @@ export default function JurosDeFinanciamentoCalculator() {
                 <Scale className="h-4 w-4 text-[#FAB319]" />
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                  <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block">
-                    Premissas Aritméticas e Resoluções CMN/Bacen
-                  </span>
-                  <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
-                    {FINANCIAMENTO_VIGENCIA.rotuloRevisao}
-                  </span>
-                </div>
+                <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block">
+                  Premissas Aritméticas e Resoluções CMN/Bacen
+                </span>
                 <p className="text-sm font-medium text-neutral-900 mt-0.5">
                   {FINANCIAMENTO_VIGENCIA.baseLegal}
                 </p>
@@ -500,7 +495,7 @@ export default function JurosDeFinanciamentoCalculator() {
             </div>
 
             <div className="sm:text-right shrink-0">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 text-xs font-sans bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm">
                 <Clock className="h-3.5 w-3.5 text-neutral-500" />
                 {FINANCIAMENTO_VIGENCIA.rotuloRevisao}
               </span>
@@ -523,7 +518,7 @@ export default function JurosDeFinanciamentoCalculator() {
                 Parâmetros do Financiamento
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-xs font-sans text-neutral-500 uppercase tracking-wider">
               Cálculo em Tempo Real
             </span>
           </div>
@@ -618,7 +613,7 @@ export default function JurosDeFinanciamentoCalculator() {
                 <button
                   type="button"
                   onClick={() => setSelectedSystem('price')}
-                  className={`text-xs font-mono py-1.5 rounded-md transition-colors font-medium ${
+                  className={`text-xs font-sans py-1.5 rounded-md transition-colors font-medium ${
                     selectedSystem === 'price'
                       ? 'bg-black text-white shadow-xs'
                       : 'text-neutral-700 hover:text-black'
@@ -629,7 +624,7 @@ export default function JurosDeFinanciamentoCalculator() {
                 <button
                   type="button"
                   onClick={() => setSelectedSystem('sac')}
-                  className={`text-xs font-mono py-1.5 rounded-md transition-colors font-medium ${
+                  className={`text-xs font-sans py-1.5 rounded-md transition-colors font-medium ${
                     selectedSystem === 'sac'
                       ? 'bg-black text-white shadow-xs'
                       : 'text-neutral-700 hover:text-black'
@@ -661,10 +656,10 @@ export default function JurosDeFinanciamentoCalculator() {
           {/* RESULTADO COMPARATIVO EM CARDS: PRICE VS SAC (4 PONTOS OBRIGATÓRIOS) */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-6 md:p-8 mb-8">
             <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+              <span className="text-xs font-sans uppercase tracking-wider text-neutral-500">
                 Quadro Comparativo: Price vs SAC
               </span>
-              <span className="text-xs font-mono bg-neutral-200 px-2 py-0.5 rounded text-neutral-800">
+              <span className="text-xs font-sans bg-neutral-200 px-2 py-0.5 rounded text-neutral-800">
                 Resultado em Tempo Real
               </span>
             </div>
@@ -685,7 +680,7 @@ export default function JurosDeFinanciamentoCalculator() {
                     </span>
                     <h3 className="text-xl font-bold text-black">Tabela Price</h3>
                   </div>
-                  <span className="text-xs font-mono bg-neutral-100 px-2.5 py-1 rounded border border-neutral-200 text-neutral-700">
+                  <span className="text-xs font-sans bg-neutral-100 px-2.5 py-1 rounded border border-neutral-200 text-neutral-700">
                     Parcelas Fixas
                   </span>
                 </div>
@@ -744,7 +739,7 @@ export default function JurosDeFinanciamentoCalculator() {
                     </span>
                     <h3 className="text-xl font-bold text-black">Sistema SAC</h3>
                   </div>
-                  <span className="text-xs font-mono bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded border border-emerald-200 font-semibold">
+                  <span className="text-xs font-sans bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded border border-emerald-200 font-semibold">
                     Menor Juro Total
                   </span>
                 </div>
@@ -819,7 +814,7 @@ export default function JurosDeFinanciamentoCalculator() {
               </div>
 
               <div className="text-right shrink-0">
-                <span className="text-xs font-mono text-neutral-500 uppercase block">
+                <span className="text-xs font-sans text-neutral-500 uppercase block">
                   Economia no SAC
                 </span>
                 <span className="text-2xl font-mono font-bold text-black">
@@ -848,7 +843,7 @@ export default function JurosDeFinanciamentoCalculator() {
 
               <div className="flex items-center gap-2">
                 <span className="text-sm font-sans text-neutral-600">Visualizando:</span>
-                <span className="text-xs font-mono font-bold bg-neutral-100 border border-neutral-300 px-2.5 py-1 rounded">
+                <span className="text-xs font-sans font-bold bg-neutral-100 border border-neutral-300 px-2.5 py-1 rounded">
                   {selectedSystem === 'price' ? 'Tabela Price' : 'Tabela SAC'}
                 </span>
               </div>
@@ -862,7 +857,7 @@ export default function JurosDeFinanciamentoCalculator() {
               <div className="overflow-x-auto max-h-[440px] overflow-y-auto border border-neutral-200 rounded-lg">
                 <table className="w-full text-sm text-left border-collapse">
                   <thead className="sticky top-0 bg-neutral-100 z-10">
-                    <tr className="border-b border-neutral-300 text-neutral-600 font-mono text-xs uppercase tracking-wider">
+                    <tr className="border-b border-neutral-300 text-neutral-600 font-sans text-xs uppercase tracking-wider">
                       <th className="py-2.5 px-3 w-16 text-center">Nº</th>
                       <th className="py-2.5 px-3">Parcela</th>
                       <th className="py-2.5 px-3">Juros</th>
@@ -1512,7 +1507,7 @@ export default function JurosDeFinanciamentoCalculator() {
         */}
         <section aria-labelledby="relacionadas-financiamento-title" className="mb-16">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-xs font-sans uppercase tracking-wider text-neutral-500 block mb-1">
               Ferramentas Complementares
             </span>
             <h2 id="relacionadas-financiamento-title" className="text-2xl font-bold text-black">

@@ -977,7 +977,7 @@ export default function FatorRCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-xs font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
                   {FATOR_R_VIGENCIA.rotuloRevisao}
                 </span>
               </div>
@@ -1141,7 +1141,7 @@ export default function FatorRCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-sans">
               PERES PERES Consultoria & Contabilidade
             </div>
 

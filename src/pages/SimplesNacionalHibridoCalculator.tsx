@@ -1109,7 +1109,7 @@ export default function SimplesNacionalHibridoCalculator() {
               <div className="grid sm:grid-cols-3 gap-3 text-sm">
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
                   <span className="text-neutral-700 block mb-0.5">1. DAS Federal residual</span>
-                  <div className="font-mono font-bold text-sm text-black">
+                  <div className="font-sans font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.dasFederalMensal)}
                   </div>
                   <span className="text-sm text-neutral-700">
@@ -1119,7 +1119,7 @@ export default function SimplesNacionalHibridoCalculator() {
 
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
                   <span className="text-neutral-700 block mb-0.5">2. ICMS recolhido por fora</span>
-                  <div className="font-mono font-bold text-sm text-black">
+                  <div className="font-sans font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.icmsPorForaMensal)}
                   </div>
                   <span className="text-sm text-neutral-700">
@@ -1130,7 +1130,7 @@ export default function SimplesNacionalHibridoCalculator() {
 
                 <div className="bg-white p-2.5 rounded border border-neutral-200">
                   <span className="text-neutral-700 block mb-0.5">3. ISS recolhido por fora</span>
-                  <div className="font-mono font-bold text-sm text-black">
+                  <div className="font-sans font-bold text-sm text-black">
                     {formatCurrencyBRL(calculation.issPorForaMensal)}
                   </div>
                   <span className="text-sm text-neutral-700">
@@ -1165,7 +1165,7 @@ export default function SimplesNacionalHibridoCalculator() {
                   {formatCurrencyBRL(calculation.rbt12)}), enquadrando a empresa na Faixa{' '}
                   {calculation.faixaNumero} do {TABELAS_ANEXOS[anexoSelecionado].nome}.
                 </p>
-                <div className="bg-neutral-50 p-3 rounded font-mono text-xs text-neutral-800 space-y-1 border border-neutral-200">
+                <div className="bg-neutral-50 p-3 rounded font-sans text-xs text-neutral-800 space-y-1 border border-neutral-200">
                   <div>
                     • Alíquota nominal da faixa: {(calculation.aliqNominal * 100).toFixed(2)}%
                   </div>
@@ -1196,7 +1196,7 @@ export default function SimplesNacionalHibridoCalculator() {
                   A tabela legal estabelece o rateio da alíquota efetiva entre os tributos federais,
                   estaduais e municipais:
                 </p>
-                <div className="bg-neutral-50 p-3 rounded font-mono text-xs text-neutral-800 space-y-1 border border-neutral-200">
+                <div className="bg-neutral-50 p-3 rounded font-sans text-xs text-neutral-800 space-y-1 border border-neutral-200">
                   <div>
                     • Parcela de Tributos Federais (IRPJ, CSLL, PIS, COFINS, CPP):{' '}
                     {(calculation.federaisShareLegal * 100).toFixed(2)}%
@@ -1237,7 +1237,7 @@ export default function SimplesNacionalHibridoCalculator() {
                   Ao retirar o ICMS e o ISS do DAS, a base do Simples passa a tributar apenas a
                   parcela federal sobre o faturamento total:
                 </p>
-                <div className="bg-neutral-50 p-3 rounded font-mono text-xs text-neutral-800 space-y-1 border border-neutral-200">
+                <div className="bg-neutral-50 p-3 rounded font-sans text-xs text-neutral-800 space-y-1 border border-neutral-200">
                   <div>
                     • Receita de ICMS ({percentualICMS}%):{' '}
                     {formatCurrencyBRL(calculation.receitaMercadoriasICMS)}

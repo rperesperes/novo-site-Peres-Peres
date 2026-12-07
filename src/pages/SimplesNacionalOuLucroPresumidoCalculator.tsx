@@ -788,17 +788,17 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
 
                       {/* Informação 3: Carga tributária percentual no Simples */}
                       <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-sm space-y-1 mb-4">
-                        <div className="flex justify-between font-mono">
+                        <div className="flex justify-between font-sans">
                           <span className="text-neutral-700">3. Carga tributária efetiva:</span>
                           <span className="font-bold text-black">
                             {calculation.cargaSNPercent.toFixed(2)}%
                           </span>
                         </div>
-                        <div className="flex justify-between font-mono text-neutral-700 text-sm">
+                        <div className="flex justify-between font-sans text-neutral-700 text-sm">
                           <span>Alíquota nominal da faixa ({calculation.faixaIndice}ª faixa):</span>
                           <span>{(calculation.aliqNominalSN * 100).toFixed(2)}%</span>
                         </div>
-                        <div className="flex justify-between font-mono text-neutral-700 text-sm">
+                        <div className="flex justify-between font-sans text-neutral-700 text-sm">
                           <span>Parcela a deduzir:</span>
                           <span>{formatCurrencyBRL(calculation.parcelaDeducaoSN)}</span>
                         </div>
@@ -838,7 +838,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
 
                       {/* Informação 3: Carga tributária percentual no Presumido */}
                       <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200 text-sm space-y-1 mb-4">
-                        <div className="flex justify-between font-mono">
+                        <div className="flex justify-between font-sans">
                           <span className="text-neutral-700">
                             3. Carga tributária sobre receita:
                           </span>
@@ -849,7 +849,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                       </div>
 
                       {/* Abertura dos tributos no Lucro Presumido */}
-                      <div className="space-y-1.5 text-sm font-mono border-t border-neutral-200 pt-3 mb-2">
+                      <div className="space-y-1.5 text-sm font-sans border-t border-neutral-200 pt-3 mb-2">
                         <div className="flex justify-between py-0.5">
                           <span className="text-neutral-700">IRPJ (15% + adic. 10%):</span>
                           <span className="font-semibold text-black">
@@ -1206,7 +1206,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 font-mono text-neutral-800">
+                  <tbody className="divide-y divide-neutral-200 font-sans text-neutral-800">
                     <tr className="hover:bg-neutral-50">
                       <td className="p-3 border-r border-neutral-200 font-sans font-medium">
                         Comércio varejista e atacadista de mercadorias

@@ -984,7 +984,7 @@ export default function JurosDeMoraDeTributosCalculator() {
             </p>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left border-collapse font-mono">
+              <table className="w-full text-sm text-left border-collapse font-sans">
                 <thead>
                   <tr className="border-b border-neutral-200 text-neutral-700 text-xs uppercase bg-neutral-50">
                     <th className="py-2.5 px-3">Referência Temporal</th>

@@ -619,7 +619,7 @@ export default function IRPFeRestituicaoCalculator() {
             {/* Três campos de despesas dedutíveis: Saúde, Educação e Previdência */}
             <div className="border border-neutral-200 rounded-lg p-5 bg-white space-y-4">
               <div className="border-b border-neutral-100 pb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block">
+                <span className="text-xs font-sans uppercase tracking-wider text-neutral-500 block">
                   Deduções Legais do Modelo Completo
                 </span>
                 <h3 className="font-bold text-base text-black">Despesas dedutíveis comprovadas</h3>
@@ -669,7 +669,7 @@ export default function IRPFeRestituicaoCalculator() {
                       <GraduationCap className="h-3.5 w-3.5 text-neutral-700" />
                       Despesas com educação
                     </label>
-                    <span className="text-xs font-mono bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
+                    <span className="text-xs font-sans bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
                       Teto: R$ 3.561,50/pessoa
                     </span>
                   </div>
@@ -709,7 +709,7 @@ export default function IRPFeRestituicaoCalculator() {
                       <PiggyBank className="h-3.5 w-3.5 text-neutral-700" />
                       Previdência
                     </label>
-                    <span className="text-xs font-mono bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
+                    <span className="text-xs font-sans bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
                       {tipoPrevidencia === 'oficial' ? 'INSS sem limite' : 'PGBL até 12%'}
                     </span>
                   </div>
@@ -927,7 +927,7 @@ export default function IRPFeRestituicaoCalculator() {
             </p>
 
             {/* Abertura das Deduções */}
-            <div className="font-mono text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800 mb-4">
+            <div className="font-sans text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800 mb-4">
               <div className="font-sans font-bold text-xs uppercase tracking-wider text-neutral-500 pb-1 border-b border-neutral-100">
                 1. Apuração da Base de Cálculo
               </div>
@@ -991,7 +991,7 @@ export default function IRPFeRestituicaoCalculator() {
             </div>
 
             {/* Aplicação da Tabela Faixa a Faixa */}
-            <div className="font-mono text-xs bg-white border border-neutral-200 rounded p-4 space-y-3 text-neutral-800 mb-4">
+            <div className="font-sans text-xs bg-white border border-neutral-200 rounded p-4 space-y-3 text-neutral-800 mb-4">
               <div className="font-sans font-bold text-xs uppercase tracking-wider text-neutral-500 pb-1 border-b border-neutral-100">
                 2. Incidência Progressiva Faixa por Faixa da Tabela Anual
               </div>
@@ -1053,7 +1053,7 @@ export default function IRPFeRestituicaoCalculator() {
             </div>
 
             {/* Fechamento do Saldo */}
-            <div className="font-mono text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800">
+            <div className="font-sans text-xs md:text-sm bg-white border border-neutral-200 rounded p-4 space-y-2 text-neutral-800">
               <div className="font-sans font-bold text-xs uppercase tracking-wider text-neutral-500 pb-1 border-b border-neutral-100">
                 3. Comparação com o Imposto Retido e Fechamento do Saldo
               </div>
@@ -1353,7 +1353,7 @@ export default function IRPFeRestituicaoCalculator() {
 
               <div className="grid md:grid-cols-2 gap-6 my-6">
                 <div className="p-5 border border-neutral-200 bg-neutral-50 rounded-lg">
-                  <div className="inline-block bg-neutral-900 text-white text-xs font-mono uppercase px-2.5 py-0.5 rounded mb-2">
+                  <div className="inline-block bg-neutral-900 text-white text-xs font-sans uppercase px-2.5 py-0.5 rounded mb-2">
                     Modelo Simplificado
                   </div>
                   <h3 className="font-bold text-lg text-black mb-2">Desconto Padrão de 20%</h3>
@@ -1362,7 +1362,7 @@ export default function IRPFeRestituicaoCalculator() {
                     <strong>20% sobre a soma dos rendimentos tributáveis</strong>, independentemente
                     de qualquer comprovação documental de despesas médicas ou educacionais.
                   </p>
-                  <div className="bg-white p-3 rounded border border-neutral-200 text-xs font-mono text-neutral-800 space-y-1">
+                  <div className="bg-white p-3 rounded border border-neutral-200 text-xs font-sans text-neutral-800 space-y-1">
                     <div>
                       <strong>Teto legal do desconto:</strong> R$ 16.754,34
                     </div>
@@ -1377,7 +1377,7 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="p-5 border border-neutral-200 bg-neutral-50 rounded-lg">
-                  <div className="inline-block bg-neutral-900 text-white text-xs font-mono uppercase px-2.5 py-0.5 rounded mb-2">
+                  <div className="inline-block bg-neutral-900 text-white text-xs font-sans uppercase px-2.5 py-0.5 rounded mb-2">
                     Modelo Completo
                   </div>
                   <h3 className="font-bold text-lg text-black mb-2">Deduções Legais Comprovadas</h3>
@@ -1386,7 +1386,7 @@ export default function IRPFeRestituicaoCalculator() {
                     despesas médicas, instrução, previdência oficial e PGBL), exigindo guarda dos
                     comprovantes fiscais pelo prazo decadencial de cinco anos.
                   </p>
-                  <div className="bg-white p-3 rounded border border-neutral-200 text-xs font-mono text-neutral-800 space-y-1">
+                  <div className="bg-white p-3 rounded border border-neutral-200 text-xs font-sans text-neutral-800 space-y-1">
                     <div>
                       <strong>Teto de deduções:</strong> Sem teto global (saúde é ilimitada).
                     </div>
@@ -1434,9 +1434,9 @@ export default function IRPFeRestituicaoCalculator() {
 
               <div className="bg-white border border-neutral-200 rounded-lg p-5 space-y-3">
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    01
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 01
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Rendimentos tributáveis:</strong> receberam rendimentos tributáveis
                     (salários, aposentadoria, pró-labore, aluguéis) cuja soma anual superou{' '}
@@ -1445,9 +1445,9 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    02
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 02
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Rendimentos isentos e não tributáveis:</strong> receberam rendimentos
                     isentos, não tributáveis ou tributados exclusivamente na fonte (indenizações
@@ -1457,9 +1457,9 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    03
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 03
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Ganho de capital e operações em bolsa:</strong> obtiveram ganho de
                     capital na alienação de bens ou direitos sujeito à incidência do imposto, ou
@@ -1470,9 +1470,9 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    04
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 04
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Atividade rural:</strong> obtiveram receita bruta em atividade rural
                     superior a <strong>R$ 153.199,50</strong> ou pretendem compensar prejuízos de
@@ -1481,9 +1481,9 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    05
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 05
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Bens e direitos patrimoniais:</strong> tiveram a posse ou a propriedade
                     de bens ou direitos (imóveis, veículos, contas bancárias, aplicações
@@ -1493,9 +1493,9 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
-                    06
-                  </span>
+                  <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-bold text-black shrink-0 mt-0.5">
+                    Erro 06
+                  </span>{' '}
                   <p className="text-sm text-neutral-800">
                     <strong>Condição de residente no Brasil:</strong> passaram à condição de
                     residente no Brasil em qualquer mês do ano-calendário e encontravam-se nessa
@@ -1530,9 +1530,9 @@ export default function IRPFeRestituicaoCalculator() {
                 {/* Erro 1 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white shadow-sm">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
-                      Erro 01
-                    </span>
+                    <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                      Erro 07
+                    </span>{' '}
                     <h3 className="font-bold text-base text-black">
                       Omitir rendimentos auferidos pelos dependentes incluídos na declaração
                     </h3>
@@ -1553,9 +1553,9 @@ export default function IRPFeRestituicaoCalculator() {
                 {/* Erro 2 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white shadow-sm">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
-                      Erro 02
-                    </span>
+                    <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                      Erro 08
+                    </span>{' '}
                     <h3 className="font-bold text-base text-black">
                       Lançar despesas médicas sem recibo idôneo ou com divergência na DMED
                     </h3>
@@ -1577,9 +1577,9 @@ export default function IRPFeRestituicaoCalculator() {
                 {/* Erro 3 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white shadow-sm">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
-                      Erro 03
-                    </span>
+                    <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                      Erro 09
+                    </span>{' '}
                     <h3 className="font-bold text-base text-black">
                       Classificar plano VGBL como PGBL para tentar deduzir na base de cálculo
                     </h3>
@@ -1600,9 +1600,9 @@ export default function IRPFeRestituicaoCalculator() {
                 {/* Erro 4 */}
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white shadow-sm">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
-                      Erro 04
-                    </span>
+                    <span className="font-sans text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                      Erro 10
+                    </span>{' '}
                     <h3 className="font-bold text-base text-black">
                       Perder o prazo de transmissão da declaração anual de ajuste
                     </h3>
@@ -1690,7 +1690,7 @@ export default function IRPFeRestituicaoCalculator() {
         {/* 9. FAQ COM CINCO PERGUNTAS EM HTML ESTÁTICO */}
         <section aria-labelledby="faq-irpf-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-sans uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas Frequentes
             </div>
@@ -1722,7 +1722,7 @@ export default function IRPFeRestituicaoCalculator() {
         {/* 10. BLOCO DE CALCULADORAS RELACIONADAS COM TRÊS LINKS EXATOS */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-xs font-sans uppercase tracking-wider text-neutral-500 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
