@@ -264,10 +264,6 @@ export default function ProLaboreDividendosCalculator() {
                 de 1º/1/2026.
               </li>
             </ul>
-            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
-              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
-              por um profissional habilitado.
-            </p>
           </div>
         </section>
 

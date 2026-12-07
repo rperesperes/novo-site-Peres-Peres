@@ -1591,72 +1591,6 @@ export default function PJouCLTCalculator() {
           </section>
         </article>
 
-        {/* 5. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
-        <section
-          aria-labelledby="vigencia-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Base Legal Aplicada
-                </h3>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As regras aritméticas, parâmetros tributários e encargos patronais aplicados nesta
-                ferramenta observam com rigor os seguintes diplomas legais vigentes:
-              </p>
-              <ul className="list-disc pl-5 mt-2 space-y-1.5 text-sm text-neutral-700">
-                <li>
-                  <strong>Portaria Interministerial MPS/MF nº 13/2026:</strong> nova tabela
-                  progressiva de contribuição dos segurados empregados (faixas até R$ 1.621,00; R$
-                  2.902,84; R$ 4.354,27 e teto de R$ 8.475,55);
-                </li>
-                <li>
-                  <strong>Lei nº 15.270/2025:</strong> redução do imposto de renda mensal (art. 3º-A
-                  da Lei nº 9.250/1995), com isenção integral para rendimentos tributáveis até R$
-                  5.000,00 e redutor proporcional até R$ 7.350,00;
-                </li>
-                <li>
-                  <strong>Lei nº 8.212 de 1991 (Lei Orgânica da Seguridade Social):</strong>{' '}
-                  fundamentação da contribuição previdenciária patronal básica de 20% sobre a folha
-                  de salários e das alíquotas progressivas devidas pelos segurados empregados;
-                </li>
-                <li>
-                  <strong>
-                    Lei nº 8.036 de 1990 (Lei do Fundo de Garantia do Tempo de Serviço):
-                  </strong>{' '}
-                  recolhimento mensal de 8% de FGTS e apuração da indenização compensatória de 40%
-                  devida na dispensa imotivada (art. 18, § 1º);
-                </li>
-                <li>
-                  <strong>
-                    Lei Complementar nº 123 de 2006 (Estatuto Nacional da Microempresa e EPP):
-                  </strong>{' '}
-                  disciplina dos Anexos I a V, metodologia de alíquota efetiva progressiva com
-                  parcelas a deduzir (art. 18) e unificação da Contribuição Previdenciária Patronal
-                  no DAS;
-                </li>
-                <li>
-                  <strong>Tabela Progressiva do IRRF Vigente (exercício 2026):</strong> isenção
-                  mensal de R$ 2.428,80, desconto simplificado de R$ 607,20 e dedução de R$ 189,59
-                  por dependente legal;
-                </li>
-                <li>
-                  <strong>
-                    Decreto-Lei nº 5.452 de 1943 (Consolidação das Leis do Trabalho) e Lei nº 13.429
-                    de 2017:
-                  </strong>{' '}
-                  disposições sobre vínculos empregatícios, terço de férias e marcos regulatórios de
-                  prestação de serviços a terceiros.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* 6. AVISO LEGAL DE ESTIMATIVA com link para /contato deixando claro que a ferramenta não avalia risco trabalhista */}
         <section
           aria-labelledby="aviso-legal-title"
@@ -1856,10 +1790,6 @@ export default function PJouCLTCalculator() {
                 13.429/2017 e Lei nº 12.506/2011.
               </li>
             </ul>
-            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
-              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
-              por um profissional habilitado.
-            </p>
           </div>
         </section>
 

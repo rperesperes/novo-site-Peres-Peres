@@ -1664,12 +1664,6 @@ export default function JurosDeFinanciamentoCalculator() {
               Bacen nº 3.517/2007, atualizada pela Resolução nº 4.881/2020.
             </li>
           </ul>
-
-          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
-            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
-            calculadora é uma estimativa e não substitui a análise do caso concreto por um
-            profissional habilitado.
-          </p>
         </section>
       </div>
     </div>

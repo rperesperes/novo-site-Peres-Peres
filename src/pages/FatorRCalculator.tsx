@@ -9,7 +9,6 @@ import {
   HelpCircle,
   AlertCircle,
   FileCheck2,
-  Scale,
   Calendar,
   Layers,
   ArrowUpDown,
@@ -966,34 +965,7 @@ export default function FatorRCalculator() {
           </section>
         </article>
 
-        {/* 4. BLOCO DE VIGÊNCIA (visível) */}
-        <section
-          aria-labelledby="vigencia-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Base Legal Aplicada
-                </h3>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As tabelas, alíquotas e critérios de parametrização apresentados nesta calculadora
-                seguem a legislação vigente na data de publicação, em estrita observância ao{' '}
-                <strong>
-                  artigo 18, parágrafos 5º e 24 (quinto e vigésimo quarto), da Lei Complementar nº
-                  123, de 14 de dezembro de 2006
-                </strong>
-                , e suas alterações posteriores consolidadas pelo Comitê Gestor do Simples Nacional
-                (CGSN).
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. AVISO LEGAL */}
+        {/* 4. AVISO LEGAL */}
         <section
           aria-labelledby="aviso-legal-title"
           className="border border-neutral-200 bg-neutral-50 rounded-xl p-6 mb-12"
@@ -1199,12 +1171,6 @@ export default function FatorRCalculator() {
               parágrafos 5º e 24, da Lei Complementar nº 123/2006.
             </li>
           </ul>
-
-          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
-            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
-            calculadora é uma estimativa e não substitui a análise do caso concreto por um
-            profissional habilitado.
-          </p>
         </section>
       </div>
     </div>

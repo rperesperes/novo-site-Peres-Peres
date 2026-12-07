@@ -1521,48 +1521,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
           </section>
         </article>
 
-        {/* 8. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
-        <section
-          aria-labelledby="vigencia-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Base Legal Aplicada
-                </h3>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As fórmulas de cálculo, coeficientes analíticos e tabelas progressivas aplicadas
-                nesta ferramenta fundamentam-se nos seguintes dispositivos legais:
-              </p>
-              <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-neutral-700">
-                <li>
-                  <strong>Lei Complementar nº 123/2006:</strong> Artigos 18 e respectivos Anexos I,
-                  II, III e V (tabelas progressivas do Simples Nacional e sistemática de alíquota
-                  efetiva).
-                </li>
-                <li>
-                  <strong>Lei nº 9.249/1995:</strong> Artigo 15 e seguintes (regras de apuração e
-                  coeficientes de presunção do IRPJ e CSLL no Lucro Presumido).
-                </li>
-                <li>
-                  <strong>Leis nº 10.637/2002 e 10.833/2003:</strong> Sistemática cumulativa de PIS
-                  (0,65%) e COFINS (3,00%) incidentes sobre a receita bruta.
-                </li>
-                <li>
-                  <strong>Lei Complementar nº 116/2003:</strong> Disciplina do Imposto sobre
-                  Serviços de Qualquer Natureza (ISS) com alíquotas municipais fixadas entre o piso
-                  de 2,00% e o teto de 5,00%.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 9. AVISO LEGAL DE ESTIMATIVA COM LINK PARA /contato */}
+        {/* 8. AVISO LEGAL DE ESTIMATIVA COM LINK PARA /contato */}
         <section
           aria-labelledby="aviso-legal-title"
           className="border border-neutral-200 bg-neutral-50 rounded-xl p-6 mb-12"
@@ -1776,12 +1735,6 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               nº 10.833/2003 e Lei Complementar nº 116/2003.
             </li>
           </ul>
-
-          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
-            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
-            calculadora é uma estimativa e não substitui a análise do caso concreto por um
-            profissional habilitado.
-          </p>
         </section>
       </div>
     </div>

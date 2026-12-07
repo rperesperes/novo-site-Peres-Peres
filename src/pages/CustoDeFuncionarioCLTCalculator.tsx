@@ -1567,67 +1567,6 @@ export default function CustoDeFuncionarioCLTCalculator() {
           </section>
         </article>
 
-        {/* 5. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
-        <section
-          aria-labelledby="vigencia-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Base Legal Aplicada
-                </h3>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As regras de cálculo, alíquotas patronais e tabelas aplicadas nesta calculadora
-                observam rigorosamente os dispositivos vigentes da legislação brasileira:
-              </p>
-              <ul className="list-disc pl-5 mt-2 space-y-1 text-xs md:text-sm text-neutral-700">
-                <li>
-                  <strong>Portaria Interministerial MPS/MF nº 13/2026:</strong> nova tabela
-                  progressiva de contribuição previdenciária dos segurados empregados (faixas até R$
-                  1.621,00; R$ 2.902,84; R$ 4.354,27 e teto de R$ 8.475,55) e salário mínimo
-                  nacional de R$ 1.621,00 como base da insalubridade;
-                </li>
-                <li>
-                  <strong>Lei nº 15.270/2025:</strong> instituição da redução do imposto de renda
-                  mensal (art. 3º-A da Lei nº 9.250/1995), com isenção total de IRRF para
-                  rendimentos tributáveis de até R$ 5.000,00 e redutor proporcional decrescente até
-                  R$ 7.350,00;
-                </li>
-                <li>
-                  <strong>Lei nº 8.212/1991 (Lei Orgânica da Seguridade Social):</strong>{' '}
-                  fundamentação da alíquota básica do INSS patronal de 20% e da contribuição
-                  previdenciária dos segurados empregados;
-                </li>
-                <li>
-                  <strong>Lei nº 8.036/1990 (Lei do FGTS):</strong> depósito mensal de 8% em conta
-                  vinculada e previsão da indenização compensatória de 40% na rescisão imotivada
-                  (art. 18, § 1º);
-                </li>
-                <li>
-                  <strong>
-                    Lei Complementar nº 123/2006 (Estatuto da Micro e Pequena Empresa):
-                  </strong>{' '}
-                  unificação da Contribuição Previdenciária Patronal (CPP) na guia única do DAS para
-                  empresas optantes pelo Simples Nacional (art. 13, VI, e art. 18);
-                </li>
-                <li>
-                  <strong>Tabela progressiva do IRRF vigente (exercício 2026):</strong> faixa isenta
-                  até R$ 2.428,80, desconto simplificado mensal de R$ 607,20 (25% do limite de
-                  isenção) e dedução por dependente de R$ 189,59;
-                </li>
-                <li>
-                  <strong>Decreto-Lei nº 5.452/1943 (CLT):</strong> artigos 129 a 153 para o regime
-                  de férias e Lei nº 4.090/1962 para a gratificação natalina (13º salário).
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* 6. AVISO LEGAL DE ESTIMATIVA com link para /contato */}
         <section
           aria-labelledby="aviso-legal-title"
@@ -1824,10 +1763,6 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 4.090/1962.
               </li>
             </ul>
-            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
-              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
-              por um profissional habilitado.
-            </p>
           </div>
         </section>
 

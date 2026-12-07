@@ -544,34 +544,6 @@ export default function JurosDeMoraDeTributosCalculator() {
           </p>
         </header>
 
-        {/* BLOCO DE VIGÊNCIA VISÍVEL CITANDO A BASE LEGAL */}
-        <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-5 mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
-                <Scale className="h-4 w-4 text-[#FAB319]" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
-                    Vigência Normativa e Base Legal Aplicada
-                  </span>
-                </div>
-                <p className="text-sm font-medium text-neutral-900 mt-0.5">
-                  Art. 61 da Lei nº 9.430/1996 • Art. 13 da Lei nº 9.065/1995 • Art. 84 da Lei nº
-                  8.981/1995
-                </p>
-                <p className="text-xs text-neutral-700 mt-1 leading-relaxed">
-                  <strong>{SELIC_SERIE_VIGENCIA.rotuloSerieConsolidada}</strong> (
-                  {SELIC_SERIE_VIGENCIA.taxaMaisRecente.toFixed(2).replace('.', ',')}% a.m.),{' '}
-                  {SELIC_SERIE_VIGENCIA.explicacaoFechamentoMes}. Dados oficiais Banco Central do
-                  Brasil (Série SGS 4390) e Receita Federal do Brasil (Sicalc).
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* BLOCO DA CALCULADORA COM RESULTADO EM TEMPO REAL AO DIGITAR */}
         <section
           aria-labelledby="calculadora-juros-heading"
@@ -1361,10 +1333,6 @@ export default function JurosDeMoraDeTributosCalculator() {
                 Lei nº 9.430/1996, art. 13 da Lei nº 9.065/1995 e art. 84 da Lei nº 8.981/1995.
               </li>
             </ul>
-            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
-              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
-              por um profissional habilitado.
-            </p>
           </div>
         </section>
 

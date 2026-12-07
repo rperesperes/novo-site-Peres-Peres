@@ -1547,34 +1547,7 @@ export default function SimplesNacionalHibridoCalculator() {
           </section>
         </article>
 
-        {/* 8. BLOCO DE VIGÊNCIA visível citando a base legal */}
-        <section
-          aria-labelledby="vigencia-hibrido-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-hibrido-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Base Legal Aplicada
-                </h3>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As regras de cálculo, faixas de receita e critérios de segregação apresentados nesta
-                ferramenta fundamentam-se na{' '}
-                <strong>
-                  Lei Complementar nº 123, de 14 de dezembro de 2006, art. 18 e seguintes
-                </strong>
-                , e na <strong>Resolução CGSN nº 140/2018 (e alterações posteriores)</strong> do
-                Comitê Gestor do Simples Nacional vigente sobre a segregação de receitas e
-                sublimites estaduais.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 9. AVISO LEGAL de estimativa com link para a página de contato (/contato) */}
+        {/* 8. AVISO LEGAL de estimativa com link para a página de contato (/contato) */}
         <section
           aria-labelledby="aviso-legal-hibrido-title"
           className="border border-neutral-200 bg-neutral-50 rounded-xl p-6 mb-12"
@@ -1798,12 +1771,6 @@ export default function SimplesNacionalHibridoCalculator() {
               Complementar nº 116/2003 (alíquotas de ISS).
             </li>
           </ul>
-
-          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
-            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
-            calculadora é uma estimativa e não substitui a análise do caso concreto por um
-            profissional habilitado.
-          </p>
         </section>
       </div>
     </div>

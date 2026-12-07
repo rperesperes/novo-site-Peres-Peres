@@ -1624,38 +1624,7 @@ export default function IRPFeRestituicaoCalculator() {
           </section>
         </article>
 
-        {/* 7. BLOCO DE VIGÊNCIA VISÍVEL CITANDO A BASE LEGAL */}
-        <section
-          aria-labelledby="vigencia-title"
-          className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <Scale className="h-5 w-5 text-neutral-800 shrink-0 mt-0.5" />
-            <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Base Legal Aplicada
-                </h3>
-                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 font-semibold">
-                  {IRPF_ANUAL_VIGENCIA.rotuloExercicio}
-                </span>
-              </div>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                As deduções legais parametrizadas nesta ferramenta fundamentam-se no{' '}
-                <strong>artigo 8º da Lei nº 9.250, de 26 de dezembro de 1995</strong> (com a redação
-                dada pela Lei nº 11.482/2007 e alterações posteriores). A tributação progressiva
-                segue a{' '}
-                <strong>Tabela Progressiva Anual da Receita Federal do Brasil vigente</strong>{' '}
-                (ano-calendário 2025 / exercício 2026), com faixa de isenção anual de R$ 28.467,20,
-                dedução anual por dependente fixada em R$ 2.275,08, teto anual individual de
-                despesas de instrução de R$ 3.561,50 e limite de 20% (até R$ 16.754,34) para a opção
-                pelo desconto simplificado.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 8. AVISO LEGAL DE ESTIMATIVA COM LINK PARA /contato */}
+        {/* 7. AVISO LEGAL DE ESTIMATIVA COM LINK PARA /contato */}
         <section
           aria-labelledby="aviso-legal-title"
           className="border border-neutral-200 bg-neutral-50 rounded-xl p-6 mb-12"
@@ -1868,12 +1837,6 @@ export default function IRPFeRestituicaoCalculator() {
               Lei nº 9.250/1995 (com a redação dada pela Lei nº 11.482/2007).
             </li>
           </ul>
-
-          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
-            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
-            calculadora é uma estimativa e não substitui a análise do caso concreto por um
-            profissional habilitado.
-          </p>
         </section>
       </div>
     </div>
