@@ -1,3 +1,3 @@
-export const SITE_VERSION = '0.0.274'
+export const SITE_VERSION = '0.0.275'
 export const SITE_BUILD_DATE = '7 de dezembro de 2026'
 export const SITE_BUILD_TIME = '14h30'
