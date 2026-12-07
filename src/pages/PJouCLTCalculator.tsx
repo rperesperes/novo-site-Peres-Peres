@@ -595,7 +595,7 @@ export default function PJouCLTCalculator() {
         {/* 1. TRILHA DE NAVEGAÇÃO: Início > Calculadoras > PJ ou CLT */}
         <nav
           aria-label="Trilha de navegação"
-          className="flex items-center gap-2 text-xs md:text-sm text-neutral-500 mb-6"
+          className="flex items-center gap-2 text-sm text-neutral-600 mb-6"
         >
           <Link to="/" className="hover:text-black transition-colors">
             Início
@@ -613,7 +613,7 @@ export default function PJouCLTCalculator() {
             asChild
             variant="ghost"
             size="sm"
-            className="text-neutral-600 hover:text-black p-0 h-auto font-sans text-xs flex items-center gap-1.5"
+            className="text-neutral-600 hover:text-black p-0 h-auto font-sans text-sm flex items-center gap-1.5"
           >
             <Link to="/calculadoras">
               <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao hub de calculadoras
@@ -623,7 +623,7 @@ export default function PJouCLTCalculator() {
 
         {/* CABEÇALHO DA PÁGINA */}
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-sm font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Folha e Trabalhista • Planejamento Tributário
           </div>
 
@@ -654,7 +654,7 @@ export default function PJouCLTCalculator() {
                 Simulação Comparativa em Tempo Real
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider">
               Atualização Instantânea
             </span>
           </div>
@@ -669,7 +669,7 @@ export default function PJouCLTCalculator() {
               >
                 Valor bruto mensal contratado
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Salário base na CLT ou honorários da nota fiscal de prestação de serviços como PJ.
               </p>
               <div className="relative">
@@ -696,7 +696,7 @@ export default function PJouCLTCalculator() {
               >
                 Dependentes para IRRF (Cenário CLT)
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Número de dependentes legais para dedução de R$ 189,59 cada no imposto de renda da
                 CLT.
               </p>
@@ -720,7 +720,7 @@ export default function PJouCLTCalculator() {
               >
                 Atividade exercida pelo profissional
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Define a classificação fiscal e o anexo aplicável no Simples Nacional.
               </p>
               <select
@@ -735,7 +735,7 @@ export default function PJouCLTCalculator() {
                   </option>
                 ))}
               </select>
-              <span className="text-[11px] text-neutral-500 mt-1 block">
+              <span className="text-sm text-neutral-600 mt-1 block leading-relaxed">
                 {ATIVIDADES_PJ.find((a) => a.id === atividadeSelecionada)?.detalhes}
               </span>
             </div>
@@ -745,13 +745,13 @@ export default function PJouCLTCalculator() {
               <label className="block text-sm font-semibold text-neutral-900 mb-1.5">
                 Regime tributário da PJ e Anexo
               </label>
-              <p className="text-xs text-neutral-500 mb-2">
+              <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                 Se o profissional tem inscrição no Simples Nacional e qual anexo é aplicado.
               </p>
 
               <div className="space-y-2">
                 <div className="flex gap-4">
-                  <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-sm font-medium cursor-pointer">
                     <input
                       type="radio"
                       name="regimePJ"
@@ -761,7 +761,7 @@ export default function PJouCLTCalculator() {
                     />
                     <span>Simples Nacional</span>
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-sm font-medium cursor-pointer">
                     <input
                       type="radio"
                       name="regimePJ"
@@ -777,7 +777,7 @@ export default function PJouCLTCalculator() {
                   <select
                     value={anexoSelecionado}
                     onChange={(e) => setAnexoSelecionado(e.target.value as AnexoSimplesType)}
-                    className="w-full h-9 px-3 text-xs bg-white border border-neutral-300 rounded-md font-sans text-neutral-900 focus:outline-none focus:ring-2 focus:ring-black"
+                    className="w-full h-9 px-3 text-sm bg-white border border-neutral-300 rounded-md font-sans text-neutral-900 focus:outline-none focus:ring-2 focus:ring-black"
                   >
                     <option value="anexoIII">
                       Anexo III (Serviços gerais ou TI com Fator R ≥ 28%)
@@ -792,7 +792,7 @@ export default function PJouCLTCalculator() {
                     <option value="anexoII">Anexo II (Indústria)</option>
                   </select>
                 ) : (
-                  <div className="text-xs text-neutral-600 bg-neutral-50 p-2 rounded border border-neutral-200">
+                  <div className="text-sm text-neutral-600 bg-neutral-50 p-2 rounded border border-neutral-200 leading-relaxed">
                     Lucro Presumido de serviços: IRPJ 15% (+10% adicional), CSLL 9%, PIS 0,65%,
                     COFINS 3% e ISS 3%.
                   </div>
@@ -802,17 +802,17 @@ export default function PJouCLTCalculator() {
 
             {/* Configurações avançadas: Regime da Contratante e Custos PJ */}
             <div className="md:col-span-2 pt-4 border-t border-neutral-200">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-3">
+              <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-3">
                 Parâmetros Complementares do Comparativo
               </span>
               <div className="grid sm:grid-cols-3 gap-4">
                 {/* Empresa contratante é Simples Nacional? */}
                 <div className="bg-neutral-50 p-3 rounded-lg border border-neutral-200">
-                  <span className="block text-xs font-semibold text-neutral-900 mb-1">
+                  <span className="block text-sm font-semibold text-neutral-900 mb-1">
                     Regime da Empresa Contratante (CLT)
                   </span>
                   <div className="space-y-1.5 pt-1">
-                    <label className="flex items-center gap-1.5 text-xs text-neutral-800 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-sm text-neutral-800 cursor-pointer">
                       <input
                         type="radio"
                         name="contratanteSimples"
@@ -822,7 +822,7 @@ export default function PJouCLTCalculator() {
                       />
                       <span>Simples Nacional (INSS patronal 0% na folha)</span>
                     </label>
-                    <label className="flex items-center gap-1.5 text-xs text-neutral-800 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-sm text-neutral-800 cursor-pointer">
                       <input
                         type="radio"
                         name="contratanteSimples"
@@ -837,14 +837,14 @@ export default function PJouCLTCalculator() {
 
                 {/* Receita bruta 12 meses da PJ */}
                 <div className="bg-neutral-50 p-3 rounded-lg border border-neutral-200">
-                  <span className="block text-xs font-semibold text-neutral-900 mb-1">
+                  <span className="block text-sm font-semibold text-neutral-900 mb-1">
                     Receita Bruta 12 Meses PJ (RBT12)
                   </span>
-                  <p className="text-[11px] text-neutral-500 mb-1.5">
+                  <p className="text-sm text-neutral-600 mb-1.5 leading-relaxed">
                     Utilizada na fórmula da alíquota efetiva da LC 123/2006.
                   </p>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-neutral-500">
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-sm font-mono text-neutral-500">
                       R$
                     </span>
                     <Input
@@ -853,21 +853,21 @@ export default function PJouCLTCalculator() {
                       value={rbt12Input}
                       onChange={handleRbt12Change}
                       placeholder="0,00"
-                      className="h-8 pl-8 text-xs font-mono border-neutral-300"
+                      className="h-8 pl-8 text-sm font-mono border-neutral-300"
                     />
                   </div>
                 </div>
 
                 {/* Custos fixos operacionais da PJ */}
                 <div className="bg-neutral-50 p-3 rounded-lg border border-neutral-200">
-                  <span className="block text-xs font-semibold text-neutral-900 mb-1">
+                  <span className="block text-sm font-semibold text-neutral-900 mb-1">
                     Custos Operacionais Mensais da PJ
                   </span>
-                  <p className="text-[11px] text-neutral-500 mb-1.5">
+                  <p className="text-sm text-neutral-600 mb-1.5 leading-relaxed">
                     Contabilidade, certificado digital, taxas bancárias.
                   </p>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-neutral-500">
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-sm font-mono text-neutral-500">
                       R$
                     </span>
                     <Input
@@ -876,7 +876,7 @@ export default function PJouCLTCalculator() {
                       value={custoOperacionalPJInput}
                       onChange={handleCustoOperacionalChange}
                       placeholder="0,00"
-                      className="h-8 pl-8 text-xs font-mono border-neutral-300"
+                      className="h-8 pl-8 text-sm font-mono border-neutral-300"
                     />
                   </div>
                 </div>
@@ -897,7 +897,7 @@ export default function PJouCLTCalculator() {
                   <h3 className="text-lg md:text-xl font-bold text-black">
                     1. Custo Total para a Empresa Contratante
                   </h3>
-                  <p className="text-xs text-neutral-600 mt-0.5">
+                  <p className="text-sm text-neutral-600 mt-0.5 leading-relaxed">
                     Comparação de desembolso mensal e anual entre a contratação celetista e a
                     contratação PJ.
                   </p>
@@ -908,24 +908,26 @@ export default function PJouCLTCalculator() {
                 {/* Cenário CLT para a Empresa */}
                 <div className="bg-white p-5 rounded-lg border border-neutral-200 shadow-sm">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       Cenário CLT (Empresa)
                     </span>
-                    <span className="text-xs font-mono font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
+                    <span className="text-sm font-sans font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
                       +{calculation.percentualEncargosCLT.toFixed(1)}% de encargos
                     </span>
                   </div>
                   <div className="text-2xl md:text-3xl font-mono font-bold text-black">
                     {formatCurrencyBRL(calculation.custoEmpresaCLTMensal)}
-                    <span className="text-xs font-sans font-normal text-neutral-500 ml-1">
+                    <span className="text-sm font-sans font-normal text-neutral-600 ml-1">
                       /mês
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-neutral-600 mt-2 pt-2 border-t border-neutral-100">
+                  <div className="text-sm font-sans text-neutral-600 mt-2 pt-2 border-t border-neutral-100">
                     Projeção anual:{' '}
-                    <strong>{formatCurrencyBRL(calculation.custoEmpresaCLTAnual)}</strong>
+                    <strong className="font-mono">
+                      {formatCurrencyBRL(calculation.custoEmpresaCLTAnual)}
+                    </strong>
                   </div>
-                  <p className="text-xs text-neutral-500 mt-1">
+                  <p className="text-sm text-neutral-600 mt-1 leading-relaxed">
                     Soma do salário base ({formatCurrencyBRL(calculation.bruto)}) com encargos
                     legais, FGTS e provisões de 13º e férias.
                   </p>
@@ -934,33 +936,35 @@ export default function PJouCLTCalculator() {
                 {/* Cenário PJ para a Empresa */}
                 <div className="bg-white p-5 rounded-lg border border-neutral-200 shadow-sm">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       Cenário PJ (Empresa)
                     </span>
-                    <span className="text-xs font-mono font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
+                    <span className="text-sm font-sans font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
                       0% de encargos patronais
                     </span>
                   </div>
                   <div className="text-2xl md:text-3xl font-mono font-bold text-black">
                     {formatCurrencyBRL(calculation.custoEmpresaPJMensal)}
-                    <span className="text-xs font-sans font-normal text-neutral-500 ml-1">
+                    <span className="text-sm font-sans font-normal text-neutral-600 ml-1">
                       /mês
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-neutral-600 mt-2 pt-2 border-t border-neutral-100">
+                  <div className="text-sm font-sans text-neutral-600 mt-2 pt-2 border-t border-neutral-100">
                     Projeção anual:{' '}
-                    <strong>{formatCurrencyBRL(calculation.custoEmpresaPJAnual)}</strong>
+                    <strong className="font-mono">
+                      {formatCurrencyBRL(calculation.custoEmpresaPJAnual)}
+                    </strong>
                   </div>
-                  <p className="text-xs text-neutral-500 mt-1">
+                  <p className="text-sm text-neutral-600 mt-1 leading-relaxed">
                     Valor nominal estrito da nota fiscal de prestação de serviços emitida
                     mensalmente pelo profissional.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white p-3 rounded-lg border border-neutral-200 text-xs text-neutral-700 flex items-center justify-between">
+              <div className="bg-white p-3 rounded-lg border border-neutral-200 text-sm text-neutral-700 flex items-center justify-between">
                 <span>Diferença de custo para a empresa:</span>
-                <span className="font-mono font-bold text-black text-sm">
+                <span className="font-sans font-bold text-black text-sm">
                   Economia de {formatCurrencyBRL(Math.abs(calculation.economiaEmpresaPJMensal))} ao
                   mês contratando PJ (
                   {formatCurrencyBRL(Math.abs(calculation.economiaEmpresaPJAnual))}/ano)
@@ -976,7 +980,7 @@ export default function PJouCLTCalculator() {
                   <h3 className="text-lg md:text-xl font-bold text-black">
                     2. Valor Líquido Recebido pelo Profissional
                   </h3>
-                  <p className="text-xs text-neutral-600 mt-0.5">
+                  <p className="text-sm text-neutral-600 mt-0.5 leading-relaxed">
                     Valor que efetivamente chega à conta bancária do profissional após retenções
                     legais e despesas operacionais.
                   </p>
@@ -987,20 +991,20 @@ export default function PJouCLTCalculator() {
                 {/* Líquido CLT */}
                 <div className="bg-neutral-50 p-5 rounded-lg border border-neutral-200">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       Líquido Mensal CLT (Holerite)
                     </span>
-                    <span className="text-xs font-mono text-neutral-600">
+                    <span className="text-sm font-sans text-neutral-600">
                       Retenções: {formatCurrencyBRL(calculation.totalDescontosEmpregadoCLT)}
                     </span>
                   </div>
                   <div className="text-2xl md:text-3xl font-mono font-bold text-neutral-900">
                     {formatCurrencyBRL(calculation.liquidoEmpregadoCLTMensal)}
-                    <span className="text-xs font-sans font-normal text-neutral-500 ml-1">
+                    <span className="text-sm font-sans font-normal text-neutral-600 ml-1">
                       /mês
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-neutral-600 mt-2 pt-2 border-t border-neutral-200">
+                  <div className="text-sm font-sans text-neutral-600 mt-2 pt-2 border-t border-neutral-200">
                     INSS: -{formatCurrencyBRL(calculation.inssEmpregadoCLT)} | IRRF: -
                     {formatCurrencyBRL(calculation.irrfEmpregadoCLT)}
                     {calculation.redutorLei15270CLT > 0 && (
@@ -1010,7 +1014,7 @@ export default function PJouCLTCalculator() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-neutral-500 mt-1">
+                  <p className="text-sm text-neutral-600 mt-1 leading-relaxed">
                     * Além do líquido mensal, o CLT tem direito anual a 13º salário, férias com 1/3
                     e depósito compulsório de 8% de FGTS (
                     {formatCurrencyBRL(calculation.fgtsMensalCLT)}/mês).
@@ -1020,10 +1024,10 @@ export default function PJouCLTCalculator() {
                 {/* Líquido PJ */}
                 <div className="bg-neutral-50 p-5 rounded-lg border border-neutral-200">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       Líquido Mensal PJ (Na Mão)
                     </span>
-                    <span className="text-xs font-mono text-neutral-600">
+                    <span className="text-sm font-sans text-neutral-600">
                       Alíq. efetiva: {(calculation.aliquotaEfetivaPJ * 100).toFixed(2)}%
                     </span>
                   </div>
@@ -1032,17 +1036,19 @@ export default function PJouCLTCalculator() {
                     <span className="bg-[#FAB319] text-black px-2 py-0.5 rounded">
                       {formatCurrencyBRL(calculation.liquidoProfissionalPJMensal)}
                     </span>
-                    <span className="text-xs font-sans font-normal text-neutral-500 ml-1">
+                    <span className="text-sm font-sans font-normal text-neutral-600 ml-1">
                       /mês
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-neutral-600 mt-2 pt-2 border-t border-neutral-200">
+                  <div className="text-sm font-sans text-neutral-600 mt-2 pt-2 border-t border-neutral-200">
                     Tributos PJ: -{formatCurrencyBRL(calculation.totalTributosPJMensal)} | Custos
                     Fixos: -{formatCurrencyBRL(calculation.custoOperacionalPJ)}
                   </div>
-                  <p className="text-xs text-neutral-500 mt-1">
+                  <p className="text-sm text-neutral-600 mt-1 leading-relaxed">
                     Projeção anual de rendimento líquido:{' '}
-                    <strong>{formatCurrencyBRL(calculation.liquidoProfissionalPJAnual)}</strong>{' '}
+                    <strong className="font-mono">
+                      {formatCurrencyBRL(calculation.liquidoProfissionalPJAnual)}
+                    </strong>{' '}
                     (sem férias remuneradas ou 13º garantidos por lei).
                   </p>
                 </div>
@@ -1057,7 +1063,7 @@ export default function PJouCLTCalculator() {
                   <h3 className="text-lg md:text-xl font-bold text-black">
                     3. Comparativo de Vantagem Financeira e Diferença
                   </h3>
-                  <p className="text-xs text-neutral-600 mt-0.5">
+                  <p className="text-sm text-neutral-600 mt-0.5 leading-relaxed">
                     Indicação objetiva do modelo financeiramente mais favorável para a empresa e
                     para o profissional.
                   </p>
@@ -1068,15 +1074,15 @@ export default function PJouCLTCalculator() {
                 {/* Vantagem para a Empresa */}
                 <div className="p-4 rounded-lg border border-neutral-200 bg-neutral-50 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-600 font-semibold">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 font-semibold">
                       Para a Empresa Contratante
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold font-mono px-2 py-0.5 rounded bg-black text-white">
+                    <span className="inline-flex items-center gap-1 text-sm font-bold font-sans px-2 py-0.5 rounded bg-black text-white">
                       <CheckCircle2 className="h-3 w-3 text-[#FAB319]" />
                       Mais vantajoso: {calculation.empresaMaisVantajoso}
                     </span>
                   </div>
-                  <p className="text-xs md:text-sm text-neutral-700 leading-relaxed">
+                  <p className="text-sm text-neutral-700 leading-relaxed">
                     A contratação em formato <strong>PJ</strong> custa{' '}
                     <strong>
                       {formatCurrencyBRL(Math.abs(calculation.economiaEmpresaPJMensal))} a menos por
@@ -1094,15 +1100,15 @@ export default function PJouCLTCalculator() {
                 {/* Vantagem para o Profissional */}
                 <div className="p-4 rounded-lg border border-neutral-200 bg-neutral-50 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-600 font-semibold">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 font-semibold">
                       Para o Profissional (Liquidez Imediata)
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold font-mono px-2 py-0.5 rounded bg-[#FAB319] text-black">
+                    <span className="inline-flex items-center gap-1 text-sm font-bold font-sans px-2 py-0.5 rounded bg-[#FAB319] text-black">
                       <CheckCircle2 className="h-3 w-3 text-black" />
                       Mais vantajoso: {calculation.profissionalMaisVantajosoMensal}
                     </span>
                   </div>
-                  <p className="text-xs md:text-sm text-neutral-700 leading-relaxed">
+                  <p className="text-sm text-neutral-700 leading-relaxed">
                     No formato <strong>PJ</strong>, o profissional recebe{' '}
                     <strong>
                       {formatCurrencyBRL(Math.abs(calculation.diferencaLiquidoProfissionalMensal))}{' '}
@@ -1114,7 +1120,7 @@ export default function PJouCLTCalculator() {
                 </div>
               </div>
 
-              <div className="mt-4 p-3 bg-neutral-100 rounded-lg text-xs text-neutral-700 border border-neutral-200">
+              <div className="mt-4 p-3 bg-neutral-100 rounded-lg text-sm text-neutral-700 border border-neutral-200 leading-relaxed">
                 <strong>Nota técnica sobre a equivalência anual:</strong> Para que a remuneração
                 total anual seja rigorosamente equilibrada, o valor do contrato PJ deve ser cerca de{' '}
                 <strong>30% a 40% superior</strong> ao salário nominal CLT, de modo a cobrir a
@@ -1132,12 +1138,12 @@ export default function PJouCLTCalculator() {
                 Memória de Cálculo Aberta (Passo a Passo com Tributos Aplicados)
               </h3>
             </div>
-            <p className="text-xs text-neutral-600 mb-4 leading-relaxed">
+            <p className="text-sm text-neutral-600 mb-4 leading-relaxed">
               Memória discriminada linha por linha com todos os tributos incidentes em cada modelo,
               permitindo conferência pontual linha a linha por contadores e gestores:
             </p>
 
-            <div className="space-y-4 font-mono text-xs">
+            <div className="space-y-4 font-sans text-sm text-neutral-700">
               {/* Memória Cenário CLT */}
               <div className="bg-white rounded border border-neutral-200 p-4 space-y-2.5 overflow-x-auto">
                 <span className="font-sans font-bold text-sm text-neutral-900 block pb-1 border-b border-neutral-100">
@@ -1193,7 +1199,7 @@ export default function PJouCLTCalculator() {
                 </div>
 
                 <div className="pt-2 border-t border-neutral-100 text-neutral-700 space-y-1">
-                  <p className="font-sans font-semibold text-xs text-neutral-900">
+                  <p className="font-sans font-semibold text-sm text-neutral-900">
                     Descontos na Fonte do Profissional (CLT):
                   </p>
                   <p>
@@ -1407,12 +1413,12 @@ export default function PJouCLTCalculator() {
               <div className="grid md:grid-cols-2 gap-6 my-6">
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="font-sans text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Cenário CLT
                     </span>
                     <h3 className="font-bold text-base text-black">Vantagens e Limitações</h3>
                   </div>
-                  <div className="space-y-2 text-xs md:text-sm text-neutral-700">
+                  <div className="space-y-2 text-sm text-neutral-700 leading-relaxed">
                     <p>
                       <strong className="text-black">Ganha:</strong> estabilidade contratual
                       relativa, previsibilidade de renda, férias remuneradas garantidas, 13º
@@ -1431,12 +1437,12 @@ export default function PJouCLTCalculator() {
 
                 <div className="border border-neutral-200 rounded-lg p-5 bg-white">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="font-mono text-xs bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
+                    <span className="font-sans text-sm bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded font-semibold text-neutral-800">
                       Cenário PJ
                     </span>
                     <h3 className="font-bold text-base text-black">Vantagens e Limitações</h3>
                   </div>
-                  <div className="space-y-2 text-xs md:text-sm text-neutral-700">
+                  <div className="space-y-2 text-sm text-neutral-700 leading-relaxed">
                     <p>
                       <strong className="text-black">Ganha:</strong> remuneração líquida
                       significativamente maior na mão mês a mês; tributação corporativa reduzida (a
@@ -1545,7 +1551,7 @@ export default function PJouCLTCalculator() {
                   clássica e estrutural. São elementos frequentemente considerados determinantes
                   para a descaracterização da PJ e reconhecimento de vínculo celetista:
                 </p>
-                <ul className="list-disc pl-5 space-y-1 text-xs md:text-sm text-neutral-700">
+                <ul className="list-disc pl-5 space-y-1 text-sm text-neutral-700">
                   <li>
                     Imposição de cumprimento estrito de jornada, com controle de ponto ou horários
                     fixos de conexão e atendimento;
@@ -1597,7 +1603,7 @@ export default function PJouCLTCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
                   {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}
                 </span>
               </div>
@@ -1605,7 +1611,7 @@ export default function PJouCLTCalculator() {
                 As regras aritméticas, parâmetros tributários e encargos patronais aplicados nesta
                 ferramenta observam com rigor os seguintes diplomas legais vigentes:
               </p>
-              <ul className="list-disc pl-5 mt-2 space-y-1.5 text-xs md:text-sm text-neutral-700">
+              <ul className="list-disc pl-5 mt-2 space-y-1.5 text-sm text-neutral-700">
                 <li>
                   <strong>Portaria Interministerial MPS/MF nº 13/2026:</strong> nova tabela
                   progressiva de contribuição dos segurados empregados (faixas até R$ 1.621,00; R$
@@ -1692,7 +1698,7 @@ export default function PJouCLTCalculator() {
         {/* 7. CINCO PERGUNTAS FREQUENTES COM RESPOSTAS CURTAS NO HTML ESTÁTICO */}
         <section aria-labelledby="faq-pj-clt-title" className="mb-14">
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-2">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-sm font-sans uppercase tracking-wider text-neutral-800 mb-2">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Dúvidas Técnicas Frequentes
             </div>
@@ -1731,7 +1737,7 @@ export default function PJouCLTCalculator() {
             - Fator R (/calculadoras/fator-r) */}
         <section aria-labelledby="calculadoras-relacionadas-title" className="mb-14">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2
@@ -1749,18 +1755,18 @@ export default function PJouCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Custo de Funcionário CLT
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Cálculo detalhado do custo real de contratação CLT para a empresa: encargos
                   patronais, FGTS e provisões.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1772,18 +1778,18 @@ export default function PJouCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Pró-labore ou Dividendos
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Avaliação de incidência de INSS, IRPF e distribuição isenta de lucros apurados
                   pelos sócios.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1795,18 +1801,18 @@ export default function PJouCLTCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Regime Tributário
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
                   Fator R
                 </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Cálculo da relação entre folha de salários e receita bruta para enquadramento no
                   Anexo III ou Anexo V.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-xs font-medium text-black">
+              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center text-sm font-medium text-black">
                 Acessar simulador{' '}
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
@@ -1820,7 +1826,7 @@ export default function PJouCLTCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300 font-sans">
               PERES PERES Consultoria e Contabilidade
             </div>
 
