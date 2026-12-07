@@ -1794,7 +1794,8 @@ export default function SimplesNacionalHibridoCalculator() {
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Normas citadas:</span> Lei
-              Complementar nº 123/2006 (art. 18 e seguintes) e Resolução CGSN nº 140/2018.
+              Complementar nº 123/2006 (art. 18 e seguintes), Resolução CGSN nº 140/2018 e Lei
+              Complementar nº 116/2003 (alíquotas de ISS).
             </li>
           </ul>
 

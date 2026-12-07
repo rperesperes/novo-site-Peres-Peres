@@ -1521,7 +1521,7 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
           </section>
         </article>
 
-        {/* 8. BLOCO DE VIGÊNCIA VISÍVEL COM A BASE LEGAL COMPLETA */}
+        {/* 8. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
         <section
           aria-labelledby="vigencia-title"
           className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
@@ -1531,13 +1531,12 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Fundamentação Legal Completa
+                  Base Legal Aplicada
                 </h3>
               </div>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 As fórmulas de cálculo, coeficientes analíticos e tabelas progressivas aplicadas
-                nesta ferramenta fundamentam-se estritamente nos seguintes dispositivos legais
-                vigentes:
+                nesta ferramenta fundamentam-se nos seguintes dispositivos legais:
               </p>
               <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-neutral-700">
                 <li>

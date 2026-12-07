@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ArrowLeft, BookOpen, Clock } from 'lucide-react'
+import { ChevronRight, ArrowLeft, BookOpen, Scale } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -225,6 +225,51 @@ export default function ProLaboreDividendosCalculator() {
             </div>
           </CardContent>
         </Card>
+
+        {/* BLOCO "COMO CALCULAMOS" (padrão do modelo aprovado na Juros de Financiamento):
+            parâmetros usados, data da última conferência e normas citadas,
+            em um só lugar, no pé da página e antes do rodapé do site. */}
+        <section
+          aria-labelledby="como-calculamos-prolabore-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="max-w-3xl mx-auto">
+            <div className="flex items-start gap-3 mb-4">
+              <div className="p-2 bg-neutral-900 rounded shrink-0">
+                <BookOpen className="h-5 w-5 text-[#FAB319]" aria-hidden="true" />
+              </div>
+              <h2
+                id="como-calculamos-prolabore-title"
+                className="text-2xl font-bold text-black leading-tight"
+              >
+                Como calculamos
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm md:text-base text-neutral-700 leading-relaxed list-disc pl-5">
+              <li>
+                <span className="font-semibold text-neutral-900">Parâmetros usados:</span> tabela
+                progressiva do INSS com teto, tabela progressiva do IRRF com dedução por dependente
+                e desconto simplificado, redutor da Lei nº 15.270/2025, salário mínimo de referência
+                de {formatBRL(SALARIO_MINIMO_2026)} e limite mensal isento de lucros de{' '}
+                {formatBRL(LIMITE_LUCROS_ISENTOS_MENSAL)} por empresa pagadora, com retenção na
+                fonte de 10% sobre o excedente.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Última conferência:</span> os
+                parâmetros seguem a legislação vigente na data da consulta.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Normas citadas:</span> Lei nº
+                8.212/1991, art. 10 da Lei nº 9.249/1995 e Lei nº 15.270/2025, com efeitos a partir
+                de 1º/1/2026.
+              </li>
+            </ul>
+            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
+              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
+              por um profissional habilitado.
+            </p>
+          </div>
+        </section>
 
         <div className="bg-neutral-950 text-white rounded-xl p-8 text-center space-y-4">
           <h2 className="text-xl md:text-2xl font-bold text-white">

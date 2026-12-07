@@ -12,7 +12,6 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   Info,
-  Clock,
   RotateCcw,
   Edit3,
   Percent,
@@ -557,36 +556,17 @@ export default function JurosDeMoraDeTributosCalculator() {
                   <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                     Vigência Normativa e Base Legal Aplicada
                   </span>
-                  <span className="text-xs font-sans bg-white border border-neutral-200 text-neutral-800 px-2 py-0.5 rounded shadow-sm font-medium">
-                    {SELIC_SERIE_VIGENCIA.rotuloConferencia}
-                  </span>
-                  <span className="text-xs font-sans bg-neutral-100 border border-neutral-200 text-neutral-700 px-2 py-0.5 rounded font-medium">
-                    {SELIC_SERIE_VIGENCIA.rotuloConsolidacao}
-                  </span>
                 </div>
                 <p className="text-sm font-medium text-neutral-900 mt-0.5">
                   Art. 61 da Lei nº 9.430/1996 • Art. 13 da Lei nº 9.065/1995 • Art. 84 da Lei nº
                   8.981/1995
                 </p>
                 <p className="text-xs text-neutral-700 mt-1 leading-relaxed">
-                  {SELIC_SERIE_VIGENCIA.rotuloConferencia}.{' '}
                   <strong>{SELIC_SERIE_VIGENCIA.rotuloSerieConsolidada}</strong> (
                   {SELIC_SERIE_VIGENCIA.taxaMaisRecente.toFixed(2).replace('.', ',')}% a.m.),{' '}
                   {SELIC_SERIE_VIGENCIA.explicacaoFechamentoMes}. Dados oficiais Banco Central do
                   Brasil (Série SGS 4390) e Receita Federal do Brasil (Sicalc).
                 </p>
-              </div>
-            </div>
-
-            <div className="sm:text-right shrink-0">
-              <div className="flex sm:flex-col items-start sm:items-end gap-1.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-sans bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm font-medium">
-                  <Clock className="h-3.5 w-3.5 text-neutral-500" />
-                  {SELIC_SERIE_VIGENCIA.rotuloConsolidacao}
-                </span>
-                <span className="text-sm font-sans text-neutral-600">
-                  {SELIC_SERIE_VIGENCIA.rotuloConferencia}
-                </span>
               </div>
             </div>
           </div>
@@ -1342,6 +1322,49 @@ export default function JurosDeMoraDeTributosCalculator() {
                 .
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* BLOCO "COMO CALCULAMOS" (padrão do modelo aprovado na Juros de Financiamento):
+            parâmetros usados, data da última conferência e normas citadas,
+            em um só lugar, no pé da página e antes do rodapé do site. */}
+        <section
+          aria-labelledby="como-calculamos-juros-mora-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="max-w-3xl mx-auto">
+            <div className="flex items-start gap-3 mb-4">
+              <div className="p-2 bg-neutral-900 rounded shrink-0">
+                <Scale className="h-5 w-5 text-[#FAB319]" />
+              </div>
+              <h2
+                id="como-calculamos-juros-mora-title"
+                className="text-2xl font-bold text-black leading-tight"
+              >
+                Como calculamos
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm md:text-base text-neutral-700 leading-relaxed list-disc pl-5">
+              <li>
+                <span className="font-semibold text-neutral-900">Parâmetros usados:</span> série
+                histórica oficial mensal da taxa Selic (Série SGS 4390 do Banco Central e Sicalc da
+                Receita Federal), acumulada entre o mês seguinte ao do vencimento e o mês anterior
+                ao do pagamento, e multa de mora de 0,33% por dia de atraso, limitada a 20%,
+                calculada sobre o valor principal original.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
+                {SELIC_SERIE_VIGENCIA.rotuloConferencia}.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Normas citadas:</span> art. 61 da
+                Lei nº 9.430/1996, art. 13 da Lei nº 9.065/1995 e art. 84 da Lei nº 8.981/1995.
+              </li>
+            </ul>
+            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
+              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
+              por um profissional habilitado.
+            </p>
           </div>
         </section>
 

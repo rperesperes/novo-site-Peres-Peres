@@ -1567,7 +1567,7 @@ export default function CustoDeFuncionarioCLTCalculator() {
           </section>
         </article>
 
-        {/* 5. BLOCO DE VIGÊNCIA (visível citando a base legal exigida) */}
+        {/* 5. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
         <section
           aria-labelledby="vigencia-title"
           className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
@@ -1577,11 +1577,8 @@ export default function CustoDeFuncionarioCLTCalculator() {
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Base Legal Aplicada
+                  Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 tracking-wider uppercase">
-                  {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}
-                </span>
               </div>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 As regras de cálculo, alíquotas patronais e tabelas aplicadas nesta calculadora
@@ -1784,6 +1781,53 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
+          </div>
+        </section>
+
+        {/* BLOCO "COMO CALCULAMOS" (padrão do modelo aprovado na Juros de Financiamento):
+            parâmetros usados, data da última conferência e normas citadas,
+            em um só lugar, no pé da página e antes do rodapé do site. */}
+        <section
+          aria-labelledby="como-calculamos-custo-clt-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="max-w-3xl mx-auto">
+            <div className="flex items-start gap-3 mb-4">
+              <div className="p-2 bg-neutral-900 rounded shrink-0">
+                <Scale className="h-5 w-5 text-[#FAB319]" />
+              </div>
+              <h2
+                id="como-calculamos-custo-clt-title"
+                className="text-2xl font-bold text-black leading-tight"
+              >
+                Como calculamos
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm md:text-base text-neutral-700 leading-relaxed list-disc pl-5">
+              <li>
+                <span className="font-semibold text-neutral-900">Parâmetros usados:</span> faixas da
+                tabela progressiva do INSS e salário mínimo nacional da Portaria Interministerial
+                MPS/MF nº 13/2026, alíquota patronal de 20% (20% sobre o salário, com opção da
+                calculadora pelo rateio de 20% nas empresas em geral ou pela não incidência na
+                unificação da CPP no DAS do Simples Nacional), FGTS de 8% com indenização de 40% na
+                rescisão, férias acrescidas de 1/3 constitucional, 13º salário, tabela progressiva
+                do IRRF e redutor da Lei nº 15.270/2025.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
+                {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Normas citadas:</span> Portaria
+                Interministerial MPS/MF nº 13/2026, Lei nº 15.270/2025, Lei nº 8.212/1991, Lei nº
+                8.036/1990, Lei Complementar nº 123/2006, Decreto-Lei nº 5.452/1943 (CLT) e Lei nº
+                4.090/1962.
+              </li>
+            </ul>
+            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
+              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
+              por um profissional habilitado.
+            </p>
           </div>
         </section>
 

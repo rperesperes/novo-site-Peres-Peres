@@ -1591,7 +1591,7 @@ export default function PJouCLTCalculator() {
           </section>
         </article>
 
-        {/* 5. BLOCO DE VIGÊNCIA VISÍVEL CITANDO A BASE LEGAL EXIGIDA */}
+        {/* 5. BLOCO DE BASE LEGAL CITADA (vigência/conferência aparecem só no bloco Como calculamos) */}
         <section
           aria-labelledby="vigencia-title"
           className="border border-neutral-200 bg-white rounded-xl p-6 mb-8 shadow-sm"
@@ -1601,11 +1601,8 @@ export default function PJouCLTCalculator() {
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
-                  Vigência Normativa e Base Legal Aplicada
+                  Base Legal Aplicada
                 </h3>
-                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
-                  {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}
-                </span>
               </div>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 As regras aritméticas, parâmetros tributários e encargos patronais aplicados nesta
@@ -1817,6 +1814,52 @@ export default function PJouCLTCalculator() {
                 <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
+          </div>
+        </section>
+
+        {/* BLOCO "COMO CALCULAMOS" (padrão do modelo aprovado na Juros de Financiamento):
+            parâmetros usados, data da última conferência e normas citadas,
+            em um só lugar, no pé da página e antes do rodapé do site. */}
+        <section
+          aria-labelledby="como-calculamos-pj-clt-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="max-w-3xl mx-auto">
+            <div className="flex items-start gap-3 mb-4">
+              <div className="p-2 bg-neutral-900 rounded shrink-0">
+                <Scale className="h-5 w-5 text-[#FAB319]" />
+              </div>
+              <h2
+                id="como-calculamos-pj-clt-title"
+                className="text-2xl font-bold text-black leading-tight"
+              >
+                Como calculamos
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm md:text-base text-neutral-700 leading-relaxed list-disc pl-5">
+              <li>
+                <span className="font-semibold text-neutral-900">Parâmetros usados:</span> tabela
+                progressiva do INSS (Portaria Interministerial MPS/MF nº 13/2026), tabela do IRRF
+                com redutor da Lei nº 15.270/2025, INSS patronal de 20%, FGTS de 8% com indenização
+                de 40% na dispensa, 13º salário, férias acrescidas de 1/3 e multa de 50% sobre o
+                FGTS do aviso prévio proporcional (Lei nº 12.506/2011), além das faixas dos Anexos
+                do Simples Nacional para a comparação PJ.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
+                {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Normas citadas:</span> Portaria
+                Interministerial MPS/MF nº 13/2026, Lei nº 15.270/2025, Lei nº 8.212/1991, Lei nº
+                8.036/1990, Lei Complementar nº 123/2006, Decreto-Lei nº 5.452/1943 (CLT), Lei nº
+                13.429/2017 e Lei nº 12.506/2011.
+              </li>
+            </ul>
+            <p className="text-sm md:text-base text-neutral-700 leading-relaxed mt-4">
+              O resultado apresentado é uma estimativa e não substitui a análise do caso concreto
+              por um profissional habilitado.
+            </p>
           </div>
         </section>
 

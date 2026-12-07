@@ -1631,7 +1631,7 @@ export default function JurosDeFinanciamentoCalculator() {
         </section>
 
         {/* BLOCO "COMO CALCULAMOS" (MODELO PARA AS DEMAIS CALCULADORAS):
-            parâmetros usados, data da última conferência e resoluções citadas,
+            parâmetros usados, data da última conferência e normas citadas,
             em um só lugar, no pé da página e antes do rodapé do site. */}
         <section
           aria-labelledby="como-calculamos-financiamento-title"
@@ -1660,7 +1660,7 @@ export default function JurosDeFinanciamentoCalculator() {
               conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Resoluções citadas:</span> Resolução
+              <span className="font-semibold text-neutral-900">Normas citadas:</span> Resolução
               Bacen nº 3.517/2007, atualizada pela Resolução nº 4.881/2020.
             </li>
           </ul>
