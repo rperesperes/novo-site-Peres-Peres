@@ -488,7 +488,7 @@ export default function IRPFeRestituicaoCalculator() {
         </div>
 
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-700 text-sm font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Finanças e Tributos • Pessoa Física
           </div>
 
@@ -520,7 +520,7 @@ export default function IRPFeRestituicaoCalculator() {
               </h2>
             </div>
             {/* Bloco de vigência destacado no cabeçalho da calculadora */}
-            <span className="text-xs font-mono bg-neutral-100 border border-neutral-300 text-neutral-800 px-2.5 py-1 rounded uppercase tracking-wider font-semibold">
+            <span className="text-xs font-sans bg-neutral-100 border border-neutral-300 text-neutral-800 px-2.5 py-1 rounded uppercase tracking-wider font-semibold">
               ano-calendário 2025 / exercício 2026
             </span>
           </div>
@@ -536,7 +536,7 @@ export default function IRPFeRestituicaoCalculator() {
                 >
                   Rendimentos tributáveis do ano
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                   Total bruto anual de salários, pró-labore, aposentadorias ou aluguéis recebidos.
                 </p>
                 <div className="relative">
@@ -562,7 +562,7 @@ export default function IRPFeRestituicaoCalculator() {
                 >
                   Total de imposto já retido na fonte no ano (IRRF)
                 </label>
-                <p className="text-xs text-neutral-500 mb-2">
+                <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                   Soma do IR retido nos contracheques (informe de rendimentos) ou recolhido via
                   Carnê-Leão.
                 </p>
@@ -594,7 +594,7 @@ export default function IRPFeRestituicaoCalculator() {
                     <Users className="h-4 w-4 text-neutral-700" />
                     Número de dependentes legais
                   </label>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-sm text-neutral-600 leading-relaxed">
                     Dedução anual fixa de <strong>R$ 2.275,08</strong> por dependente (filhos até 21
                     ou 24 anos universitários, cônjuge, pais).
                   </p>
@@ -609,7 +609,7 @@ export default function IRPFeRestituicaoCalculator() {
                     onChange={handleDependentesChange}
                     className="w-24 text-center font-mono font-bold text-base border-neutral-300 focus-visible:ring-black bg-white"
                   />
-                  <span className="text-xs font-mono text-neutral-600">
+                  <span className="text-sm font-mono text-neutral-600">
                     = {formatCurrencyBRL(calculation.deducaoDependentesTotal)} abatidos
                   </span>
                 </div>
@@ -636,11 +636,11 @@ export default function IRPFeRestituicaoCalculator() {
                       <HeartPulse className="h-3.5 w-3.5 text-neutral-700" />
                       Despesas médicas (Saúde)
                     </label>
-                    <span className="text-[10px] font-mono bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded border border-neutral-200">
+                    <span className="text-sm font-sans bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded border border-neutral-200">
                       Sem limite
                     </span>
                   </div>
-                  <p className="text-[11px] text-neutral-500 mb-2 leading-snug">
+                  <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                     Consultas, exames, internações, dentistas e planos de saúde.
                   </p>
                   <div className="relative">
@@ -669,11 +669,11 @@ export default function IRPFeRestituicaoCalculator() {
                       <GraduationCap className="h-3.5 w-3.5 text-neutral-700" />
                       Despesas com educação
                     </label>
-                    <span className="text-[10px] font-mono bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded border border-neutral-200">
+                    <span className="text-xs font-mono bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
                       Teto: R$ 3.561,50/pessoa
                     </span>
                   </div>
-                  <p className="text-[11px] text-neutral-500 mb-2 leading-snug">
+                  <p className="text-sm text-neutral-600 mb-2 leading-relaxed">
                     Mensalidades de ensino infantil, fundamental, médio e superior.
                   </p>
                   <div className="relative">
@@ -691,7 +691,7 @@ export default function IRPFeRestituicaoCalculator() {
                     />
                   </div>
                   {calculation.educacaoGlosa > 0 && (
-                    <p className="text-[11px] text-amber-800 font-mono mt-1.5 bg-amber-50 p-1.5 rounded border border-amber-200">
+                    <p className="text-sm text-amber-800 font-sans mt-1.5 bg-amber-50 p-1.5 rounded border border-amber-200">
                       Teto atingido: limitado a{' '}
                       {formatCurrencyBRL(calculation.tetoEducacaoCalculado)} (
                       {formatCurrencyBRL(calculation.educacaoGlosa)} excedente).
@@ -709,12 +709,12 @@ export default function IRPFeRestituicaoCalculator() {
                       <PiggyBank className="h-3.5 w-3.5 text-neutral-700" />
                       Previdência
                     </label>
-                    <span className="text-[10px] font-mono bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded border border-neutral-200">
+                    <span className="text-xs font-mono bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200">
                       {tipoPrevidencia === 'oficial' ? 'INSS sem limite' : 'PGBL até 12%'}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 mb-2">
-                    <label className="text-[11px] text-neutral-600 flex items-center gap-1 cursor-pointer">
+                    <label className="text-sm text-neutral-700 flex items-center gap-1 cursor-pointer">
                       <input
                         type="radio"
                         name="tipoPrevidencia"
@@ -724,7 +724,7 @@ export default function IRPFeRestituicaoCalculator() {
                       />
                       Oficial (INSS)
                     </label>
-                    <label className="text-[11px] text-neutral-600 flex items-center gap-1 cursor-pointer">
+                    <label className="text-sm text-neutral-700 flex items-center gap-1 cursor-pointer">
                       <input
                         type="radio"
                         name="tipoPrevidencia"
@@ -750,7 +750,7 @@ export default function IRPFeRestituicaoCalculator() {
                     />
                   </div>
                   {tipoPrevidencia === 'privada' && calculation.previdenciaGlosa > 0 && (
-                    <p className="text-[11px] text-amber-800 font-mono mt-1.5 bg-amber-50 p-1.5 rounded border border-amber-200">
+                    <p className="text-sm text-amber-800 font-sans mt-1.5 bg-amber-50 p-1.5 rounded border border-amber-200">
                       Teto PGBL (12%): limitado a{' '}
                       {formatCurrencyBRL(calculation.tetoPrevidenciaPrivada)} (
                       {formatCurrencyBRL(calculation.previdenciaGlosa)} excedente).
@@ -763,7 +763,7 @@ export default function IRPFeRestituicaoCalculator() {
 
           {/* 3. RESULTADO EM TEMPO REAL */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-6 md:p-8 mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-3">
+            <span className="text-xs font-sans uppercase tracking-wider text-neutral-600 block mb-3">
               Resultado em Tempo Real • Apuração Anual
             </span>
 
@@ -771,7 +771,7 @@ export default function IRPFeRestituicaoCalculator() {
             <div className="p-6 rounded-xl border mb-6 bg-white shadow-sm border-neutral-300">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono uppercase text-neutral-600 block mb-1">
+                  <span className="text-xs font-sans uppercase text-neutral-700 block mb-1">
                     Situação da Declaração de Ajuste Anual
                   </span>
                   <div className="flex items-center gap-3">
@@ -808,7 +808,7 @@ export default function IRPFeRestituicaoCalculator() {
                 </div>
 
                 <div className="sm:text-right">
-                  <span className="text-xs font-mono text-neutral-500 uppercase block mb-1">
+                  <span className="text-xs font-sans text-neutral-700 uppercase block mb-1">
                     {calculation.statusResultado === 'restituicao'
                       ? 'Valor a ser restituído pela RFB'
                       : calculation.statusResultado === 'pagar'
@@ -822,7 +822,7 @@ export default function IRPFeRestituicaoCalculator() {
                         ? formatCurrencyBRL(calculation.valorImpostoAPagar)
                         : formatCurrencyBRL(0)}
                   </div>
-                  <span className="text-xs text-neutral-500 mt-1 block">
+                  <span className="text-sm text-neutral-600 mt-1 block">
                     Retenção informada: {formatCurrencyBRL(calculation.irrfRetido)}
                   </span>
                 </div>
@@ -837,7 +837,7 @@ export default function IRPFeRestituicaoCalculator() {
                 <div className="text-xl md:text-2xl font-mono font-bold text-black">
                   {formatCurrencyBRL(calculation.baseCalculoCompleto)}
                 </div>
-                <span className="text-[11px] text-neutral-500 mt-1 block">
+                <span className="text-sm text-neutral-600 mt-1 block">
                   Rendimentos ({formatCurrencyBRL(rendimentos)}) − Deduções (
                   {formatCurrencyBRL(calculation.totalDeducoesCompleto)})
                 </span>
@@ -849,7 +849,7 @@ export default function IRPFeRestituicaoCalculator() {
                 <div className="text-xl md:text-2xl font-mono font-bold text-black">
                   {formatCurrencyBRL(calculation.impostoDevidoCompleto)}
                 </div>
-                <span className="text-[11px] text-neutral-500 mt-1 block">
+                <span className="text-sm text-neutral-600 mt-1 block">
                   Faixa máxima: {calculation.resultadoCompleto.faixaAplicada.nome} (
                   {(calculation.resultadoCompleto.faixaAplicada.aliquota * 100).toFixed(1)}%)
                 </span>
@@ -861,7 +861,7 @@ export default function IRPFeRestituicaoCalculator() {
                 <div className="text-xl md:text-2xl font-mono font-bold text-black">
                   {calculation.aliquotaEfetiva.toFixed(2)}%
                 </div>
-                <span className="text-[11px] text-neutral-500 mt-1 block">
+                <span className="text-sm text-neutral-600 mt-1 block">
                   Imposto devido sobre a renda total bruta anual
                 </span>
               </div>
@@ -874,7 +874,7 @@ export default function IRPFeRestituicaoCalculator() {
                     ? `−${formatCurrencyBRL(calculation.reducaoTotalDependentes)}`
                     : 'R$ 0,00'}
                 </div>
-                <span className="text-[11px] text-neutral-500 mt-1 block">
+                <span className="text-sm text-neutral-600 mt-1 block">
                   {calculation.dependentes > 0
                     ? `Economia de ${formatCurrencyBRL(calculation.reducaoPorDependente)} por cada dependente`
                     : 'Nenhum dependente informado'}
@@ -900,7 +900,7 @@ export default function IRPFeRestituicaoCalculator() {
                     : `O desconto simplificado padrão de 20% (${formatCurrencyBRL(calculation.descontoSimplificado)}) é superior às suas deduções legais (${formatCurrencyBRL(calculation.totalDeducoesCompleto)}), gerando economia de ${formatCurrencyBRL(calculation.economiaModeloVantajoso)}.`}
                 </p>
               </div>
-              <div className="shrink-0 bg-neutral-100 p-2.5 rounded border border-neutral-200 text-center font-mono text-xs">
+              <div className="shrink-0 bg-neutral-100 p-2.5 rounded border border-neutral-200 text-center font-mono text-sm">
                 <div>
                   Imposto no Simplificado:{' '}
                   {formatCurrencyBRL(calculation.impostoDevidoSimplificado)}
@@ -1039,7 +1039,7 @@ export default function IRPFeRestituicaoCalculator() {
                 </table>
               </div>
 
-              <div className="text-[11px] text-neutral-500 pt-1 font-sans">
+              <div className="text-sm text-neutral-600 pt-1 font-sans leading-relaxed">
                 * Também pode ser auditado pela fórmula abreviada da RFB:{' '}
                 <span className="font-mono">
                   Base ({formatCurrencyBRL(calculation.baseCalculoCompleto)}) × Alíquota (
@@ -1636,10 +1636,10 @@ export default function IRPFeRestituicaoCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-[11px] font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 font-semibold">
+                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 font-semibold">
                   {IRPF_ANUAL_VIGENCIA.rotuloExercicio}
                 </span>
-                <span className="text-xs font-mono bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
+                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
                   {IRPF_ANUAL_VIGENCIA.rotuloConferencia}
                 </span>
               </div>
@@ -1740,7 +1740,7 @@ export default function IRPFeRestituicaoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1763,7 +1763,7 @@ export default function IRPFeRestituicaoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Finanças e Tributos
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1786,7 +1786,7 @@ export default function IRPFeRestituicaoCalculator() {
               className="group border border-neutral-200 bg-white hover:border-neutral-400 p-5 rounded-xl transition-all duration-200 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">
+                <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider block mb-1">
                   Folha e Trabalhista
                 </span>
                 <h3 className="font-bold text-base text-black mb-2 group-hover:underline">
@@ -1811,7 +1811,7 @@ export default function IRPFeRestituicaoCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-block border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300 font-sans">
               PERES PERES Consultoria & Contabilidade
             </div>
 
@@ -1822,7 +1822,7 @@ export default function IRPFeRestituicaoCalculator() {
               Precisa de auxílio contábil para sua Declaração de IRPF?
             </h2>
 
-            <p className="text-neutral-400 text-sm md:text-base leading-relaxed">
+            <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
               Nossa equipe estrutura diagnóstico completo de documentos, simulação dos modelos
               completo e simplificado, e acompanhamento contra retenções em malha fina.
             </p>

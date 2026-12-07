@@ -528,7 +528,7 @@ export default function JurosDeMoraDeTributosCalculator() {
 
         {/* Cabeçalho */}
         <header className="mb-10 max-w-3xl">
-          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded mb-4">
+          <div className="inline-block border border-neutral-300 bg-neutral-100 text-neutral-800 text-xs font-sans uppercase tracking-wider px-3 py-1 rounded mb-4">
             Finanças e Tributos • Débitos Tributários
           </div>
 
@@ -554,13 +554,13 @@ export default function JurosDeMoraDeTributosCalculator() {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                  <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                     Vigência Normativa e Base Legal Aplicada
                   </span>
-                  <span className="text-xs font-mono bg-white border border-neutral-200 text-neutral-800 px-2 py-0.5 rounded shadow-sm">
+                  <span className="text-xs font-sans bg-white border border-neutral-200 text-neutral-800 px-2 py-0.5 rounded shadow-sm font-medium">
                     {SELIC_SERIE_VIGENCIA.rotuloConferencia}
                   </span>
-                  <span className="text-xs font-mono bg-neutral-100 border border-neutral-200 text-neutral-700 px-2 py-0.5 rounded">
+                  <span className="text-xs font-sans bg-neutral-100 border border-neutral-200 text-neutral-700 px-2 py-0.5 rounded font-medium">
                     {SELIC_SERIE_VIGENCIA.rotuloConsolidacao}
                   </span>
                 </div>
@@ -580,11 +580,11 @@ export default function JurosDeMoraDeTributosCalculator() {
 
             <div className="sm:text-right shrink-0">
               <div className="flex sm:flex-col items-start sm:items-end gap-1.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm">
+                <span className="inline-flex items-center gap-1.5 text-xs font-sans bg-white border border-neutral-200 px-3 py-1.5 rounded-md text-neutral-700 shadow-sm font-medium">
                   <Clock className="h-3.5 w-3.5 text-neutral-500" />
                   {SELIC_SERIE_VIGENCIA.rotuloConsolidacao}
                 </span>
-                <span className="text-[11px] font-mono text-neutral-500">
+                <span className="text-sm font-sans text-neutral-600">
                   {SELIC_SERIE_VIGENCIA.rotuloConferencia}
                 </span>
               </div>
@@ -607,7 +607,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                 Parâmetros do Débito Fiscal
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            <span className="text-sm font-sans text-neutral-700 uppercase tracking-wider">
               Cálculo em Tempo Real
             </span>
           </div>
@@ -722,10 +722,10 @@ export default function JurosDeMoraDeTributosCalculator() {
           {/* RESULTADO EM BLOCOS SEPARADOS, EM TEMPO REAL (4 ITENS EXATOS) */}
           <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-6 md:p-8 mb-8">
             <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+              <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                 Resultado da Apuração Moratória
               </span>
-              <span className="text-xs font-mono bg-neutral-200 px-2 py-0.5 rounded text-neutral-800">
+              <span className="text-xs font-sans bg-neutral-200 px-2 py-0.5 rounded text-neutral-800 font-medium">
                 Base Lei 9.430/1996
               </span>
             </div>
@@ -734,7 +734,7 @@ export default function JurosDeMoraDeTributosCalculator() {
               {/* 1. Dias de atraso */}
               <div className="bg-white p-5 rounded-lg border border-neutral-200 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+                  <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-1">
                     1. Dias de atraso
                   </span>
                   <div className="text-3xl font-mono font-bold text-black">
@@ -744,7 +744,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                     </span>
                   </div>
                 </div>
-                <div className="pt-3 mt-3 border-t border-neutral-100 text-[11px] text-neutral-500 leading-tight">
+                <div className="pt-3 mt-3 border-t border-neutral-100 text-sm text-neutral-600 leading-relaxed">
                   Intervalo entre {formatDateBR(dataVencimento)} e {formatDateBR(dataPagamento)}.
                 </div>
               </div>
@@ -753,10 +753,10 @@ export default function JurosDeMoraDeTributosCalculator() {
               <div className="bg-white p-5 rounded-lg border border-neutral-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       2. Multa de mora
                     </span>
-                    <span className="text-[11px] font-mono bg-neutral-100 px-1.5 py-0.5 rounded border border-neutral-200 text-neutral-700">
+                    <span className="text-xs font-mono bg-neutral-100 px-1.5 py-0.5 rounded border border-neutral-200 text-neutral-800">
                       {calculation.multaPercent.toFixed(2)}%
                     </span>
                   </div>
@@ -764,7 +764,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                     {formatCurrencyBRL(calculation.valorMulta)}
                   </div>
                 </div>
-                <div className="pt-3 mt-3 border-t border-neutral-100 text-[11px] text-neutral-500 leading-tight">
+                <div className="pt-3 mt-3 border-t border-neutral-100 text-sm text-neutral-600 leading-relaxed">
                   {calculation.diasAtraso >= 61 ? (
                     <span className="text-amber-800 font-medium">
                       Travada no limite legal de 20% (atingido aos 61 dias).
@@ -779,10 +779,10 @@ export default function JurosDeMoraDeTributosCalculator() {
               <div className="bg-white p-5 rounded-lg border border-neutral-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-700">
                       3. Juros de mora (Selic)
                     </span>
-                    <span className="text-[11px] font-mono bg-neutral-100 px-1.5 py-0.5 rounded border border-neutral-200 text-neutral-700">
+                    <span className="text-xs font-mono bg-neutral-100 px-1.5 py-0.5 rounded border border-neutral-200 text-neutral-800">
                       {calculation.selicPercent.toFixed(2)}%
                     </span>
                   </div>
@@ -790,7 +790,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                     {formatCurrencyBRL(calculation.valorJuros)}
                   </div>
                 </div>
-                <div className="pt-3 mt-3 border-t border-neutral-100 text-[11px] text-neutral-500 leading-tight">
+                <div className="pt-3 mt-3 border-t border-neutral-100 text-sm text-neutral-600 leading-relaxed">
                   {calculation.mesesSelicAplicados.length}{' '}
                   {calculation.mesesSelicAplicados.length === 1 ? 'mês apurado' : 'meses apurados'}{' '}
                   pela série BCB.
@@ -801,10 +801,10 @@ export default function JurosDeMoraDeTributosCalculator() {
               <div className="bg-white p-5 rounded-lg border-2 border-[#FAB319] flex flex-col justify-between shadow-sm">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-800 font-semibold">
+                    <span className="text-sm font-sans uppercase tracking-wider text-neutral-800 font-semibold">
                       4. Total atualizado
                     </span>
-                    <span className="text-[10px] bg-[#FAB319] text-black font-semibold px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-sans bg-[#FAB319] text-black font-semibold px-1.5 py-0.5 rounded">
                       DARF Final
                     </span>
                   </div>
@@ -813,7 +813,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                     {formatCurrencyBRL(calculation.totalAtualizado)}
                   </div>
                 </div>
-                <div className="pt-3 mt-3 border-t border-neutral-100 text-[11px] text-neutral-600 leading-tight font-mono">
+                <div className="pt-3 mt-3 border-t border-neutral-100 text-sm text-neutral-600 leading-relaxed font-sans">
                   Principal + Multa + Juros
                 </div>
               </div>
@@ -891,7 +891,7 @@ export default function JurosDeMoraDeTributosCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-neutral-200 text-neutral-500 font-mono text-xs uppercase tracking-wider bg-neutral-50">
+                    <tr className="border-b border-neutral-200 text-neutral-700 font-sans text-xs uppercase tracking-wider bg-neutral-50">
                       <th className="py-2.5 px-3">Competência</th>
                       <th className="py-2.5 px-3">Taxa Oficial BCB (% a.m.)</th>
                       <th className="py-2.5 px-3">Taxa Aplicada (% a.m.)</th>
@@ -931,13 +931,11 @@ export default function JurosDeMoraDeTributosCalculator() {
                           </td>
                           <td className="py-2 px-3 text-center">
                             {m.isEdited ? (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-sans text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded">
+                              <span className="inline-flex items-center gap-1 text-xs font-sans text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded">
                                 <Edit3 className="h-3 w-3" /> Editado
                               </span>
                             ) : (
-                              <span className="text-[11px] font-sans text-neutral-500">
-                                Oficial
-                              </span>
+                              <span className="text-xs font-sans text-neutral-600">Oficial</span>
                             )}
                           </td>
                         </tr>
@@ -956,7 +954,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                       <td className="py-3 px-3 text-black text-sm">
                         {formatCurrencyBRL(calculation.valorJuros)}
                       </td>
-                      <td className="py-3 px-3 text-center font-sans text-xs text-neutral-500 font-normal">
+                      <td className="py-3 px-3 text-center font-sans text-xs text-neutral-600 font-normal">
                         Soma simples (RFB)
                       </td>
                     </tr>
@@ -975,7 +973,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                   Memória de Cálculo Aberta (Passo a Passo)
                 </h3>
               </div>
-              <span className="text-xs font-mono text-neutral-500 uppercase">
+              <span className="text-sm font-sans text-neutral-700 uppercase">
                 Conferência Aritmética
               </span>
             </div>
@@ -988,7 +986,7 @@ export default function JurosDeMoraDeTributosCalculator() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left border-collapse font-mono">
                 <thead>
-                  <tr className="border-b border-neutral-200 text-neutral-500 text-xs uppercase bg-neutral-50">
+                  <tr className="border-b border-neutral-200 text-neutral-700 text-xs uppercase bg-neutral-50">
                     <th className="py-2.5 px-3">Referência Temporal</th>
                     <th className="py-2.5 px-3">Etapa e Descrição da Operação</th>
                     <th className="py-2.5 px-3">Taxa / Alíquota</th>
@@ -1039,7 +1037,7 @@ export default function JurosDeMoraDeTributosCalculator() {
         */}
         <article className="border border-neutral-200 bg-white rounded-xl p-8 md:p-12 mb-16 shadow-sm prose prose-neutral max-w-none">
           <header className="border-b border-neutral-200 pb-6 mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-2">
+            <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-2">
               Doutrina e Prática Tributária
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-black mb-3">
@@ -1215,7 +1213,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                 {/* Exemplo 1 */}
                 <div className="border border-neutral-200 rounded-lg p-4 bg-white shadow-xs">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
+                    <span className="text-xs font-sans font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
                       Exemplo Prático 01
                     </span>
                     <h4 className="font-bold text-black text-base">
@@ -1239,7 +1237,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                 {/* Exemplo 2 */}
                 <div className="border border-neutral-200 rounded-lg p-4 bg-white shadow-xs">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
+                    <span className="text-xs font-sans font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
                       Exemplo Prático 02
                     </span>
                     <h4 className="font-bold text-black text-base">
@@ -1263,7 +1261,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                 {/* Exemplo 3 */}
                 <div className="border border-neutral-200 rounded-lg p-4 bg-white shadow-xs">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
+                    <span className="text-xs font-sans font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
                       Exemplo Prático 03
                     </span>
                     <h4 className="font-bold text-black text-base">
@@ -1287,7 +1285,7 @@ export default function JurosDeMoraDeTributosCalculator() {
                 {/* Exemplo 4 */}
                 <div className="border border-neutral-200 rounded-lg p-4 bg-white shadow-xs">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
+                    <span className="text-xs font-sans font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
                       Exemplo Prático 04
                     </span>
                     <h4 className="font-bold text-black text-base">
@@ -1350,7 +1348,7 @@ export default function JurosDeMoraDeTributosCalculator() {
         {/* SEÇÃO DE PERGUNTAS FREQUENTES (FAQ COM CINCO PERGUNTAS EM HTML ESTÁTICO) */}
         <section aria-labelledby="faq-title" className="mb-16 max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider text-neutral-800 mb-3">
+            <div className="inline-flex items-center gap-2 border border-neutral-300 bg-neutral-100 px-3 py-1 rounded text-xs font-sans uppercase tracking-wider text-neutral-800 mb-3">
               <HelpCircle className="h-3.5 w-3.5 text-black" />
               Perguntas e Respostas
             </div>
@@ -1391,7 +1389,7 @@ export default function JurosDeMoraDeTributosCalculator() {
         */}
         <section aria-labelledby="relacionadas-title" className="mb-16">
           <div className="mb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block mb-1">
+            <span className="text-sm font-sans uppercase tracking-wider text-neutral-700 block mb-1">
               Ferramentas Complementares
             </span>
             <h2 id="relacionadas-title" className="text-2xl font-bold text-black">
@@ -1402,7 +1400,7 @@ export default function JurosDeMoraDeTributosCalculator() {
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all flex flex-col justify-between">
               <CardHeader className="pb-3">
-                <span className="text-xs font-mono text-neutral-500 uppercase">
+                <span className="text-sm font-sans text-neutral-600 uppercase">
                   Regime Tributário
                 </span>
                 <CardTitle className="text-lg font-bold text-black pt-1">
@@ -1430,7 +1428,7 @@ export default function JurosDeMoraDeTributosCalculator() {
 
             <Card className="border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all flex flex-col justify-between">
               <CardHeader className="pb-3">
-                <span className="text-xs font-mono text-neutral-500 uppercase">
+                <span className="text-sm font-sans text-neutral-600 uppercase">
                   Finanças e Tributos
                 </span>
                 <CardTitle className="text-lg font-bold text-black pt-1">
@@ -1458,7 +1456,7 @@ export default function JurosDeMoraDeTributosCalculator() {
 
             <Card className="border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all flex flex-col justify-between">
               <CardHeader className="pb-3">
-                <span className="text-xs font-mono text-neutral-500 uppercase">
+                <span className="text-sm font-sans text-neutral-600 uppercase">
                   Folha e Trabalhista
                 </span>
                 <CardTitle className="text-lg font-bold text-black pt-1">
@@ -1492,7 +1490,7 @@ export default function JurosDeMoraDeTributosCalculator() {
           className="bg-neutral-950 text-white rounded-2xl p-8 md:p-12 text-center"
         >
           <div className="max-w-2xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 border border-neutral-800 px-3 py-1 rounded text-xs uppercase tracking-wider text-neutral-400 font-mono">
+            <div className="inline-flex items-center gap-2 border border-neutral-800 px-3 py-1 rounded text-sm uppercase tracking-wider text-neutral-300 font-sans">
               <Building2 className="h-3.5 w-3.5 text-neutral-300" />
               Assessoria Tributária e Fiscal Especializada
             </div>
