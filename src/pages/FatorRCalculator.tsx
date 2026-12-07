@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { FATOR_R_VIGENCIA } from '@/lib/fatorRData'
+
 import {
   ChevronRight,
   ArrowLeft,
@@ -13,6 +13,7 @@ import {
   Calendar,
   Layers,
   ArrowUpDown,
+  Info,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -977,9 +978,6 @@ export default function FatorRCalculator() {
                 <h3 id="vigencia-title" className="font-bold text-base text-black">
                   Vigência Normativa e Base Legal Aplicada
                 </h3>
-                <span className="text-xs font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
-                  {FATOR_R_VIGENCIA.rotuloRevisao}
-                </span>
               </div>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 As tabelas, alíquotas e critérios de parametrização apresentados nesta calculadora
@@ -1168,6 +1166,45 @@ export default function FatorRCalculator() {
               </Button>
             </div>
           </div>
+        </section>
+        {/* BLOCO COMO CALCULAMOS: parâmetros, conferência e normas citadas na página */}
+        <section
+          aria-labelledby="como-calculamos-fator-r-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
+              <Info className="h-4 w-4 text-[#FAB319]" />
+            </div>
+            <h2
+              id="como-calculamos-fator-r-title"
+              className="text-xl md:text-2xl font-bold text-black"
+            >
+              Como calculamos
+            </h2>
+          </div>
+
+          <ul className="space-y-3 text-sm md:text-base text-neutral-700 leading-relaxed font-sans list-disc pl-5 marker:text-neutral-400">
+            <li>
+              <span className="font-semibold text-neutral-900">Parâmetros usados:</span> gatilho de
+              28% da relação entre folha de salários e receita bruta dos últimos 12 meses, e
+              alíquotas dos Anexos III e V do Simples Nacional.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Última conferência:</span> parâmetros
+              conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Normas citadas:</span> artigo 18,
+              parágrafos 5º e 24, da Lei Complementar nº 123/2006.
+            </li>
+          </ul>
+
+          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
+            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
+            calculadora é uma estimativa e não substitui a análise do caso concreto por um
+            profissional habilitado.
+          </p>
         </section>
       </div>
     </div>

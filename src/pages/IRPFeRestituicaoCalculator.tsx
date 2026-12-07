@@ -1639,9 +1639,6 @@ export default function IRPFeRestituicaoCalculator() {
                 <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 font-semibold">
                   {IRPF_ANUAL_VIGENCIA.rotuloExercicio}
                 </span>
-                <span className="text-sm font-sans bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300">
-                  {IRPF_ANUAL_VIGENCIA.rotuloConferencia}
-                </span>
               </div>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 As deduções legais parametrizadas nesta ferramenta fundamentam-se no{' '}
@@ -1838,6 +1835,45 @@ export default function IRPFeRestituicaoCalculator() {
               </Button>
             </div>
           </div>
+        </section>
+        {/* BLOCO COMO CALCULAMOS: parâmetros, conferência e normas citadas na página */}
+        <section
+          aria-labelledby="como-calculamos-irpf-title"
+          className="bg-neutral-100 border border-neutral-200 rounded-xl p-6 md:p-8 mb-12"
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <div className="p-2 bg-neutral-900 text-white rounded shrink-0">
+              <Info className="h-4 w-4 text-[#FAB319]" />
+            </div>
+            <h2
+              id="como-calculamos-irpf-title"
+              className="text-xl md:text-2xl font-bold text-black"
+            >
+              Como calculamos
+            </h2>
+          </div>
+
+          <ul className="space-y-3 text-sm md:text-base text-neutral-700 leading-relaxed font-sans list-disc pl-5 marker:text-neutral-400">
+            <li>
+              <span className="font-semibold text-neutral-900">Parâmetros usados:</span> tabela
+              progressiva anual do IRPF, faixa de isenção, dedução por dependente, limite de
+              despesas de instrução e limite de 20% para o desconto simplificado.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Última conferência:</span> parâmetros
+              conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
+            </li>
+            <li>
+              <span className="font-semibold text-neutral-900">Normas citadas:</span> artigo 8º da
+              Lei nº 9.250/1995 (com a redação dada pela Lei nº 11.482/2007).
+            </li>
+          </ul>
+
+          <p className="text-sm md:text-base text-neutral-700 leading-relaxed font-sans mt-5 border-t border-neutral-200 pt-4">
+            <span className="font-semibold text-neutral-900">Aviso:</span> o resultado desta
+            calculadora é uma estimativa e não substitui a análise do caso concreto por um
+            profissional habilitado.
+          </p>
         </section>
       </div>
     </div>
