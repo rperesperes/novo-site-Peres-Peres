@@ -88,10 +88,11 @@ onRecordAfterCreateSuccess((e) => {
         try {
           entries = $app.findRecordsByFilter(
             'index_entries',
-            "index_slug = '" + slug + "'",
-            '',
-            1500,
+            'index_slug = {:slug}',
+            'effective_date desc',
+            1,
             0,
+            { slug: slug },
           )
         } catch (_) {}
 
@@ -188,10 +189,11 @@ onRecordAfterUpdateSuccess((e) => {
         try {
           entries = $app.findRecordsByFilter(
             'index_entries',
-            "index_slug = '" + slug + "'",
-            '',
-            1500,
+            'index_slug = {:slug}',
+            'effective_date desc',
+            1,
             0,
+            { slug: slug },
           )
         } catch (_) {}
 
@@ -288,10 +290,11 @@ onRecordAfterDeleteSuccess((e) => {
         try {
           entries = $app.findRecordsByFilter(
             'index_entries',
-            "index_slug = '" + slug + "'",
-            '',
-            1500,
+            'index_slug = {:slug}',
+            'effective_date desc',
+            1,
             0,
+            { slug: slug },
           )
         } catch (_) {}
 
