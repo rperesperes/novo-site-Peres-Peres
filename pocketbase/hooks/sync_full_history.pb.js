@@ -23,9 +23,6 @@ routerAdd(
       return e.json(403, { error: 'Acesso restrito a administradores autenticados.' })
     }
 
-    var authRecord = e.auth
-    // Permite chamada interna ou admin
-    var entriesCol = $app.findCollectionByNameOrId('index_entries')
     var nowIso = new Date().toISOString()
 
     var EXPECTED_SGS_MAP_SEED = {
@@ -51,40 +48,61 @@ routerAdd(
       return true
     }
 
-    function upsertEntry(slug, effectiveDate, value, source, notes, seriesCode) {
+    // Fase de coleta: apenas monta a lista de pontos (sem gravar nada).
+    // Assim as chamadas HTTP ao BCB ficam fora da transação de gravação.
+    var pending = []
+
+    function queueEntry(slug, effectiveDate, value, source, notes, seriesCode) {
       if (seriesCode && !validateSeriesMatchSeed(slug, seriesCode)) {
         return false
       }
+      pending.push({
+        slug: slug,
+        effectiveDate: effectiveDate,
+        value: value,
+        source: source,
+        notes: notes,
+      })
+      return true
+    }
 
-      var indexRec = null
-      try {
-        indexRec = $app.findFirstRecordByData('indices', 'slug', slug)
-      } catch (_) {
-        return false
+    // Upsert de um ponto dentro da transação: busca existente por filtro com limite 1
+    // e cria ou atualiza. Todas as chamadas usam txApp.
+    function upsertEntryTx(txApp, entriesCol, indexCache, item) {
+      var indexRec = indexCache.get(item.slug)
+      if (!indexRec) {
+        try {
+          indexRec = txApp.findFirstRecordByData('indices', 'slug', item.slug)
+        } catch (_) {
+          return false
+        }
+        indexCache.set(item.slug, indexRec)
       }
 
-      var existing = null
-      try {
-        existing = $app.findFirstRecordByFilter(
-          'index_entries',
-          "index_slug = '" + slug + "' && effective_date = '" + effectiveDate + "'",
-        )
-      } catch (_) {}
+      var found = txApp.findRecordsByFilter(
+        'index_entries',
+        'index_slug = {:slug} && effective_date = {:date}',
+        '',
+        1,
+        0,
+        { slug: item.slug, date: item.effectiveDate },
+      )
 
-      if (existing) {
-        existing.set('value', value)
-        existing.set('source', source)
-        if (notes) existing.set('notes', notes)
-        $app.save(existing)
+      if (found && found.length > 0) {
+        var existing = found[0]
+        existing.set('value', item.value)
+        existing.set('source', item.source)
+        if (item.notes) existing.set('notes', item.notes)
+        txApp.save(existing)
       } else {
         var entry = new Record(entriesCol)
         entry.set('index_id', indexRec.id)
-        entry.set('index_slug', slug)
-        entry.set('effective_date', effectiveDate)
-        entry.set('value', value)
-        entry.set('source', source)
-        entry.set('notes', notes || '')
-        $app.save(entry)
+        entry.set('index_slug', item.slug)
+        entry.set('effective_date', item.effectiveDate)
+        entry.set('value', item.value)
+        entry.set('source', item.source)
+        entry.set('notes', item.notes || '')
+        txApp.save(entry)
       }
       return true
     }
@@ -110,100 +128,42 @@ routerAdd(
 
     var summary = []
 
+    function queueMonthlySeries(slug, code, data, notes) {
+      for (var i = 0; i < data.length; i++) {
+        var pt = data[i]
+        queueEntry(slug, pt.data, pt.valor.replace('.', ',') + '%', 'automatica', notes, code)
+      }
+      summary.push({
+        code: code,
+        slug: slug,
+        total: data.length,
+        first: data[0],
+        last: data[data.length - 1],
+      })
+    }
+
     // 1. Selic mensal (4390)
     var selicData = fetchSeries('4390')
     if (selicData && selicData.length > 0) {
-      for (var i = 0; i < selicData.length; i++) {
-        var pt = selicData[i]
-        var valFormatted = pt.valor.replace('.', ',') + '%'
-        upsertEntry(
-          'taxa-selic',
-          pt.data,
-          valFormatted,
-          'automatica',
-          'Oficial BCB SGS 4390',
-          '4390',
-        )
-      }
-      summary.push({
-        code: '4390',
-        slug: 'taxa-selic',
-        total: selicData.length,
-        first: selicData[0],
-        last: selicData[selicData.length - 1],
-      })
+      queueMonthlySeries('taxa-selic', '4390', selicData, 'Oficial BCB SGS 4390')
     }
 
     // 2. IGP-M mensal (189)
     var igpmData = fetchSeries('189')
     if (igpmData && igpmData.length > 0) {
-      for (var j = 0; j < igpmData.length; j++) {
-        var pt2 = igpmData[j]
-        var valFormatted2 = pt2.valor.replace('.', ',') + '%'
-        upsertEntry(
-          'igp-m',
-          pt2.data,
-          valFormatted2,
-          'automatica',
-          'Oficial FGV / BCB SGS 189',
-          '189',
-        )
-      }
-      summary.push({
-        code: '189',
-        slug: 'igp-m',
-        total: igpmData.length,
-        first: igpmData[0],
-        last: igpmData[igpmData.length - 1],
-      })
+      queueMonthlySeries('igp-m', '189', igpmData, 'Oficial FGV / BCB SGS 189')
     }
 
     // 3. IPCA mensal (433)
     var ipcaData = fetchSeries('433')
     if (ipcaData && ipcaData.length > 0) {
-      for (var k = 0; k < ipcaData.length; k++) {
-        var pt3 = ipcaData[k]
-        var valFormatted3 = pt3.valor.replace('.', ',') + '%'
-        upsertEntry(
-          'ipca',
-          pt3.data,
-          valFormatted3,
-          'automatica',
-          'Oficial IBGE / BCB SGS 433',
-          '433',
-        )
-      }
-      summary.push({
-        code: '433',
-        slug: 'ipca',
-        total: ipcaData.length,
-        first: ipcaData[0],
-        last: ipcaData[ipcaData.length - 1],
-      })
+      queueMonthlySeries('ipca', '433', ipcaData, 'Oficial IBGE / BCB SGS 433')
     }
 
     // 4. INPC mensal (188)
     var inpcData = fetchSeries('188')
     if (inpcData && inpcData.length > 0) {
-      for (var m = 0; m < inpcData.length; m++) {
-        var pt4 = inpcData[m]
-        var valFormatted4 = pt4.valor.replace('.', ',') + '%'
-        upsertEntry(
-          'inpc',
-          pt4.data,
-          valFormatted4,
-          'automatica',
-          'Oficial IBGE / BCB SGS 188',
-          '188',
-        )
-      }
-      summary.push({
-        code: '188',
-        slug: 'inpc',
-        total: inpcData.length,
-        first: inpcData[0],
-        last: inpcData[inpcData.length - 1],
-      })
+      queueMonthlySeries('inpc', '188', inpcData, 'Oficial IBGE / BCB SGS 188')
     }
 
     // 5. TR (226) - Coleta de 1991 a 2026 das taxas fixadas em 01/MM/AAAA de cada mês
@@ -231,14 +191,14 @@ routerAdd(
           var trArr = trRes.json || JSON.parse(trRes.body || '[]')
           if (Array.isArray(trArr)) {
             // Filtra o ponto do dia 1º de cada mês (ou primeiro dia útil do mês)
-            var seenMonth = {}
+            var seenMonth = new Map()
             for (var ti = 0; ti < trArr.length; ti++) {
               var item = trArr[ti]
               var ym = item.data.substring(3) // MM/AAAA
-              if (!seenMonth[ym]) {
-                seenMonth[ym] = true
+              if (!seenMonth.get(ym)) {
+                seenMonth.set(ym, true)
                 var formattedTr = parseFloat(item.valor).toFixed(4).replace('.', ',') + '%'
-                upsertEntry(
+                queueEntry(
                   'taxa-referencial',
                   item.data,
                   formattedTr,
@@ -287,14 +247,14 @@ routerAdd(
         if (s252Res.statusCode === 200) {
           var s252Arr = s252Res.json || JSON.parse(s252Res.body || '[]')
           if (Array.isArray(s252Arr)) {
-            var seenMonth2 = {}
+            var seenMonth2 = new Map()
             for (var si = 0; si < s252Arr.length; si++) {
               var item2 = s252Arr[si]
               var ym2 = item2.data.substring(3) // MM/AAAA
-              if (!seenMonth2[ym2]) {
-                seenMonth2[ym2] = true
+              if (!seenMonth2.get(ym2)) {
+                seenMonth2.set(ym2, true)
                 var formattedS252 = parseFloat(item2.valor).toFixed(2).replace('.', ',') + '%'
-                upsertEntry(
+                queueEntry(
                   'taxa-selic-anualizada-base-252',
                   item2.data,
                   formattedS252,
@@ -319,19 +279,35 @@ routerAdd(
       last: selic252Last,
     })
 
-    // Salva o resumo de execução em system_settings
-    try {
-      var rep = $app.findFirstRecordByData('system_settings', 'key', 'LAST_FULL_HISTORY_SYNC')
-      rep.set('value', JSON.stringify({ executedAt: nowIso, summary: summary }))
-      $app.save(rep)
-    } catch (_) {
-      var c = $app.findCollectionByNameOrId('system_settings')
-      var nRep = new Record(c)
-      nRep.set('key', 'LAST_FULL_HISTORY_SYNC')
-      nRep.set('value', JSON.stringify({ executedAt: nowIso, summary: summary }))
-      nRep.set('description', 'Relatório de extensão histórica oficial')
-      $app.save(nRep)
-    }
+    var reportValue = JSON.stringify({ executedAt: nowIso, summary: summary })
+
+    // Fase de gravação: todas as gravações (pontos e relatório) numa única transação.
+    // Se qualquer gravação falhar, a transação inteira é desfeita.
+    $app.runInTransaction(function (txApp) {
+      var entriesCol = txApp.findCollectionByNameOrId('index_entries')
+      var indexCache = new Map()
+
+      for (var n = 0; n < pending.length; n++) {
+        upsertEntryTx(txApp, entriesCol, indexCache, pending[n])
+      }
+
+      // Salva o resumo de execução em system_settings (dentro da mesma transação)
+      var rep = null
+      try {
+        rep = txApp.findFirstRecordByData('system_settings', 'key', 'LAST_FULL_HISTORY_SYNC')
+      } catch (_) {}
+      if (rep) {
+        rep.set('value', reportValue)
+        txApp.save(rep)
+      } else {
+        var c = txApp.findCollectionByNameOrId('system_settings')
+        var nRep = new Record(c)
+        nRep.set('key', 'LAST_FULL_HISTORY_SYNC')
+        nRep.set('value', reportValue)
+        nRep.set('description', 'Relatório de extensão histórica oficial')
+        txApp.save(nRep)
+      }
+    })
 
     return e.json(200, { success: true, summary: summary })
   },
