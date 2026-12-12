@@ -19,6 +19,17 @@ routerAdd(
           String(authUser.getString('email') || '').trim() === 'rafael@peresperes.com.br'
       }
     } catch (_) {}
+    // Confirma o e-mail no registro real da coleção users, pelo id autenticado.
+    // O e-mail informado na requisição não basta: o registro precisa ser de administrador.
+    if (authUser && !isSuperuser && isAdminEmail) {
+      try {
+        var adminUserRec = $app.findRecordById('users', authUser.id)
+        isAdminEmail =
+          String(adminUserRec.getString('email') || '').trim() === 'rafael@peresperes.com.br'
+      } catch (_) {
+        isAdminEmail = false
+      }
+    }
     if (!authUser || (!isSuperuser && !isAdminEmail)) {
       return e.json(403, { error: 'Acesso restrito a administradores autenticados.' })
     }
