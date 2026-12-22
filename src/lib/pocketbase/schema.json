@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:47:52.379Z",
+  "generatedAt": "2026-12-22T21:29:18.599Z",
   "collections": [
     {
       "name": "users",
@@ -451,11 +451,11 @@
       "name": "indices",
       "type": "base",
       "apiRules": {
-        "list": "@request.auth.id != ''",
-        "view": "@request.auth.id != ''",
-        "create": "@request.auth.id != ''",
-        "update": "@request.auth.id != ''",
-        "delete": "@request.auth.id != ''"
+        "list": "",
+        "view": "",
+        "create": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'",
+        "update": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'",
+        "delete": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'"
       },
       "fields": [
         {
@@ -577,11 +577,11 @@
       "name": "index_entries",
       "type": "base",
       "apiRules": {
-        "list": "@request.auth.id != ''",
-        "view": "@request.auth.id != ''",
-        "create": "@request.auth.id != ''",
-        "update": "@request.auth.id != ''",
-        "delete": "@request.auth.id != ''"
+        "list": "",
+        "view": "",
+        "create": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'",
+        "update": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'",
+        "delete": "@request.auth.id != '' && @request.auth.email = 'rafael@peresperes.com.br'"
       },
       "fields": [
         {
