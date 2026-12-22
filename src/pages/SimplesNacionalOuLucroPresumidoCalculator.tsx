@@ -1726,8 +1726,8 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               Presumido, alíquotas cumulativas de PIS e COFINS e faixas de alíquota do ISS.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Última conferência:</span> parâmetros
-              conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
+              <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+              <span className="font-medium text-neutral-900">22/12/2026</span>.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Normas citadas:</span> Lei

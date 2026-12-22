@@ -1,10 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  FOLHA_TRABALHISTA_VIGENCIA,
-  calcularINSSEmpregado,
-  calcularIRRFEmpregado,
-} from '@/lib/folhaData'
+import { calcularINSSEmpregado, calcularIRRFEmpregado } from '@/lib/folhaData'
 import {
   ChevronRight,
   ArrowLeft,
@@ -1780,8 +1776,8 @@ export default function PJouCLTCalculator() {
                 do Simples Nacional para a comparação PJ.
               </li>
               <li>
-                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
-                {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}.
+                <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+                <span className="font-medium text-neutral-900">22/12/2026</span>.
               </li>
               <li>
                 <span className="font-semibold text-neutral-900">Normas citadas:</span> Portaria

@@ -38,6 +38,7 @@ import {
   DEFAULT_SELIC_FALLBACK_RATE,
 } from '@/lib/selicData'
 import { getIndexEntries, IndexEntryRecord, resolveIndexValueForDate } from '@/services/indices'
+import { useIndicesVigencia } from '@/hooks/useIndicesVigencia'
 
 // Formatador monetário BRL
 function formatCurrencyBRL(value: number): string {
@@ -106,6 +107,9 @@ export default function JurosDeMoraDeTributosCalculator() {
 
   // Série histórica de vigências do índice no backend
   const [dbEntries, setDbEntries] = useState<IndexEntryRecord[]>([])
+
+  // Vigência mais recente do índice Selic lida do banco (coleção "indices")
+  const vigenciaIndices = useIndicesVigencia(['taxa-selic'])
 
   useEffect(() => {
     getIndexEntries('taxa-selic')
@@ -1325,8 +1329,15 @@ export default function JurosDeMoraDeTributosCalculator() {
                 calculada sobre o valor principal original.
               </li>
               <li>
-                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
-                {SELIC_SERIE_VIGENCIA.rotuloConferencia}.
+                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                {vigenciaIndices ?? (
+                  <span className="font-medium text-neutral-900">[a confirmar]</span>
+                )}
+                .
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+                <span className="font-medium text-neutral-900">22/12/2026</span>.
               </li>
               <li>
                 <span className="font-semibold text-neutral-900">Normas citadas:</span> art. 61 da

@@ -1829,8 +1829,8 @@ export default function IRPFeRestituicaoCalculator() {
               despesas de instrução e limite de 20% para o desconto simplificado.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Última conferência:</span> parâmetros
-              conferidos em <span className="font-medium text-neutral-900">outubro/2026</span>.
+              <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+              <span className="font-medium text-neutral-900">22/12/2026</span>.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Normas citadas:</span> artigo 8º da

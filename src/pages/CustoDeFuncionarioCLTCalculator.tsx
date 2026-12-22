@@ -7,6 +7,7 @@ import {
   SALARIO_MINIMO_2026,
 } from '@/lib/folhaData'
 import { getIndexEntries, IndexEntryRecord, resolveIndexValueForDate } from '@/services/indices'
+import { useIndicesVigencia } from '@/hooks/useIndicesVigencia'
 import {
   ChevronRight,
   ArrowLeft,
@@ -68,6 +69,9 @@ export default function CustoDeFuncionarioCLTCalculator() {
 
   // Série histórica de vigências do salário mínimo federal
   const [dbEntries, setDbEntries] = useState<IndexEntryRecord[]>([])
+
+  // Vigência mais recente do salário mínimo federal lida do banco (coleção "indices")
+  const vigenciaIndices = useIndicesVigencia(['salario-minimo-federal'])
 
   // Adicionais trabalhistas
   const [hasInsalubridade, setHasInsalubridade] = useState<boolean>(false)
@@ -1753,8 +1757,15 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 do IRRF e redutor da Lei nº 15.270/2025.
               </li>
               <li>
-                <span className="font-semibold text-neutral-900">Última conferência:</span>{' '}
-                {FOLHA_TRABALHISTA_VIGENCIA.rotuloConferencia}.
+                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                {vigenciaIndices ?? (
+                  <span className="font-medium text-neutral-900">[a confirmar]</span>
+                )}
+                .
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+                <span className="font-medium text-neutral-900">22/12/2026</span>.
               </li>
               <li>
                 <span className="font-semibold text-neutral-900">Normas citadas:</span> Portaria

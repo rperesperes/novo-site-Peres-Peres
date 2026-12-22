@@ -11,6 +11,7 @@ import {
   LIMITE_LUCROS_ISENTOS_MENSAL,
 } from '@/lib/proLaboreDividendosData'
 import { DEDUCAO_DEPENDENTE_IRRF, SALARIO_MINIMO_2026 } from '@/lib/folhaData'
+import { useIndicesVigencia } from '@/hooks/useIndicesVigencia'
 
 const CALCULATOR = CALCULATORS.find((c) => c.slug === 'pro-labore-ou-dividendos')
 
@@ -31,6 +32,9 @@ export default function ProLaboreDividendosCalculator() {
   const proLabore = parseNumber(proLaboreRaw)
   const lucros = parseNumber(lucrosRaw)
   const dependentes = Math.floor(parseNumber(dependentesRaw))
+
+  // Vigência mais recente do salário mínimo federal lida do banco (coleção "indices")
+  const vigenciaIndices = useIndicesVigencia(['salario-minimo-federal'])
 
   const resultado = useMemo(
     () => calcularProLaboreDividendos({ proLabore, lucrosMes: lucros, dependentes }),
@@ -255,8 +259,15 @@ export default function ProLaboreDividendosCalculator() {
                 fonte de 10% sobre o excedente.
               </li>
               <li>
-                <span className="font-semibold text-neutral-900">Última conferência:</span> os
-                parâmetros seguem a legislação vigente na data da consulta.
+                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                {vigenciaIndices ?? (
+                  <span className="font-medium text-neutral-900">[a confirmar]</span>
+                )}
+                .
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
+                <span className="font-medium text-neutral-900">22/12/2026</span>.
               </li>
               <li>
                 <span className="font-semibold text-neutral-900">Normas citadas:</span> Lei nº
