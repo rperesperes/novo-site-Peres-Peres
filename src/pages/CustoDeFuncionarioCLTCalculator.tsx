@@ -1756,13 +1756,12 @@ export default function CustoDeFuncionarioCLTCalculator() {
                 rescisão, férias acrescidas de 1/3 constitucional, 13º salário, tabela progressiva
                 do IRRF e redutor da Lei nº 15.270/2025.
               </li>
-              <li>
-                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
-                {vigenciaIndices ?? (
-                  <span className="font-medium text-neutral-900">[a confirmar]</span>
-                )}
-                .
-              </li>
+              {vigenciaIndices && (
+                <li>
+                  <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                  <span className="font-medium text-neutral-900">{vigenciaIndices}</span>.
+                </li>
+              )}
               <li>
                 <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
                 <span className="font-medium text-neutral-900">22/12/2026</span>.

@@ -15,6 +15,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { AppRoutes } from '@/AppRoutes'
 import { DEFAULT_SHARE_IMAGE, ShareImage } from '@/share/share-image'
+import { buildVigenciaScript, prefetchVigenciaMap, setVigenciaMap } from '@/lib/vigenciaIndices'
 
 // Dependência do prebuild (scripts/share-art-jpeg.cjs, etapa de entrega JPEG
 // das artes de compartilhamento). O instalador da plataforma detecta
@@ -567,6 +568,29 @@ const JSONLD_IDS_BY_ROUTE: Record<string, string[]> = {
  * Renderiza uma rota em string HTML (SSR) e devolve corpo + SEO da rota.
  * Executado dentro do Vite via ssrLoadModule, uma vez por rota.
  */
+/**
+ * Pré-resolve a vigência dos índices (coleção "indices") UMA VEZ por build,
+ * antes de qualquer renderização, para a data chegar pronta na página. Em
+ * falha de leitura o mapa fica vazio e os itens de vigência simplesmente não
+ * aparecem (sem "[a confirmar]", sem data inventada). Chamado pelo
+ * scripts/prerender.mjs antes do laço de rotas.
+ */
+export async function prepareVigencia(): Promise<void> {
+  const map = await prefetchVigenciaMap()
+  setVigenciaMap(map)
+  const resolvidas = Object.values(map).filter(Boolean).length
+  if (resolvidas > 0) {
+    console.log(`prerender: vigência dos índices pré-resolvida (${resolvidas} calculadora(s))`)
+  } else {
+    console.warn('prerender: vigência dos índices indisponível; itens serão omitidos')
+  }
+}
+
+/** Script inline (mapa de vigências) a injetar no head do HTML gerado. */
+export function vigenciaScriptTag(): string {
+  return buildVigenciaScript()
+}
+
 export function renderRoute(path: string): PrerenderedPage {
   const seo = SEO_BY_ROUTE[path]
   if (!seo) {

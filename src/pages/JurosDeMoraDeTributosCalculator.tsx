@@ -1328,13 +1328,12 @@ export default function JurosDeMoraDeTributosCalculator() {
                 ao do pagamento, e multa de mora de 0,33% por dia de atraso, limitada a 20%,
                 calculada sobre o valor principal original.
               </li>
-              <li>
-                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
-                {vigenciaIndices ?? (
-                  <span className="font-medium text-neutral-900">[a confirmar]</span>
-                )}
-                .
-              </li>
+              {vigenciaIndices && (
+                <li>
+                  <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                  <span className="font-medium text-neutral-900">{vigenciaIndices}</span>.
+                </li>
+              )}
               <li>
                 <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
                 <span className="font-medium text-neutral-900">22/12/2026</span>.

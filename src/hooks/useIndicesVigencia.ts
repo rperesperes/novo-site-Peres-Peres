@@ -1,47 +1,35 @@
 import { useEffect, useState } from 'react'
-import { getIndices, type IndexRecord } from '@/services/indices'
+import { computeVigenciaFromIndices, getInitialVigencia } from '@/lib/vigenciaIndices'
+import { getIndices } from '@/services/indices'
 
 /**
- * Vigência dos índices exibida nos blocos "Como calculamos" das calculadoras.
+ * Vigência dos índices exibida no bloco "Como calculamos" das calculadoras.
  *
- * Lê do banco (coleção "indices") a maior data de vigência (effective_date,
- * texto DD/MM/AAAA convertido para data real) entre os slugs que a calculadora
- * realmente usa, e devolve no formato DD/MM/AAAA. Enquanto carrega ou em caso
- * de falha na leitura, retorna null (o item não é exibido, sem data inventada).
+ * A data chega PRONTA na página: no prerender, o mapa foi resolvido antes da
+ * renderização (src/lib/vigenciaIndices.ts) e o valor inicial do estado já nasce
+ * preenchido; no navegador, o script injetado pelo prerender repõe o mesmo valor
+ * na hidratação. O visitante nunca vê "[a confirmar]": em carregamento ou em
+ * falha de leitura, o item "Vigência dos índices" simplesmente não é exibido,
+ * com o restante do bloco "Como calculamos" intacto.
  */
 export function useIndicesVigencia(slugs: string[]): string | null {
   const key = slugs.join('|')
-  const [vigencia, setVigencia] = useState<string | null>(null)
+  // Valor inicial síncrono: resolvido pelo prerender ou pelo script injetado.
+  const [vigencia, setVigencia] = useState<string | null>(() => getInitialVigencia(key))
 
   useEffect(() => {
-    if (!slugs.length) return
+    // Já resolvido antes da exibição (prerender + script injetado): nada a fazer.
+    if (vigencia) return
 
     let cancelled = false
 
     getIndices()
-      .then((indices: IndexRecord[]) => {
+      .then((indices) => {
         if (cancelled) return
-        const wanted = new Set(slugs)
-        let maxDate: Date | null = null
-
-        for (const idx of indices) {
-          if (!wanted.has(idx.slug)) continue
-          const d = parseDDMMYYYY(idx.effective_date)
-          if (d && (!maxDate || d.getTime() > maxDate.getTime())) {
-            maxDate = d
-          }
-        }
-
-        if (maxDate) {
-          const dd = String(maxDate.getDate()).padStart(2, '0')
-          const mm = String(maxDate.getMonth() + 1).padStart(2, '0')
-          const yyyy = String(maxDate.getFullYear())
-          setVigencia(`${dd}/${mm}/${yyyy}`)
-        } else {
-          setVigencia(null)
-        }
+        setVigencia(computeVigenciaFromIndices(indices, slugs))
       })
       .catch(() => {
+        // Falha de leitura: permanece null, o item continua oculto.
         if (!cancelled) setVigencia(null)
       })
 
@@ -54,11 +42,5 @@ export function useIndicesVigencia(slugs: string[]): string | null {
   return vigencia
 }
 
-/** Converte texto DD/MM/AAAA em Date local (sem depender de fuso ou ordenação textual). */
-export function parseDDMMYYYY(dateStr?: string | null): Date | null {
-  if (!dateStr) return null
-  const parts = dateStr.trim().split('/')
-  if (parts.length !== 3) return null
-  const d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]))
-  return isNaN(d.getTime()) ? null : d
-}
+/** Converte texto DD/MM/AAAA em Date local (reexportado para usos existentes). */
+export { parseDDMMYYYY } from '@/lib/vigenciaIndices'

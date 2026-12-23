@@ -258,13 +258,12 @@ export default function ProLaboreDividendosCalculator() {
                 {formatBRL(LIMITE_LUCROS_ISENTOS_MENSAL)} por empresa pagadora, com retenção na
                 fonte de 10% sobre o excedente.
               </li>
-              <li>
-                <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
-                {vigenciaIndices ?? (
-                  <span className="font-medium text-neutral-900">[a confirmar]</span>
-                )}
-                .
-              </li>
+              {vigenciaIndices && (
+                <li>
+                  <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                  <span className="font-medium text-neutral-900">{vigenciaIndices}</span>.
+                </li>
+              )}
               <li>
                 <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
                 <span className="font-medium text-neutral-900">22/12/2026</span>.

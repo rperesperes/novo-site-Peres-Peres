@@ -191,7 +191,14 @@ function writeRouteFile(route, html, bodyHtml, seo, share, jsonLdScripts) {
   //    por uma execução anterior, para o script ser reexecutável).
   out = out.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${bodyHtml}</div>`)
 
-  // 6. head: JSON-LDs da rota (FAQPage + BreadcrumbList das páginas de segmento)
+  // 6. head: script inline com o mapa de vigências pré-resolvido (antes do
+  //    bundle), para a hidratação nascer com a data já preenchida, sem flash
+  //    de texto provisório.
+  if (vigenciaScript) {
+    out = replaceTag(out, /<\/head>/i, `${vigenciaScript}\n  </head>`)
+  }
+
+  // 7. head: JSON-LDs da rota (FAQPage + BreadcrumbList das páginas de segmento)
   if (jsonLdScripts.length > 0) {
     out = replaceTag(out, /<\/head>/i, `${jsonLdScripts.join('\n')}\n  </head>`)
   }
@@ -221,10 +228,15 @@ async function main() {
     resolve: { conditions: ['import', 'module', 'browser|default'] },
   })
 
-  const { ROUTES, renderRoute, JSONLD_CONTENT_BY_ID } = await vite.ssrLoadModule(
-    '/src/ssr/prerender-entry.tsx',
-  )
+  const { ROUTES, renderRoute, JSONLD_CONTENT_BY_ID, prepareVigencia, vigenciaScriptTag } =
+    await vite.ssrLoadModule('/src/ssr/prerender-entry.tsx')
   const jsonLdContentById = JSONLD_CONTENT_BY_ID || {}
+
+  // Lê a coleção "indices" UMA VEZ por build, antes de renderizar, para a
+  // vigência chegar pronta no HTML e no script de hidratação. Falha de leitura
+  // não derruba o build: os itens de vigência simplesmente não são gravados.
+  await prepareVigencia()
+  const vigenciaScript = vigenciaScriptTag()
 
   const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8')
   if (!/<div id="root">\s*<\/div>/.test(template)) {
