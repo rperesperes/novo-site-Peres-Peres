@@ -1656,8 +1656,9 @@ export default function JurosDeFinanciamentoCalculator() {
               (Price ou SAC), com memória de cálculo mês a mês.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Vigência:</span> não se aplica, pois
-              a taxa de juros é a informada pelo próprio usuário.
+              <span className="font-semibold text-neutral-900">
+                Atualização: pela taxa de juros informada pelo próprio usuário.
+              </span>
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}

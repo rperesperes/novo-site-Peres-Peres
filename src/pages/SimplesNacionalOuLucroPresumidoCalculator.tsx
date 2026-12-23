@@ -1726,9 +1726,10 @@ export default function SimplesNacionalOuLucroPresumidoCalculator() {
               Presumido, alíquotas cumulativas de PIS e COFINS e faixas de alíquota do ISS.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Vigência:</span> não se aplica, pois
-              a calculadora usa as faixas da Lei Complementar nº 123/2006 e os coeficientes do Lucro
-              Presumido, tabelas legais que não são atualizadas mensalmente.
+              <span className="font-semibold text-neutral-900">
+                Atualização: por alteração legislativa,
+              </span>{' '}
+              com as faixas da Lei Complementar nº 123/2006 e os coeficientes do Lucro Presumido.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}

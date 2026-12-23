@@ -1829,9 +1829,10 @@ export default function IRPFeRestituicaoCalculator() {
               despesas de instrução e limite de 20% para o desconto simplificado.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Vigência:</span> não se aplica, pois
-              a calculadora usa as tabelas e limites do IRPF, tabelas legais que não são atualizadas
-              mensalmente.
+              <span className="font-semibold text-neutral-900">
+                Atualização: por alteração legislativa,
+              </span>{' '}
+              com as tabelas e limites do IRPF.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}

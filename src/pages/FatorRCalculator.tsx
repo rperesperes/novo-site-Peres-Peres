@@ -1163,9 +1163,10 @@ export default function FatorRCalculator() {
               alíquotas dos Anexos III e V do Simples Nacional.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Vigência:</span> não se aplica, pois
-              a calculadora usa as faixas e alíquotas da Lei Complementar nº 123/2006, tabelas
-              legais que não são atualizadas mensalmente.
+              <span className="font-semibold text-neutral-900">
+                Atualização: por alteração legislativa,
+              </span>{' '}
+              com as faixas e alíquotas da Lei Complementar nº 123/2006.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}

@@ -1758,7 +1758,9 @@ export default function CustoDeFuncionarioCLTCalculator() {
               </li>
               {vigenciaIndices && (
                 <li>
-                  <span className="font-semibold text-neutral-900">Vigência dos índices:</span>{' '}
+                  <span className="font-semibold text-neutral-900">
+                    Atualização: índices do Banco Central, vigência
+                  </span>{' '}
                   <span className="font-medium text-neutral-900">{vigenciaIndices}</span>.
                 </li>
               )}
