@@ -15,6 +15,7 @@
  * índices" simplesmente não é renderizado, com o restante do bloco intacto.
  */
 import type { IndexRecord } from '@/services/indices'
+import { getIndices } from '@/services/indices'
 
 /** Chave do mapa injetado no HTML pelo prerender. */
 export const VIGENCIA_WINDOW_KEY = '__VIGENCIA_INDICES__'
