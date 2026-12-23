@@ -261,7 +261,7 @@ export default function ProLaboreDividendosCalculator() {
               {vigenciaIndices && (
                 <li>
                   <span className="font-semibold text-neutral-900">
-                    Atualização: índices do Banco Central, vigência
+                    Atualização: salário mínimo federal, vigência
                   </span>{' '}
                   <span className="font-medium text-neutral-900">{vigenciaIndices}</span>.
                 </li>
