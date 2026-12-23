@@ -1762,9 +1762,9 @@ export default function SimplesNacionalHibridoCalculator() {
               receitas e sublimites estaduais.
             </li>
             <li>
-              <span className="font-semibold text-neutral-900">Vigência dos índices:</span> não há
-              data a exibir, pois as faixas e alíquotas são as da Lei Complementar nº 123/2006,
-              fixas no código, sem índice conjuntural do banco de dados.
+              <span className="font-semibold text-neutral-900">Vigência:</span> não se aplica, pois
+              a calculadora usa as faixas e alíquotas da Lei Complementar nº 123/2006, tabelas
+              legais que não são atualizadas mensalmente.
             </li>
             <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
