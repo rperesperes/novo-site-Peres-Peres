@@ -1163,6 +1163,11 @@ export default function FatorRCalculator() {
               alíquotas dos Anexos III e V do Simples Nacional.
             </li>
             <li>
+              <span className="font-semibold text-neutral-900">Vigência dos índices:</span> não há
+              data a exibir, pois as faixas e alíquotas são as da Lei Complementar nº 123/2006,
+              fixas no código, sem índice conjuntural do banco de dados.
+            </li>
+            <li>
               <span className="font-semibold text-neutral-900">Revisão dos parâmetros:</span>{' '}
               <span className="font-medium text-neutral-900">22/12/2026</span>.
             </li>
